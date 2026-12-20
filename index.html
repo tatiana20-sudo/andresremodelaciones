@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Andrés Remodelaciones: plataforma para consultar materiales de construcción, realizar pedidos, solicitar cotizaciones y programar visitas técnicas.">
+  <title>Andrés Remodelaciones · Materiales y remodelación</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/publico.css">
+</head>
+<body class="pagina-publica">
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-ubicacion" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="ilu-cemento" viewBox="0 0 120 120"><rect x="27" y="32" width="66" height="70" rx="9" fill="#fff" opacity=".82"/><rect x="27" y="32" width="66" height="70" rx="9" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M35 32c2-9 13-13 25-13s23 4 25 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="39" y="52" width="42" height="10" rx="3" fill="currentColor"/><rect x="39" y="70" width="29" height="6" rx="3" fill="currentColor" opacity=".5"/><rect x="39" y="82" width="38" height="6" rx="3" fill="currentColor" opacity=".32"/></symbol>
+    <symbol id="ilu-ladrillos" viewBox="0 0 120 120"><g fill="currentColor"><rect x="16" y="28" width="41" height="20" rx="4.5"/><rect x="63" y="28" width="41" height="20" rx="4.5" opacity=".88"/><rect x="21" y="54" width="41" height="20" rx="4.5" opacity=".92"/><rect x="68" y="54" width="36" height="20" rx="4.5" opacity=".8"/><rect x="16" y="80" width="41" height="20" rx="4.5" opacity=".86"/><rect x="63" y="80" width="41" height="20" rx="4.5"/></g></symbol>
+    <symbol id="ilu-maderas" viewBox="0 0 120 120"><g fill="currentColor"><rect x="16" y="27" width="88" height="17" rx="4.5"/><rect x="16" y="51.5" width="88" height="17" rx="4.5" opacity=".82"/><rect x="16" y="76" width="88" height="17" rx="4.5" opacity=".64"/></g><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M28 35.5h38M44 60h34M30 84.5h46"/></g></symbol>
+    <symbol id="ilu-acabados" viewBox="0 0 120 120"><path d="M31 45h58l-6.5 44.5a6.5 6.5 0 0 1-6.4 5.5H44a6.5 6.5 0 0 1-6.4-5.5z" fill="#fff" opacity=".85"/><path d="M31 45h58l-6.5 44.5a6.5 6.5 0 0 1-6.4 5.5H44a6.5 6.5 0 0 1-6.4-5.5z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><path d="M31 45c0-13 13-21 29-21s29 8 29 21" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M39 68c8 5 15 5 21 1s15-4 21 1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><rect x="24" y="42" width="72" height="10" rx="5" fill="currentColor"/></symbol>
+    <symbol id="ilu-herramientas" viewBox="0 0 120 120"><rect x="17" y="47" width="86" height="47" rx="9" fill="#fff" opacity=".85"/><rect x="17" y="47" width="86" height="47" rx="9" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M42 47V37a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v10" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="64" width="86" height="6" fill="currentColor" opacity=".7"/><rect x="51" y="58" width="18" height="18" rx="4" fill="currentColor"/><circle cx="60" cy="67" r="3" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="ilu-plomeria" viewBox="0 0 120 120"><path d="M38 26v38a20 20 0 0 0 20 20h28" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" opacity=".22"/><path d="M38 26v38a20 20 0 0 0 20 20h28" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><rect x="23" y="17" width="30" height="13" rx="4.5" fill="currentColor"/><rect x="77" y="71" width="13" height="30" rx="4.5" fill="currentColor"/><path d="M38 36v28a11 11 0 0 0 11 11h25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera-sitio">
+    <div class="contenedor cabecera-sitio__fila">
+      <a class="marca" href="index.html" aria-label="Andrés Remodelaciones, inicio">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="nav-publica" aria-label="Navegación principal">
+        <a href="#categorias">Categorías</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="cabecera-sitio__acciones">
+        <a class="btn btn--fantasma" href="login.html">Iniciar sesión</a>
+        <a class="btn btn--primario" href="registro.html">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="contenedor hero__grid">
+        <div class="hero__texto">
+          <p class="eyebrow"><span class="eyebrow__punto"></span>Materiales y remodelación · Desde 2014</p>
+          <h1 class="hero__titulo" id="titulo-hero">Todo para tu obra, <span class="resaltado">en un solo lugar.</span></h1>
+          <p class="hero__parrafo">Compra materiales de construcción, solicita cotizaciones para tu proyecto y agenda visitas técnicas con asesores expertos. Andrés Remodelaciones te acompaña de principio a fin.</p>
+          <div class="hero__acciones">
+            <a class="btn btn--primario btn--lg" href="#catalogo">Explorar catálogo <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+            <a class="btn btn--secundario btn--lg" href="registro.html">Crear mi cuenta</a>
+          </div>
+          <dl class="hero__datos">
+            <div><dt>+500</dt><dd>referencias disponibles</dd></div>
+            <div><dt>24–48 h</dt><dd>entrega en zona urbana</dd></div>
+            <div><dt>+1.200</dt><dd>obras acompañadas</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero-tarjeta hero-tarjeta--pedido">
+            <div class="hero-tarjeta__cabecera">
+              <span class="radicado">Pedido #PED-2026-034</span>
+              <span class="badge badge--info">En camino</span>
+            </div>
+            <div class="hero-pedido__producto">
+              <span class="mini-figura figura-cemento"><svg class="prod-ilustracion"><use href="#ilu-cemento"/></svg></span>
+              <div>
+                <strong>Cemento Portland gris</strong>
+                <small>30 bultos · 50 kg</small>
+              </div>
+              <span class="precio-mini">$ 987.000</span>
+            </div>
+            <div class="hero-pasos">
+              <span class="hero-pasos__punto hero-pasos__punto--hecho"></span>
+              <span class="hero-pasos__linea hero-pasos__linea--hecho"></span>
+              <span class="hero-pasos__punto hero-pasos__punto--hecho"></span>
+              <span class="hero-pasos__linea hero-pasos__linea--hecho"></span>
+              <span class="hero-pasos__punto hero-pasos__punto--hecho"></span>
+              <span class="hero-pasos__linea hero-pasos__linea--hecho"></span>
+              <span class="hero-pasos__punto hero-pasos__punto--actual"></span>
+            </div>
+            <div class="hero-pedido__estados">
+              <span>Confirmado</span>
+              <span>Preparado</span>
+              <span>En camino</span>
+              <span>Entregado</span>
+            </div>
+          </div>
+
+          <div class="hero-tarjeta hero-tarjeta--stock">
+            <span class="mini-figura figura-ladrillos"><svg class="prod-ilustracion"><use href="#ilu-ladrillos"/></svg></span>
+            <div class="hero-stock__texto">
+              <strong>Ladrillo farol rojo</strong>
+              <small>6 huecos · $ 1.450 / unidad</small>
+              <span class="stock-ok"><svg class="icono icono--sm"><use href="#i-check-circulo"/></svg>4.800 unidades en stock</span>
+            </div>
+          </div>
+
+          <div class="hero-tarjeta hero-tarjeta--visita">
+            <span class="hero-visita__icono"><svg class="icono"><use href="#i-visita"/></svg></span>
+            <div class="hero-visita__texto">
+              <strong>Visita técnica confirmada</strong>
+              <small>Lunes 21 de diciembre<br>10:00 a. m. – 12:00 m.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CATEGORÍAS ===================== -->
+    <section class="seccion" id="categorias" aria-labelledby="titulo-categorias">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div class="seccion-cabecera__texto">
+            <p class="seccion-cabecera__etiqueta">Explora por categoría</p>
+            <h2 id="titulo-categorias">Materiales para cada etapa de tu obra</h2>
+            <p>Desde la estructura hasta los acabados: encuentra lo que necesitas organizado por categorías, con precios y disponibilidad actualizados.</p>
+          </div>
+        </div>
+
+        <div class="rejilla-categorias-publica">
+          <article class="categoria-publica">
+            <span class="icono-tile figura-cemento"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg></span>
+            <div>
+              <h3>Cemento y morteros</h3>
+              <p>Bultos, concretos y mezclas listas para tu obra.</p>
+            </div>
+            <span class="categoria-publica__conteo">3 productos</span>
+          </article>
+          <article class="categoria-publica">
+            <span class="icono-tile figura-ladrillos"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-ladrillos"/></svg></span>
+            <div>
+              <h3>Ladrillos y bloques</h3>
+              <p>Mampostería de alta resistencia para muros y placas.</p>
+            </div>
+            <span class="categoria-publica__conteo">2 productos</span>
+          </article>
+          <article class="categoria-publica">
+            <span class="icono-tile figura-maderas"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-maderas"/></svg></span>
+            <div>
+              <h3>Maderas</h3>
+              <p>Tablas inmunizadas y láminas para estructura y acabados.</p>
+            </div>
+            <span class="categoria-publica__conteo">2 productos</span>
+          </article>
+          <article class="categoria-publica">
+            <span class="icono-tile figura-acabados"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-acabados"/></svg></span>
+            <div>
+              <h3>Acabados</h3>
+              <p>Pinturas, adhesivos y recubrimientos para el toque final.</p>
+            </div>
+            <span class="categoria-publica__conteo">2 productos</span>
+          </article>
+          <article class="categoria-publica">
+            <span class="icono-tile figura-herramientas"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-herramientas"/></svg></span>
+            <div>
+              <h3>Herramientas</h3>
+              <p>Equipos y juegos de herramientas para cada tarea.</p>
+            </div>
+            <span class="categoria-publica__conteo">2 productos</span>
+          </article>
+          <article class="categoria-publica">
+            <span class="icono-tile figura-plomeria"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-plomeria"/></svg></span>
+            <div>
+              <h3>Tuberías y plomería</h3>
+              <p>Tubos y accesorios para instalaciones hidráulicas y sanitarias.</p>
+            </div>
+            <span class="categoria-publica__conteo">1 producto</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CATÁLOGO DESTACADO ===================== -->
+    <section class="seccion seccion--calida" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div class="seccion-cabecera__texto">
+            <p class="seccion-cabecera__etiqueta">Catálogo destacado</p>
+            <h2 id="titulo-catalogo">Los materiales más pedidos de la semana</h2>
+            <p>Consulta precios y disponibilidad. Para agregar productos y registrar tu pedido necesitas iniciar sesión con tu cuenta de cliente.</p>
+          </div>
+          <a class="btn btn--secundario" href="cliente/catalogo.html">Ver catálogo completo <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        </div>
+
+        <div class="aviso-compra">
+          <p class="aviso-compra__texto">
+            <span class="aviso-compra__icono"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg></span>
+            <span><strong>Compra protegida.</strong> Solo los usuarios registrados y autenticados pueden registrar pedidos.</span>
+          </p>
+          <a class="btn btn--primario btn--sm" href="login.html#iniciar-sesion">Iniciar sesión para comprar</a>
+        </div>
+
+        <div class="rejilla-productos">
+          <article class="producto">
+            <div class="prod-figura figura-cemento">
+              <span class="badge badge--exito producto__stock">Disponible</span>
+              <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg>
+            </div>
+            <div class="producto__cuerpo">
+              <span class="producto__cat">Cemento y morteros</span>
+              <h3 class="producto__nombre"><a href="cliente/producto.html">Cemento Portland gris 50 kg</a></h3>
+              <p class="producto__desc">Cemento gris de uso general para placas, columnas, vigas y muros.</p>
+              <div class="producto__pie">
+                <p class="producto__precio"><strong>$ 32.900</strong><span>por bulto · IVA incluido</span></p>
+                <a class="btn btn--primario btn--sm" href="login.html#iniciar-sesion" aria-label="Inicia sesión para agregar Cemento Portland gris 50 kg"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto">
+            <div class="prod-figura figura-ladrillos">
+              <span class="badge badge--exito producto__stock">Disponible</span>
+              <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-ladrillos"/></svg>
+            </div>
+            <div class="producto__cuerpo">
+              <span class="producto__cat">Ladrillos y bloques</span>
+              <h3 class="producto__nombre"><a href="cliente/catalogo.html">Ladrillo farol rojo 6 huecos</a></h3>
+              <p class="producto__desc">Ladrillo de arcilla cocida para muros de carga y divisorios.</p>
+              <div class="producto__pie">
+                <p class="producto__precio"><strong>$ 1.450</strong><span>por unidad · IVA incluido</span></p>
+                <a class="btn btn--primario btn--sm" href="login.html#iniciar-sesion" aria-label="Inicia sesión para agregar Ladrillo farol rojo 6 huecos"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto">
+            <div class="prod-figura figura-acabados">
+              <span class="badge badge--exito producto__stock">Disponible</span>
+              <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-acabados"/></svg>
+            </div>
+            <div class="producto__cuerpo">
+              <span class="producto__cat">Acabados</span>
+              <h3 class="producto__nombre"><a href="cliente/catalogo.html">Pintura vinílica blanca 1 galón</a></h3>
+              <p class="producto__desc">Pintura de alta cobertura para muros y cielos interiores.</p>
+              <div class="producto__pie">
+                <p class="producto__precio"><strong>$ 68.900</strong><span>por galón · IVA incluido</span></p>
+                <a class="btn btn--primario btn--sm" href="login.html#iniciar-sesion" aria-label="Inicia sesión para agregar Pintura vinílica blanca 1 galón"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto">
+            <div class="prod-figura figura-cemento">
+              <span class="badge badge--alerta producto__stock">¡Últimas unidades!</span>
+              <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg>
+            </div>
+            <div class="producto__cuerpo">
+              <span class="producto__cat">Cemento y morteros</span>
+              <h3 class="producto__nombre"><a href="cliente/catalogo.html">Mortero de pega gris 40 kg</a></h3>
+              <p class="producto__desc">Mezcla lista para pega de ladrillo y bloque, alto rendimiento.</p>
+              <div class="producto__pie">
+                <p class="producto__precio"><strong>$ 24.500</strong><span>por bulto · IVA incluido</span></p>
+                <a class="btn btn--primario btn--sm" href="login.html#iniciar-sesion" aria-label="Inicia sesión para agregar Mortero de pega gris 40 kg"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section class="seccion" id="servicios" aria-labelledby="titulo-servicios">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div class="seccion-cabecera__texto">
+            <p class="seccion-cabecera__etiqueta">Más que una tienda</p>
+            <h2 id="titulo-servicios">Acompañamiento completo para tu proyecto</h2>
+            <p>Además del catálogo, la plataforma te permite gestionar cotizaciones especializadas y visitas técnicas, con seguimiento en línea de cada solicitud.</p>
+          </div>
+        </div>
+
+        <div class="rejilla-servicios">
+          <article class="servicio-card">
+            <span class="servicio-card__icono"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg></span>
+            <h3>Pedidos en línea</h3>
+            <p>Selecciona tus materiales, revisa la disponibilidad en inventario y confirma tu pedido con entrega a domicilio.</p>
+            <ul class="check-lista">
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Disponibilidad validada en tiempo real</li>
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Seguimiento paso a paso de tu pedido</li>
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Entrega en 24–48 horas en zona urbana</li>
+            </ul>
+            <a class="enlace-flecha" href="registro.html">Crear mi cuenta <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </article>
+
+          <article class="servicio-card">
+            <span class="servicio-card__icono"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+            <h3>Cotizaciones especializadas</h3>
+            <p>Cuéntanos qué necesita tu obra y recibe una cotización detallada, con documentos y comunicación directa con un asesor.</p>
+            <ul class="check-lista">
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Solicitud para proyectos y obras</li>
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Intercambio de planos y documentos</li>
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Historial y trazabilidad de cada respuesta</li>
+            </ul>
+            <a class="enlace-flecha" href="login.html#iniciar-sesion">Solicitar cotización <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </article>
+
+          <article class="servicio-card">
+            <span class="servicio-card__icono"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg></span>
+            <h3>Visitas técnicas</h3>
+            <p>Agenda la visita de un asesor a tu obra en las fechas y franjas horarias disponibles, sin llamadas ni esperas.</p>
+            <ul class="check-lista">
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Selección de fechas disponibles</li>
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Toma de medidas y asesoría en obra</li>
+              <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg>Confirmación y recordatorio en tu panel</li>
+            </ul>
+            <a class="enlace-flecha" href="login.html#iniciar-sesion">Programar visita <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO FUNCIONA ===================== -->
+    <section class="seccion seccion--oscura" id="proceso" aria-labelledby="titulo-proceso">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div class="seccion-cabecera__texto">
+            <p class="seccion-cabecera__etiqueta">Así de fácil</p>
+            <h2 id="titulo-proceso">Tu obra organizada en cuatro pasos</h2>
+            <p>Un solo lugar para comprar, cotizar y hacer seguimiento. Sin filas, sin llamadas y con toda la información a la mano.</p>
+          </div>
+        </div>
+
+        <ol class="rejilla-proceso lista-limpia">
+          <li class="proceso-paso">
+            <span class="proceso-paso__num">01</span>
+            <h3>Regístrate y accede</h3>
+            <p>Crea tu cuenta de cliente e inicia sesión. Tu perfil te da acceso a pedidos, cotizaciones y visitas.</p>
+          </li>
+          <li class="proceso-paso">
+            <span class="proceso-paso__num">02</span>
+            <h3>Elige tus materiales</h3>
+            <p>Explora el catálogo, consulta precios y existencias, y agrega los productos que necesita tu obra.</p>
+          </li>
+          <li class="proceso-paso">
+            <span class="proceso-paso__num">03</span>
+            <h3>Solicita o programa</h3>
+            <p>Pide una cotización especializada o agenda una visita técnica en la fecha que mejor te convenga.</p>
+          </li>
+          <li class="proceso-paso">
+            <span class="proceso-paso__num">04</span>
+            <h3>Confirma y haz seguimiento</h3>
+            <p>Recibe tus materiales y consulta el estado de cada pedido, cotización o visita desde tu panel.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO / CTA ===================== -->
+    <section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <div class="cta-final">
+          <div class="cta-final__texto">
+            <h2 id="titulo-contacto">¿Tienes un proyecto en mente? Empecemos hoy.</h2>
+            <p>Crea tu cuenta de cliente y accede al catálogo completo, solicita tu cotización y agenda tu visita técnica. Nuestro equipo está listo para acompañarte.</p>
+            <div class="cta-final__contacto">
+              <span><svg class="icono icono--sm" aria-hidden="true"><use href="#i-ubicacion"/></svg>Cra. 12 # 34-56, Sincelejo, Sucre</span>
+              <span><svg class="icono icono--sm" aria-hidden="true"><use href="#i-correo"/></svg>contacto@andresremodelaciones.com</span>
+              <span><svg class="icono icono--sm" aria-hidden="true"><use href="#i-reloj"/></svg>Lun a vie 7:00 a. m. – 5:00 p. m. · Sáb 8:00 a. m. – 12:00 m.</span>
+            </div>
+          </div>
+          <div class="cta-final__acciones">
+            <a class="btn btn--blanco btn--lg" href="registro.html">Crear mi cuenta</a>
+            <a class="btn btn--claro btn--lg" href="login.html">Ya tengo cuenta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-sitio">
+    <div class="contenedor">
+      <div class="pie-sitio__grid">
+        <div>
+          <a class="marca" href="index.html" aria-label="Andrés Remodelaciones, inicio">
+            <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+            <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+          </a>
+          <p class="pie-sitio__descripcion">Plataforma de gestión y comercialización de materiales de construcción. Compra, cotiza y agenda visitas técnicas con seguimiento en línea.</p>
+          <span class="pie-sitio__nota"><svg class="icono icono--sm" aria-hidden="true"><use href="#i-escudo"/></svg>Prototipo de interfaz · HTML y CSS sin JavaScript</span>
+        </div>
+        <div>
+          <h3>Explora</h3>
+          <ul>
+            <li><a href="#categorias">Categorías</a></li>
+            <li><a href="#catalogo">Catálogo destacado</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#proceso">Cómo funciona</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Servicios</h3>
+          <ul>
+            <li><a href="#catalogo">Pedidos de materiales</a></li>
+            <li><a href="#servicios">Cotizaciones</a></li>
+            <li><a href="#servicios">Visitas técnicas</a></li>
+            <li><a href="cliente/mensajes.html">Mensajería y documentos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Acceso</h3>
+          <ul>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="registro.html">Crear cuenta de cliente</a></li>
+            <li><a href="login.html#iniciar-sesion">Portal administrador</a></li>
+            <li><a href="cliente/panel.html">Portal cliente (demo)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie-sitio__base">
+        <span>© 2026 Andrés Remodelaciones. Todos los derechos reservados.</span>
+        <span>Proyecto académico SENA · Análisis y Desarrollo de Software</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmar pedido · Portal cliente · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ilu-cemento" viewBox="0 0 120 120"><rect x="27" y="32" width="66" height="70" rx="9" fill="#fff" opacity=".82"/><rect x="27" y="32" width="66" height="70" rx="9" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M35 32c2-9 13-13 25-13s23 4 25 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="39" y="52" width="42" height="10" rx="3" fill="currentColor"/><rect x="39" y="70" width="29" height="6" rx="3" fill="currentColor" opacity=".5"/><rect x="39" y="82" width="38" height="6" rx="3" fill="currentColor" opacity=".32"/></symbol>
+    <symbol id="ilu-ladrillos" viewBox="0 0 120 120"><g fill="currentColor"><rect x="16" y="28" width="41" height="20" rx="4.5"/><rect x="63" y="28" width="41" height="20" rx="4.5" opacity=".88"/><rect x="21" y="54" width="41" height="20" rx="4.5" opacity=".92"/><rect x="68" y="54" width="36" height="20" rx="4.5" opacity=".8"/><rect x="16" y="80" width="41" height="20" rx="4.5" opacity=".86"/><rect x="63" y="80" width="41" height="20" rx="4.5"/></g></symbol>
+    <symbol id="ilu-plomeria" viewBox="0 0 120 120"><path d="M38 26v38a20 20 0 0 0 20 20h28" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" opacity=".22"/><path d="M38 26v38a20 20 0 0 0 20 20h28" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><rect x="23" y="17" width="30" height="13" rx="4.5" fill="currentColor"/><rect x="77" y="71" width="13" height="30" rx="4.5" fill="currentColor"/><path d="M38 36v31a11 11 0 0 0 11 11h25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR CLIENTE ============ -->
+    <aside class="sidebar" aria-label="Menú del portal cliente">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal cliente">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal cliente">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Mi cuenta</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel principal</a>
+          <a class="sidebar__enlace" href="catalogo.html"><svg class="icono" aria-hidden="true"><use href="#i-catalogo"/></svg>Catálogo</a>
+          <a class="sidebar__enlace" href="carrito.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Nuevo pedido</a>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Mis pedidos</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Solicitudes</p>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">1</span></a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Cuenta</p>
+          <a class="sidebar__enlace" href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">TR</span>
+          <div><strong>Tatiana Rodríguez</strong><span>Cliente · Cuenta activa</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal cliente</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <a href="catalogo.html">Catálogo</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Nuevo pedido</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Tatiana Rodríguez">
+              <span class="avatar avatar--sm">TR</span>
+              <span class="usuario-menu__texto"><strong>Tatiana Rodríguez</strong><span>Cliente</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+              <a href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Mis pedidos</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../admin/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Ir al portal Administrador</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Confirmar pedido</h1>
+              <p class="pagina__subtitulo">Revisa los materiales seleccionados, completa los datos de entrega y confirma tu pedido. Después podrás hacer seguimiento desde «Mis pedidos».</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--secundario" href="catalogo.html"><svg class="icono" aria-hidden="true"><use href="#i-catalogo"/></svg>Seguir comprando</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--info">
+            <svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg>
+            <span><strong>Compra como clienta autenticada.</strong> Estás registrando este pedido como Tatiana Rodríguez. Solo los usuarios registrados y autenticados pueden realizar compras.</span>
+          </p>
+
+          <form class="layout-lateral layout-lateral--ancho" action="../confirmacion-pedido.html" method="get">
+
+            <!-- ============ COLUMNA PRINCIPAL ============ -->
+            <div class="pila pila--lg">
+
+              <!-- Materiales -->
+              <section class="tarjeta" aria-labelledby="titulo-materiales">
+                <header class="tarjeta__cabecera">
+                  <div>
+                    <h2 id="titulo-materiales">Materiales seleccionados</h2>
+                    <p>3 referencias · 524 unidades en total</p>
+                  </div>
+                  <a class="enlace-flecha" href="catalogo.html">Agregar más productos <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </header>
+                <div class="tarjeta__cuerpo">
+
+                  <div class="item-carrito">
+                    <span class="mini-figura mini-figura--lg figura-cemento"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg></span>
+                    <div class="item-carrito__info">
+                      <strong><a href="producto.html">Cemento Portland gris 50 kg</a></strong>
+                      <span>CEM-001 · $ 32.900 por bulto · 240 disponibles</span>
+                    </div>
+                    <label class="cantidad-control" for="cant-cemento">
+                      <span>Cant.</span>
+                      <input type="number" id="cant-cemento" name="cant_cem001" value="20" min="1" max="240" step="1" inputmode="numeric" required>
+                    </label>
+                    <div class="item-carrito__importe">
+                      <strong>$ 658.000</strong>
+                      <a href="catalogo.html" aria-label="Quitar Cemento Portland gris 50 kg del pedido">Quitar</a>
+                    </div>
+                  </div>
+
+                  <div class="item-carrito">
+                    <span class="mini-figura mini-figura--lg figura-ladrillos"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-ladrillos"/></svg></span>
+                    <div class="item-carrito__info">
+                      <strong>Ladrillo farol rojo 6 huecos</strong>
+                      <span>LAD-001 · $ 1.450 por unidad · 4.800 disponibles</span>
+                    </div>
+                    <label class="cantidad-control" for="cant-ladrillo">
+                      <span>Cant.</span>
+                      <input type="number" id="cant-ladrillo" name="cant_lad001" value="500" min="1" max="4800" step="1" inputmode="numeric" required>
+                    </label>
+                    <div class="item-carrito__importe">
+                      <strong>$ 725.000</strong>
+                      <a href="catalogo.html" aria-label="Quitar Ladrillo farol rojo 6 huecos del pedido">Quitar</a>
+                    </div>
+                  </div>
+
+                  <div class="item-carrito">
+                    <span class="mini-figura mini-figura--lg figura-plomeria"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-plomeria"/></svg></span>
+                    <div class="item-carrito__info">
+                      <strong>Tubo PVC sanitario 4" x 6 m</strong>
+                      <span>PLM-001 · $ 56.800 por unidad · 60 disponibles</span>
+                    </div>
+                    <label class="cantidad-control" for="cant-tubo">
+                      <span>Cant.</span>
+                      <input type="number" id="cant-tubo" name="cant_plm001" value="4" min="1" max="60" step="1" inputmode="numeric" required>
+                    </label>
+                    <div class="item-carrito__importe">
+                      <strong>$ 227.200</strong>
+                      <a href="catalogo.html" aria-label="Quitar Tubo PVC sanitario 4 pulgadas x 6 m del pedido">Quitar</a>
+                    </div>
+                  </div>
+                </div>
+                <footer class="tarjeta__pie">
+                  <p class="texto-pequeno texto-sec">Las cantidades se validan contra el inventario disponible al confirmar el pedido. Si un producto no tiene existencias suficientes, se te notificará antes de registrarlo.</p>
+                </footer>
+              </section>
+
+              <!-- Datos de entrega -->
+              <section class="tarjeta" aria-labelledby="titulo-entrega">
+                <header class="tarjeta__cabecera">
+                  <div>
+                    <h2 id="titulo-entrega">Datos de entrega</h2>
+                    <p>Indica dónde y cuándo quieres recibir tus materiales.</p>
+                  </div>
+                </header>
+                <div class="tarjeta__cuerpo">
+                  <div class="form-rejilla">
+                    <div class="campo campo--ancho">
+                      <label class="etiqueta" for="direccion-entrega">Dirección de entrega <span class="requerido" aria-hidden="true">*</span></label>
+                      <input class="control" type="text" id="direccion-entrega" name="direccion_entrega" value="Calle 45 # 23-18, Barrio La Floresta" autocomplete="street-address" maxlength="120" required>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="ciudad-entrega">Municipio o ciudad <span class="requerido" aria-hidden="true">*</span></label>
+                      <select class="control" id="ciudad-entrega" name="ciudad_entrega" autocomplete="address-level2" required>
+                        <option value="Sincelejo" selected>Sincelejo, Sucre</option>
+                        <option value="Corozal">Corozal, Sucre</option>
+                        <option value="Montería">Montería, Córdoba</option>
+                        <option value="Cartagena">Cartagena, Bolívar</option>
+                      </select>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="fecha-entrega">Fecha deseada de entrega <span class="requerido" aria-hidden="true">*</span></label>
+                      <input class="control" type="date" id="fecha-entrega" name="fecha_entrega" value="2026-12-22" min="2026-12-21" max="2026-12-31" required>
+                      <p class="ayuda">Entrega estimada: 24–48 horas hábiles.</p>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="recibe">Persona que recibe <span class="requerido" aria-hidden="true">*</span></label>
+                      <input class="control" type="text" id="recibe" name="recibe" value="Tatiana Rodríguez" autocomplete="name" maxlength="80" required>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="telefono-entrega">Teléfono de contacto <span class="requerido" aria-hidden="true">*</span></label>
+                      <input class="control" type="tel" id="telefono-entrega" name="telefono_entrega" value="300 123 4567" autocomplete="tel" inputmode="tel" pattern="[0-9+()\s-]{7,18}" required>
+                    </div>
+                    <fieldset class="campo campo--ancho">
+                      <legend class="etiqueta">Franja horaria de entrega <span class="requerido" aria-hidden="true">*</span></legend>
+                      <div class="opciones-rejilla mt-1">
+                        <label class="opcion-radio">
+                          <input type="radio" name="franja_entrega" value="manana" checked required>
+                          <span><strong>Mañana</strong><small>8:00 a. m. – 12:00 m.</small></span>
+                        </label>
+                        <label class="opcion-radio">
+                          <input type="radio" name="franja_entrega" value="tarde">
+                          <span><strong>Tarde</strong><small>2:00 p. m. – 6:00 p. m.</small></span>
+                        </label>
+                      </div>
+                    </fieldset>
+                    <div class="campo campo--ancho">
+                      <label class="etiqueta" for="notas-entrega">Indicaciones para la entrega <span class="texto-sec">(opcional)</span></label>
+                      <textarea class="control" id="notas-entrega" name="notas_entrega" maxlength="300" placeholder="Ej.: Torre 2, apartamento 302. Llamar antes de llegar. El acceso de carga es por la carrera 24."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Método de pago -->
+              <section class="tarjeta" aria-labelledby="titulo-pago">
+                <header class="tarjeta__cabecera">
+                  <div>
+                    <h2 id="titulo-pago">Método de pago</h2>
+                    <p>Elige cómo quieres pagar tu pedido.</p>
+                  </div>
+                </header>
+                <div class="tarjeta__cuerpo pila">
+                  <div class="opciones-rejilla">
+                    <label class="opcion-radio">
+                      <input type="radio" name="metodo_pago" value="contra-entrega" checked required>
+                      <span><strong>Pago contra entrega</strong><small>Paga en efectivo o con datáfono al recibir tus materiales.</small></span>
+                    </label>
+                    <label class="opcion-radio">
+                      <input type="radio" name="metodo_pago" value="transferencia">
+                      <span><strong>Transferencia bancaria</strong><small>Te enviamos los datos de la cuenta por correo para confirmar el pago.</small></span>
+                    </label>
+                    <label class="opcion-radio">
+                      <input type="radio" name="metodo_pago" value="tarjeta">
+                      <span><strong>Tarjeta débito o crédito</strong><small>Pago en línea con pasarela segura al confirmar el pedido.</small></span>
+                    </label>
+                  </div>
+                  <p class="aviso aviso--neutro">
+                    <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+                    <span><strong>Compra protegida.</strong> Al confirmar el pedido se descuentan las existencias del inventario y recibirás el radicado y la confirmación en tu correo y en tu panel.</span>
+                  </p>
+                </div>
+              </section>
+            </div>
+
+            <!-- ============ RESUMEN (COLUMNA FIJA) ============ -->
+            <aside class="columna-fija" aria-labelledby="titulo-resumen">
+              <section class="tarjeta">
+                <header class="tarjeta__cabecera">
+                  <h2 id="titulo-resumen">Resumen del pedido</h2>
+                </header>
+                <div class="tarjeta__cuerpo pila">
+                  <div class="resumen-pedido">
+                    <div class="resumen-fila"><span>Productos (3 referencias)</span><strong>$ 1.610.200</strong></div>
+                    <div class="resumen-fila"><span>Envío zona urbana</span><strong>$ 85.000</strong></div>
+                    <div class="resumen-fila"><span>IVA</span><strong>Incluido</strong></div>
+                    <div class="resumen-total"><span>Total a pagar</span><strong>$ 1.695.200</strong></div>
+                    <p class="resumen-nota">Los precios publicados incluyen IVA. El valor del envío aplica para entregas en la zona urbana de Sincelejo.</p>
+                  </div>
+
+                  <hr class="divisor">
+
+                  <label class="opcion">
+                    <input type="checkbox" name="acepto_terminos" value="1" required>
+                    <span>Acepto los <a href="#condiciones">términos y condiciones</a> de compra y autorizo el tratamiento de mis datos personales. <span class="requerido" aria-hidden="true">*</span></span>
+                  </label>
+
+                  <div class="pila pila--sm">
+                    <button class="btn btn--primario btn--lg btn--bloque" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Confirmar pedido</button>
+                    <a class="btn btn--secundario btn--bloque" href="catalogo.html">Cancelar y seguir comprando</a>
+                  </div>
+
+                  <p class="resumen-nota" id="condiciones">Al confirmar, el sistema valida la disponibilidad en inventario y calcula el total del pedido. Si cancelas antes de confirmar, el pedido no se registra.</p>
+
+                  <p class="resumen-nota"><svg class="icono icono--sm" aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><use href="#i-reloj"/></svg> Tiempo estimado de entrega: 24–48 horas hábiles.</p>
+                </div>
+              </section>
+            </aside>
+          </form>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de visitas técnicas · Portal administrador · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-inventario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ADMIN ============ -->
+    <aside class="sidebar" aria-label="Menú del portal administrador">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal administrador">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal administrador">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">General</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel administrativo</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Gestión</p>
+          <a class="sidebar__enlace" href="usuarios.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Usuarios</a>
+          <a class="sidebar__enlace" href="productos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Productos</a>
+          <a class="sidebar__enlace" href="categorias.html"><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg>Categorías</a>
+          <a class="sidebar__enlace" href="inventario.html"><svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>Inventario</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Operación</p>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Pedidos</a>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Comunicación</p>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes y documentos <span class="conteo">3</span></a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">AR</span>
+          <div><strong>Andrés Ramírez</strong><span>Administrador</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal administrador</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Visitas técnicas</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Andrés Ramírez">
+              <span class="avatar avatar--sm avatar--violeta">AR</span>
+              <span class="usuario-menu__texto"><strong>Andrés Ramírez</strong><span>Administrador</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">3</span></a>
+              <a href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Gestionar cotizaciones</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../cliente/visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Ver agenda como cliente</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Gestión de visitas técnicas</h1>
+              <p class="pagina__subtitulo">Administra la programación de visitas solicitadas por los clientes: asigna técnicos, confirma, reprograma o registra su realización. Cada cambio notifica al cliente.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--secundario" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajería</a>
+              <a class="btn btn--primario" href="#disponibilidad"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Configurar disponibilidad</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--info">
+            <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+            <span><strong>Agenda basada en fechas disponibles.</strong> Los clientes solo pueden solicitar visitas en las fechas y franjas habilitadas. Al actualizar una visita, el estado queda visible en el portal del cliente y se envía la notificación.</span>
+          </p>
+
+          <!-- KPIs -->
+          <section class="rejilla-kpi" aria-label="Resumen de visitas">
+            <article class="kpi kpi--azul">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Visitas esta semana</p><p class="kpi__valor">4</p><p class="kpi__meta">21 y 22 de diciembre · 2 confirmadas</p></div>
+            </article>
+            <article class="kpi">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Pendientes por asignar</p><p class="kpi__valor">2</p><p class="kpi__meta">Requieren técnico y confirmación</p></div>
+            </article>
+            <article class="kpi kpi--verde">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Realizadas este mes</p><p class="kpi__valor">3</p><p class="kpi__meta">Última: 18 dic 2026 · Camila Ospina</p></div>
+            </article>
+            <article class="kpi kpi--violeta">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Reprogramadas</p><p class="kpi__valor">1</p><p class="kpi__meta">VIS-2026-004 · nueva fecha 29 dic</p></div>
+            </article>
+          </section>
+
+          <!-- ============ AGENDA FILTRABLE ============ -->
+          <section class="filtrable" id="visitas" aria-label="Agenda de visitas técnicas">
+            <div class="tarjeta">
+              <div class="tarjeta__cabecera">
+                <div class="filtros-grupo">
+                  <span class="filtros-grupo__titulo">Estado:</span>
+                  <div class="filtros" role="group" aria-label="Filtrar visitas por estado">
+                    <input class="sr-only" type="radio" name="filtro-visitas" id="vis-todas" checked>
+                    <label for="vis-todas">Todas <span class="conteo">9</span></label>
+                    <input class="sr-only" type="radio" name="filtro-visitas" id="vis-pendiente">
+                    <label for="vis-pendiente">Pendientes <span class="conteo">2</span></label>
+                    <input class="sr-only" type="radio" name="filtro-visitas" id="vis-confirmada">
+                    <label for="vis-confirmada">Confirmadas <span class="conteo">2</span></label>
+                    <input class="sr-only" type="radio" name="filtro-visitas" id="vis-reprogramada">
+                    <label for="vis-reprogramada">Reprogramadas <span class="conteo">1</span></label>
+                    <input class="sr-only" type="radio" name="filtro-visitas" id="vis-realizada">
+                    <label for="vis-realizada">Realizadas <span class="conteo">3</span></label>
+                    <input class="sr-only" type="radio" name="filtro-visitas" id="vis-cancelada">
+                    <label for="vis-cancelada">Canceladas <span class="conteo">1</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tabla-wrap">
+                <table class="tabla tabla--fluida">
+                  <thead>
+                    <tr>
+                      <th>Radicado</th>
+                      <th>Fecha y franja</th>
+                      <th>Cliente</th>
+                      <th>Tipo de visita</th>
+                      <th>Estado</th>
+                      <th>Técnico</th>
+                      <th class="celda-num">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- VIS-2026-006 -->
+                    <tr data-estado="confirmada">
+                      <td><strong class="celda-fuerte">VIS-2026-006</strong></td>
+                      <td>Lun 21 dic 2026<span class="celda-sec">10:00 a. m. – 12:00 m.</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--verde avatar--sm">TR</span><div><strong>Tatiana Rodríguez</strong><small>Sincelejo</small></div></div></td>
+                      <td>Toma de medidas</td>
+                      <td><span class="badge badge--exito">Confirmada</span></td>
+                      <td>Carlos Méndez</td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-006">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-006" data-estado="confirmada">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-006 · Tatiana Rodríguez · Confirmada</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Calle 45 # 23-18, Barrio La Floresta, Sincelejo</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Tatiana Rodríguez · 300 123 4567</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitud asociada</span><span class="dato__valor">COT-2026-018 · Remodelación cocina y baño</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitada el</span><span class="dato__valor">16 dic 2026 · confirmada el mismo día</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Necesidad del cliente</span>
+                                <span>Tomar medidas de cocina y baño para la remodelación del Apartamento 302 y revisar el punto hidráulico de la lavadora.</span>
+                              </div>
+                              <a class="enlace-flecha" href="mensajes.html">Abrir conversación con el cliente <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-tecnico-006">Técnico asignado</label>
+                                  <select class="control" id="vis-tecnico-006" name="tecnico">
+                                    <option value="">Sin asignar</option>
+                                    <option value="Carlos Méndez" selected>Carlos Méndez</option>
+                                    <option value="Diana Salas">Diana Salas</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-006">Estado</label>
+                                  <select class="control" id="vis-estado-006" name="estado" required>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada" selected>Confirmada</option>
+                                    <option value="reprogramada">Reprogramada</option>
+                                    <option value="realizada">Realizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-fecha-006">Fecha</label>
+                                  <input class="control" type="date" id="vis-fecha-006" name="fecha" value="2026-12-21" required>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-franja-006">Franja horaria</label>
+                                  <select class="control" id="vis-franja-006" name="franja" required>
+                                    <option value="8-10">8:00 a. m. – 10:00 a. m.</option>
+                                    <option value="10-12" selected>10:00 a. m. – 12:00 m.</option>
+                                    <option value="14-16">2:00 p. m. – 4:00 p. m.</option>
+                                  </select>
+                                </div>
+                                <div class="campo campo--ancho">
+                                  <label class="etiqueta" for="vis-obs-006">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-006" name="observaciones" placeholder="Ej.: El técnico Carlos Méndez te contactará antes de llegar." maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- VIS-2026-007 -->
+                    <tr data-estado="pendiente">
+                      <td><strong class="celda-fuerte">VIS-2026-007</strong></td>
+                      <td>Lun 21 dic 2026<span class="celda-sec">2:00 p. m. – 4:00 p. m.</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--azul avatar--sm">JH</span><div><strong>Jorge Herrera</strong><small>Sincelejo</small></div></div></td>
+                      <td>Asesoría en obra</td>
+                      <td><span class="badge badge--alerta">Pendiente</span></td>
+                      <td><span class="texto-sec">Sin asignar</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-007">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-007" data-estado="pendiente">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-007 · Jorge Herrera · Pendiente</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Vereda Las Palmas, km 3 vía a Tolú, Sincelejo</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Jorge Herrera · 320 448 7710</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitud asociada</span><span class="dato__valor">COT-2026-017 · Muro perimetral</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitada el</span><span class="dato__valor">18 dic 2026 · 9:05 a. m.</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Necesidad del cliente</span>
+                                <span>Asesoría para el muro perimetral: revisar el lote, el acceso para el camión y las condiciones del terreno.</span>
+                              </div>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-tecnico-007">Técnico asignado</label>
+                                  <select class="control" id="vis-tecnico-007" name="tecnico">
+                                    <option value="" selected>Sin asignar</option>
+                                    <option value="Carlos Méndez">Carlos Méndez</option>
+                                    <option value="Diana Salas">Diana Salas</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-007">Estado</label>
+                                  <select class="control" id="vis-estado-007" name="estado" required>
+                                    <option value="pendiente" selected>Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="reprogramada">Reprogramada</option>
+                                    <option value="realizada">Realizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-fecha-007">Fecha</label>
+                                  <input class="control" type="date" id="vis-fecha-007" name="fecha" value="2026-12-21" required>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-franja-007">Franja horaria</label>
+                                  <select class="control" id="vis-franja-007" name="franja" required>
+                                    <option value="8-10">8:00 a. m. – 10:00 a. m.</option>
+                                    <option value="10-12">10:00 a. m. – 12:00 m.</option>
+                                    <option value="14-16" selected>2:00 p. m. – 4:00 p. m.</option>
+                                  </select>
+                                </div>
+                                <div class="campo campo--ancho">
+                                  <label class="etiqueta" for="vis-obs-007">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-007" name="observaciones" placeholder="Ej.: Asignar técnico antes del lunes para confirmar la visita." maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- VIS-2026-008 -->
+                    <tr data-estado="pendiente">
+                      <td><strong class="celda-fuerte">VIS-2026-008</strong></td>
+                      <td>Mar 22 dic 2026<span class="celda-sec">8:00 a. m. – 10:00 a. m.</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--rosa avatar--sm">MC</span><div><strong>Mariluz Calderón</strong><small>Sincelejo</small></div></div></td>
+                      <td>Revisión técnica</td>
+                      <td><span class="badge badge--alerta">Pendiente</span></td>
+                      <td><span class="texto-sec">Sin asignar</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-008">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-008" data-estado="pendiente">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-008 · Mariluz Calderón · Pendiente</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Calle 20 # 15-40, Local 2, Centro, Sincelejo</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Mariluz Calderón · 310 555 0182</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitud asociada</span><span class="dato__valor">COT-2026-016 · Adecuación de local comercial</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitada el</span><span class="dato__valor">17 dic 2026 · 4:20 p. m.</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Necesidad del cliente</span>
+                                <span>Revisión del local para la adecuación: medidas, cielo raso, divisiones en drywall y puntos eléctricos para vitrinas.</span>
+                              </div>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-tecnico-008">Técnico asignado</label>
+                                  <select class="control" id="vis-tecnico-008" name="tecnico">
+                                    <option value="" selected>Sin asignar</option>
+                                    <option value="Carlos Méndez">Carlos Méndez</option>
+                                    <option value="Diana Salas">Diana Salas</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-008">Estado</label>
+                                  <select class="control" id="vis-estado-008" name="estado" required>
+                                    <option value="pendiente" selected>Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="reprogramada">Reprogramada</option>
+                                    <option value="realizada">Realizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-fecha-008">Fecha</label>
+                                  <input class="control" type="date" id="vis-fecha-008" name="fecha" value="2026-12-22" required>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-franja-008">Franja horaria</label>
+                                  <select class="control" id="vis-franja-008" name="franja" required>
+                                    <option value="8-10" selected>8:00 a. m. – 10:00 a. m.</option>
+                                    <option value="10-12">10:00 a. m. – 12:00 m.</option>
+                                    <option value="14-16">2:00 p. m. – 4:00 p. m.</option>
+                                  </select>
+                                </div>
+                                <div class="campo campo--ancho">
+                                  <label class="etiqueta" for="vis-obs-008">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-008" name="observaciones" placeholder="Ej.: Asignar técnica para revisión de cielo raso y red eléctrica." maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- VIS-2026-009 -->
+                    <tr data-estado="confirmada">
+                      <td><strong class="celda-fuerte">VIS-2026-009</strong></td>
+                      <td>Mar 22 dic 2026<span class="celda-sec">10:00 a. m. – 12:00 m.</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--sm">LG</span><div><strong>Luis F. Gómez</strong><small>Corozal</small></div></div></td>
+                      <td>Toma de medidas</td>
+                      <td><span class="badge badge--exito">Confirmada</span></td>
+                      <td>Diana Salas</td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-009">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-009" data-estado="confirmada">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-009 · Luis F. Gómez · Confirmada</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Calle 30 # 22-14, Barrio La Unión, Corozal</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Luis Fernando Gómez · 311 209 6634</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitud asociada</span><span class="dato__valor">COT-2026-015 · Ampliación vivienda segundo piso</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitada el</span><span class="dato__valor">15 dic 2026 · 11:10 a. m.</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Necesidad del cliente</span>
+                                <span>Toma de medidas para la ampliación de 70 m² en segundo piso y revisión de la estructura existente.</span>
+                              </div>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-tecnico-009">Técnico asignado</label>
+                                  <select class="control" id="vis-tecnico-009" name="tecnico">
+                                    <option value="">Sin asignar</option>
+                                    <option value="Carlos Méndez">Carlos Méndez</option>
+                                    <option value="Diana Salas" selected>Diana Salas</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-009">Estado</label>
+                                  <select class="control" id="vis-estado-009" name="estado" required>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada" selected>Confirmada</option>
+                                    <option value="reprogramada">Reprogramada</option>
+                                    <option value="realizada">Realizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-fecha-009">Fecha</label>
+                                  <input class="control" type="date" id="vis-fecha-009" name="fecha" value="2026-12-22" required>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-franja-009">Franja horaria</label>
+                                  <select class="control" id="vis-franja-009" name="franja" required>
+                                    <option value="8-10">8:00 a. m. – 10:00 a. m.</option>
+                                    <option value="10-12" selected>10:00 a. m. – 12:00 m.</option>
+                                    <option value="14-16">2:00 p. m. – 4:00 p. m.</option>
+                                  </select>
+                                </div>
+                                <div class="campo campo--ancho">
+                                  <label class="etiqueta" for="vis-obs-009">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-009" name="observaciones" placeholder="Ej.: Diana Salas viaja desde Sincelejo a las 9:00 a. m." maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- VIS-2026-005 -->
+                    <tr data-estado="realizada">
+                      <td><strong class="celda-fuerte">VIS-2026-005</strong></td>
+                      <td>Vie 18 dic 2026<span class="celda-sec">2:00 p. m. – 4:00 p. m.</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--gris avatar--sm">CO</span><div><strong>Camila Ospina</strong><small>Sincelejo</small></div></div></td>
+                      <td>Asesoría en obra</td>
+                      <td><span class="badge badge--exito">Realizada</span></td>
+                      <td>Diana Salas</td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-005">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-005" data-estado="realizada">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-005 · Camila Ospina · Realizada</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Zona Industrial, km 2 vía a Corozal, Sincelejo</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Camila Ospina · 301 774 2290</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Solicitud asociada</span><span class="dato__valor">COT-2026-014 · Placa de contrapiso bodega</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Realizada el</span><span class="dato__valor">18 dic 2026 · 4:10 p. m.</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Resultado de la visita</span>
+                                <span>Se recomendó placa de 12 cm con malla electrosoldada y se confirmó el acceso para el camión mezclador.</span>
+                              </div>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-005">Estado</label>
+                                  <select class="control" id="vis-estado-005" name="estado" required>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="reprogramada">Reprogramada</option>
+                                    <option value="realizada" selected>Realizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-obs-005">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-005" name="observaciones" placeholder="Opcional" maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- VIS-2026-004 -->
+                    <tr data-estado="reprogramada">
+                      <td><strong class="celda-fuerte">VIS-2026-004</strong></td>
+                      <td>Mié 16 dic 2026<span class="celda-sec">8:00 a. m. – 10:00 a. m. · Nueva fecha: 29 dic</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--gris avatar--sm">SM</span><div><strong>Sofía Martínez</strong><small>Sincelejo</small></div></div></td>
+                      <td>Revisión técnica</td>
+                      <td><span class="badge badge--alerta">Reprogramada</span></td>
+                      <td>Carlos Méndez</td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-004">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-004" data-estado="reprogramada">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-004 · Sofía Martínez · Reprogramada</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Carrera 18 # 40-12, Barrio Majagual, Sincelejo</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Sofía Martínez · 318 330 5519</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Motivo</span><span class="dato__valor">Revisión de humedad en baño principal</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Nueva fecha propuesta</span><span class="dato__valor">Martes 29 dic 2026 · 8:00 a. m. – 10:00 a. m.</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Observación del cliente</span>
+                                <span>«Solicito reprogramar por calamidad doméstica. ¿Es posible el 29 de diciembre en la mañana?»</span>
+                              </div>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-tecnico-004">Técnico asignado</label>
+                                  <select class="control" id="vis-tecnico-004" name="tecnico">
+                                    <option value="Carlos Méndez" selected>Carlos Méndez</option>
+                                    <option value="Diana Salas">Diana Salas</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-004">Estado</label>
+                                  <select class="control" id="vis-estado-004" name="estado" required>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="reprogramada" selected>Reprogramada</option>
+                                    <option value="realizada">Realizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-fecha-004">Nueva fecha</label>
+                                  <input class="control" type="date" id="vis-fecha-004" name="fecha" value="2026-12-29" min="2026-12-19" required>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-franja-004">Franja horaria</label>
+                                  <select class="control" id="vis-franja-004" name="franja" required>
+                                    <option value="8-10" selected>8:00 a. m. – 10:00 a. m.</option>
+                                    <option value="10-12">10:00 a. m. – 12:00 m.</option>
+                                    <option value="14-16">2:00 p. m. – 4:00 p. m.</option>
+                                  </select>
+                                </div>
+                                <div class="campo campo--ancho">
+                                  <label class="etiqueta" for="vis-obs-004">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-004" name="observaciones" value="Confirmamos tu visita para el 29 de diciembre en la mañana con el técnico Carlos Méndez." maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- VIS-2026-003 -->
+                    <tr data-estado="realizada">
+                      <td><strong class="celda-fuerte">VIS-2026-003</strong></td>
+                      <td>Sáb 12 dic 2026<span class="celda-sec">8:00 a. m. – 10:00 a. m.</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--verde avatar--sm">TR</span><div><strong>Tatiana Rodríguez</strong><small>Sincelejo</small></div></div></td>
+                      <td>Asesoría en obra</td>
+                      <td><span class="badge badge--exito">Realizada</span></td>
+                      <td>Diana Salas</td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-003">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-003" data-estado="realizada">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-003 · Tatiana Rodríguez · Realizada</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Calle 45 # 23-18, Barrio La Floresta, Sincelejo</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Tatiana Rodríguez · 300 123 4567</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Tipo de visita</span><span class="dato__valor">Asesoría en obra</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Realizada el</span><span class="dato__valor">12 dic 2026 · 10:05 a. m.</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Resultado de la visita</span>
+                                <span>Se levantó la lista preliminar de materiales para la remodelación de cocina y baño. La clienta solicitó cotización formal.</span>
+                              </div>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-003">Estado</label>
+                                  <select class="control" id="vis-estado-003" name="estado" required>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="reprogramada">Reprogramada</option>
+                                    <option value="realizada" selected>Realizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-obs-003">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-003" name="observaciones" placeholder="Opcional" maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- VIS-2026-002 -->
+                    <tr data-estado="cancelada">
+                      <td><strong class="celda-fuerte">VIS-2026-002</strong></td>
+                      <td>Mié 2 dic 2026<span class="celda-sec">8:00 a. m. – 10:00 a. m.</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--gris avatar--sm">SM</span><div><strong>Sofía Martínez</strong><small>Sincelejo</small></div></div></td>
+                      <td>Revisión técnica</td>
+                      <td><span class="badge badge--peligro">Cancelada</span></td>
+                      <td>Diana Salas</td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-002">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-002" data-estado="cancelada">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-002 · Sofía Martínez · Cancelada</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Carrera 18 # 40-12, Barrio Majagual, Sincelejo</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Sofía Martínez · 318 330 5519</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Motivo</span><span class="dato__valor">Revisión de filtraciones en cubierta</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Cancelada el</span><span class="dato__valor">1 dic 2026 · con 24 horas de anticipación</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Observación</span>
+                                <span>La clienta canceló porque la obra se aplazó para el primer trimestre de 2027. Se liberó la franja en la agenda.</span>
+                              </div>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-002">Estado</label>
+                                  <select class="control" id="vis-estado-002" name="estado" required>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="reprogramada">Reprogramada</option>
+                                    <option value="realizada">Realizada</option>
+                                    <option value="cancelada" selected>Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-obs-002">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-002" name="observaciones" placeholder="Opcional" maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- VIS-2026-001 -->
+                    <tr data-estado="realizada">
+                      <td><strong class="celda-fuerte">VIS-2026-001</strong></td>
+                      <td>Sáb 28 nov 2026<span class="celda-sec">10:00 a. m. – 12:00 m.</span></td>
+                      <td><div class="celda-usuario"><span class="avatar avatar--verde avatar--sm">TR</span><div><strong>Tatiana Rodríguez</strong><small>Sincelejo</small></div></div></td>
+                      <td>Asesoría en obra</td>
+                      <td><span class="badge badge--exito">Realizada</span></td>
+                      <td>Diana Salas</td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#detalle-vis-001">Gestionar</a></div></td>
+                    </tr>
+                    <tr class="fila-detalle" id="detalle-vis-001" data-estado="realizada">
+                      <td colspan="7">
+                        <div class="detalle-panel">
+                          <div class="detalle-panel__cerrar">
+                            <strong>VIS-2026-001 · Tatiana Rodríguez · Realizada</strong>
+                            <a class="enlace-sutil" href="#visitas">Cerrar detalle</a>
+                          </div>
+                          <div class="detalle-panel__rejilla">
+                            <div class="detalle-columna">
+                              <h4>Datos de la visita</h4>
+                              <div class="datos-grid">
+                                <div class="dato"><span class="dato__etiqueta">Dirección</span><span class="dato__valor">Calle 45 # 23-18, Barrio La Floresta, Sincelejo</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Persona que atiende</span><span class="dato__valor">Tatiana Rodríguez · 300 123 4567</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Tipo de visita</span><span class="dato__valor">Asesoría en obra</span></div>
+                                <div class="dato"><span class="dato__etiqueta">Realizada el</span><span class="dato__valor">28 nov 2026 · 12:00 m.</span></div>
+                              </div>
+                              <div class="caja-dato">
+                                <span class="caja-dato__titulo">Resultado de la visita</span>
+                                <span>Primera asesoría para la remodelación. La clienta quedó interesada en cotizar la placa del segundo piso y la cocina.</span>
+                              </div>
+                            </div>
+                            <form class="detalle-panel__form" action="visitas.html#actualizado" method="get">
+                              <h4>Gestionar visita</h4>
+                              <div class="form-inline">
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-estado-001">Estado</label>
+                                  <select class="control" id="vis-estado-001" name="estado" required>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="reprogramada">Reprogramada</option>
+                                    <option value="realizada" selected>Realizada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                  </select>
+                                </div>
+                                <div class="campo">
+                                  <label class="etiqueta" for="vis-obs-001">Observaciones para el cliente</label>
+                                  <input class="control" type="text" id="vis-obs-001" name="observaciones" placeholder="Opcional" maxlength="160">
+                                </div>
+                                <div class="form-acciones">
+                                  <button class="btn btn--primario btn--sm" type="submit">Guardar y notificar al cliente</button>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <footer class="tarjeta__pie">
+                <p class="texto-pequeno texto-sec"><svg class="icono icono--sm" aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><use href="#i-info"/></svg> Selecciona «Gestionar» para asignar un técnico, cambiar la fecha o actualizar el estado de la visita. El cliente recibe la notificación del cambio.</p>
+              </footer>
+            </div>
+          </section>
+
+          <!-- ============ DISPONIBILIDAD Y EQUIPO ============ -->
+          <div class="cols-2">
+
+            <section class="tarjeta" id="disponibilidad" aria-labelledby="titulo-disponibilidad">
+              <header class="tarjeta__cabecera">
+                <div>
+                  <h2 id="titulo-disponibilidad">Disponibilidad para visitas técnicas</h2>
+                  <p>Configura los días, franjas y cupos que los clientes podrán elegir al programar una visita.</p>
+                </div>
+              </header>
+              <div class="tarjeta__cuerpo">
+                <form class="formulario" action="visitas.html#disponibilidad-guardada" method="get">
+                  <fieldset class="grupo-campo">
+                    <legend class="subtitulo-grupo">Días disponibles</legend>
+                    <div class="dias-disponibles">
+                      <label class="dia-opcion"><input type="checkbox" name="dia_lunes" value="1" checked>Lunes</label>
+                      <label class="dia-opcion"><input type="checkbox" name="dia_martes" value="1" checked>Martes</label>
+                      <label class="dia-opcion"><input type="checkbox" name="dia_miercoles" value="1" checked>Miércoles</label>
+                      <label class="dia-opcion"><input type="checkbox" name="dia_jueves" value="1" checked>Jueves</label>
+                      <label class="dia-opcion"><input type="checkbox" name="dia_viernes" value="1" checked>Viernes</label>
+                      <label class="dia-opcion"><input type="checkbox" name="dia_sabado" value="1" checked>Sábado</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="grupo-campo">
+                    <legend class="subtitulo-grupo">Franjas horarias habilitadas</legend>
+                    <div class="selector-franjas">
+                      <label class="franja-opcion">
+                        <input type="checkbox" name="franja_8_10" value="1" checked>
+                        <span><strong>8:00 a. m. – 10:00 a. m.</strong><small>Habilitada</small></span>
+                      </label>
+                      <label class="franja-opcion">
+                        <input type="checkbox" name="franja_10_12" value="1" checked>
+                        <span><strong>10:00 a. m. – 12:00 m.</strong><small>Habilitada</small></span>
+                      </label>
+                      <label class="franja-opcion">
+                        <input type="checkbox" name="franja_14_16" value="1" checked>
+                        <span><strong>2:00 p. m. – 4:00 p. m.</strong><small>Habilitada</small></span>
+                      </label>
+                      <label class="franja-opcion">
+                        <input type="checkbox" name="franja_16_18" value="1">
+                        <span><strong>4:00 p. m. – 6:00 p. m.</strong><small>Deshabilitada</small></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <div class="form-rejilla">
+                    <div class="campo">
+                      <label class="etiqueta" for="cupos-franja">Cupos por franja <span class="requerido" aria-hidden="true">*</span></label>
+                      <input class="control" type="number" id="cupos-franja" name="cupos_por_franja" value="3" min="1" max="6" step="1" inputmode="numeric" required>
+                      <p class="ayuda">Número máximo de visitas por franja horaria.</p>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="fecha-bloqueada">Bloquear una fecha</label>
+                      <input class="control" type="date" id="fecha-bloqueada" name="fecha_bloqueada" value="2026-12-24" min="2026-12-19" max="2027-03-31">
+                      <p class="ayuda">La fecha bloqueada no aparecerá disponible para los clientes.</p>
+                    </div>
+                  </div>
+
+                  <p class="aviso aviso--neutro">
+                    <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+                    <span><strong>Se aplica de inmediato.</strong> Al guardar, los clientes solo verán como disponibles las fechas y franjas habilitadas, respetando los cupos y las fechas bloqueadas.</span>
+                  </p>
+
+                  <div class="form-acciones">
+                    <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Guardar disponibilidad</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <section class="tarjeta" aria-labelledby="titulo-equipo">
+              <header class="tarjeta__cabecera">
+                <h2 id="titulo-equipo">Equipo técnico</h2>
+                <span class="badge badge--neutro">2 técnicos activos</span>
+              </header>
+              <div class="tarjeta__cuerpo">
+                <ul class="lista-flujo">
+                  <li class="flujo">
+                    <span class="avatar avatar--azul">CM</span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo">Carlos Méndez</p>
+                      <p class="flujo__meta">Técnico de obra · 2 visitas asignadas esta semana (lun 10:00 a. m. y mar 10:00 a. m.)</p>
+                    </div>
+                    <span class="badge badge--exito">Disponible</span>
+                  </li>
+                  <li class="flujo">
+                    <span class="avatar avatar--violeta">DS</span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo">Diana Salas</p>
+                      <p class="flujo__meta">Ingeniera civil · 1 visita asignada esta semana (mar 10:00 a. m. en Corozal)</p>
+                    </div>
+                    <span class="badge badge--exito">Disponible</span>
+                  </li>
+                  <li class="flujo">
+                    <span class="flujo__icono flujo__icono--gris"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg></span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo">Carga de la semana</p>
+                      <p class="flujo__meta">Lunes 21: 2 visitas · Martes 22: 2 visitas · Cupos libres: 8</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <footer class="tarjeta__pie">
+                <p class="texto-pequeno texto-sec"><svg class="icono icono--sm" aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><use href="#i-info"/></svg> Las visitas se asignan desde la agenda. Si un técnico no está disponible, la visita queda en estado «Pendiente» hasta su confirmación.</p>
+              </footer>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notificaciones (visibles con :target) -->
+  <div class="toast" id="actualizado" role="status">
+    <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+    <span>Visita actualizada. El cliente fue notificado del cambio.</span>
+    <a class="toast__cerrar" href="#visitas" aria-label="Cerrar notificación"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+  </div>
+  <div class="toast" id="disponibilidad-guardada" role="status">
+    <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+    <span>Disponibilidad guardada. Los clientes ya ven actualizadas las fechas y franjas disponibles.</span>
+    <a class="toast__cerrar" href="#disponibilidad" aria-label="Cerrar notificación"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitas técnicas · Portal cliente · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR CLIENTE ============ -->
+    <aside class="sidebar" aria-label="Menú del portal cliente">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal cliente">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal cliente">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Mi cuenta</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel principal</a>
+          <a class="sidebar__enlace" href="catalogo.html"><svg class="icono" aria-hidden="true"><use href="#i-catalogo"/></svg>Catálogo</a>
+          <a class="sidebar__enlace" href="carrito.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Nuevo pedido</a>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Mis pedidos</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Solicitudes</p>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">1</span></a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Cuenta</p>
+          <a class="sidebar__enlace" href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">TR</span>
+          <div><strong>Tatiana Rodríguez</strong><span>Cliente · Cuenta activa</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal cliente</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Visitas técnicas</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Tatiana Rodríguez">
+              <span class="avatar avatar--sm">TR</span>
+              <span class="usuario-menu__texto"><strong>Tatiana Rodríguez</strong><span>Cliente</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+              <a href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../admin/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Ir al portal Administrador</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Visitas técnicas</h1>
+              <p class="pagina__subtitulo">Agenda la visita de un asesor a tu obra en una fecha y franja horaria disponible. Aquí mismo puedes consultar tus visitas programadas.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--secundario" href="#mis-visitas"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Ver mis visitas</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--info">
+            <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>
+            <span><strong>Agenda según disponibilidad.</strong> Las visitas técnicas se programan seleccionando una fecha y una franja horaria disponibles. La solicitud queda registrada para su gestión por parte del administrador y recibirás la confirmación.</span>
+          </p>
+
+          <div class="layout-lateral layout-lateral--ancho">
+
+            <!-- ============ FORMULARIO DE PROGRAMACIÓN ============ -->
+            <section class="tarjeta" id="programar-visita" aria-labelledby="titulo-programar">
+              <header class="tarjeta__cabecera">
+                <div>
+                  <h2 id="titulo-programar">Programar visita técnica</h2>
+                  <p>Completa los tres pasos. Los campos marcados con <span class="requerido">*</span> son obligatorios.</p>
+                </div>
+              </header>
+              <div class="tarjeta__cuerpo">
+                <form class="formulario" action="../confirmacion-visita.html" method="get">
+
+                  <!-- Paso 1: fecha -->
+                  <fieldset class="grupo-campo">
+                    <legend class="paso-form"><span class="paso-form__num">1</span>Selecciona una fecha disponible <span class="requerido" aria-hidden="true">*</span></legend>
+                    <div class="selector-fechas">
+                      <input class="sr-only" type="radio" name="fecha_visita" id="fecha-21" value="Lunes 21 de diciembre de 2026" checked required>
+                      <label class="fecha-opcion" for="fecha-21"><span class="fecha-opcion__dia">Lun</span><strong>21</strong><span class="fecha-opcion__mes">Dic</span><small>Disponible</small></label>
+
+                      <input class="sr-only" type="radio" name="fecha_visita" id="fecha-22" value="Martes 22 de diciembre de 2026">
+                      <label class="fecha-opcion fecha-opcion--pocos" for="fecha-22"><span class="fecha-opcion__dia">Mar</span><strong>22</strong><span class="fecha-opcion__mes">Dic</span><small>¡Últimos cupos!</small></label>
+
+                      <input class="sr-only" type="radio" name="fecha_visita" id="fecha-23" value="Miércoles 23 de diciembre de 2026">
+                      <label class="fecha-opcion" for="fecha-23"><span class="fecha-opcion__dia">Mié</span><strong>23</strong><span class="fecha-opcion__mes">Dic</span><small>Disponible</small></label>
+
+                      <input class="sr-only" type="radio" name="fecha_visita" id="fecha-24" value="Jueves 24 de diciembre de 2026" disabled>
+                      <label class="fecha-opcion fecha-opcion--agotada" for="fecha-24" aria-disabled="true"><span class="fecha-opcion__dia">Jue</span><strong>24</strong><span class="fecha-opcion__mes">Dic</span><small>No disponible</small></label>
+
+                      <input class="sr-only" type="radio" name="fecha_visita" id="fecha-25" value="Viernes 25 de diciembre de 2026" disabled>
+                      <label class="fecha-opcion fecha-opcion--agotada" for="fecha-25" aria-disabled="true"><span class="fecha-opcion__dia">Vie</span><strong>25</strong><span class="fecha-opcion__mes">Dic</span><small>No disponible</small></label>
+
+                      <input class="sr-only" type="radio" name="fecha_visita" id="fecha-28" value="Lunes 28 de diciembre de 2026">
+                      <label class="fecha-opcion" for="fecha-28"><span class="fecha-opcion__dia">Lun</span><strong>28</strong><span class="fecha-opcion__mes">Dic</span><small>Disponible</small></label>
+
+                      <input class="sr-only" type="radio" name="fecha_visita" id="fecha-29" value="Martes 29 de diciembre de 2026">
+                      <label class="fecha-opcion" for="fecha-29"><span class="fecha-opcion__dia">Mar</span><strong>29</strong><span class="fecha-opcion__mes">Dic</span><small>Disponible</small></label>
+
+                      <input class="sr-only" type="radio" name="fecha_visita" id="fecha-30" value="Miércoles 30 de diciembre de 2026">
+                      <label class="fecha-opcion" for="fecha-30"><span class="fecha-opcion__dia">Mié</span><strong>30</strong><span class="fecha-opcion__mes">Dic</span><small>Disponible</small></label>
+                    </div>
+                    <p class="ayuda">Las fechas marcadas como «No disponible» no pueden seleccionarse. La disponibilidad se actualiza según la agenda del equipo técnico.</p>
+                  </fieldset>
+
+                  <hr class="divisor">
+
+                  <!-- Paso 2: franja -->
+                  <fieldset class="grupo-campo">
+                    <legend class="paso-form"><span class="paso-form__num">2</span>Selecciona una franja horaria <span class="requerido" aria-hidden="true">*</span></legend>
+                    <div class="selector-franjas">
+                      <label class="franja-opcion">
+                        <input type="radio" name="franja_visita" value="8:00 a. m. – 10:00 a. m." required>
+                        <span><strong>8:00 a. m. – 10:00 a. m.</strong><small>Disponible</small></span>
+                      </label>
+                      <label class="franja-opcion">
+                        <input type="radio" name="franja_visita" value="10:00 a. m. – 12:00 m." checked>
+                        <span><strong>10:00 a. m. – 12:00 m.</strong><small>Disponible</small></span>
+                      </label>
+                      <label class="franja-opcion franja-opcion--pocos">
+                        <input type="radio" name="franja_visita" value="2:00 p. m. – 4:00 p. m.">
+                        <span><strong>2:00 p. m. – 4:00 p. m.</strong><small>¡Últimos cupos!</small></span>
+                      </label>
+                      <label class="franja-opcion franja-opcion--agotada" aria-disabled="true">
+                        <input type="radio" name="franja_visita" value="4:00 p. m. – 6:00 p. m." disabled>
+                        <span><strong>4:00 p. m. – 6:00 p. m.</strong><small>No disponible</small></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <hr class="divisor">
+
+                  <!-- Paso 3: datos -->
+                  <fieldset class="formulario">
+                    <legend class="paso-form"><span class="paso-form__num">3</span>Datos de la visita</legend>
+                    <div class="form-rejilla">
+                      <div class="campo">
+                        <label class="etiqueta" for="tipo-visita">Tipo de visita <span class="requerido" aria-hidden="true">*</span></label>
+                        <select class="control" id="tipo-visita" name="tipo_visita" required>
+                          <option value="" disabled>Selecciona una opción</option>
+                          <option value="Toma de medidas" selected>Toma de medidas</option>
+                          <option value="Asesoría en obra">Asesoría en obra</option>
+                          <option value="Revisión técnica">Revisión técnica</option>
+                          <option value="Acompañamiento en compra">Acompañamiento en compra</option>
+                        </select>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="atiende">Nombre de quien atiende <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="text" id="atiende" name="persona_atiende" value="Tatiana Rodríguez" autocomplete="name" maxlength="80" required>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="telefono-visita">Teléfono de contacto <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="tel" id="telefono-visita" name="telefono_visita" value="300 123 4567" autocomplete="tel" inputmode="tel" pattern="[0-9+()\s-]{7,18}" required>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="ciudad-visita">Municipio o ciudad <span class="requerido" aria-hidden="true">*</span></label>
+                        <select class="control" id="ciudad-visita" name="ciudad_visita" autocomplete="address-level2" required>
+                          <option value="Sincelejo" selected>Sincelejo, Sucre</option>
+                          <option value="Corozal">Corozal, Sucre</option>
+                          <option value="Montería">Montería, Córdoba</option>
+                          <option value="Cartagena">Cartagena, Bolívar</option>
+                        </select>
+                      </div>
+                      <div class="campo campo--ancho">
+                        <label class="etiqueta" for="direccion-visita">Dirección de la obra <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="text" id="direccion-visita" name="direccion_visita" value="Calle 45 # 23-18, Barrio La Floresta" autocomplete="street-address" maxlength="120" required>
+                      </div>
+                      <div class="campo campo--ancho">
+                        <label class="etiqueta" for="descripcion-visita">Descripción de la necesidad <span class="requerido" aria-hidden="true">*</span></label>
+                        <textarea class="control" id="descripcion-visita" name="descripcion_visita" placeholder="Ej.: Necesito tomar medidas para el enchape de cocina y baño y revisar el punto hidráulico de la lavadora." minlength="15" maxlength="500" required></textarea>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <label class="opcion">
+                    <input type="checkbox" name="confirma_visita" value="1" required>
+                    <span>Confirmo que los datos suministrados son correctos y autorizo la visita técnica en la fecha y franja seleccionadas. <span class="requerido" aria-hidden="true">*</span></span>
+                  </label>
+
+                  <div class="form-acciones form-acciones--separadas">
+                    <a class="btn btn--secundario" href="panel.html">Cancelar</a>
+                    <button class="btn btn--primario btn--lg" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Confirmar visita técnica</button>
+                  </div>
+                  <p class="ayuda">Si cancelas antes de confirmar, la visita no se registra. Si no hay fechas disponibles o faltan datos, el sistema te pedirá seleccionar otra fecha o completar la información.</p>
+                </form>
+              </div>
+            </section>
+
+            <!-- ============ COLUMNA LATERAL ============ -->
+            <aside class="columna-fija" aria-label="Mis visitas e información útil">
+              <section class="tarjeta" id="mis-visitas" aria-labelledby="titulo-mis-visitas">
+                <header class="tarjeta__cabecera">
+                  <h2 id="titulo-mis-visitas">Mis visitas</h2>
+                </header>
+                <div class="tarjeta__cuerpo">
+                  <div class="visita-mini">
+                    <span class="fecha-tile"><strong>21</strong><span>Dic</span></span>
+                    <div class="visita-mini__cuerpo">
+                      <strong>Toma de medidas</strong>
+                      <p><span class="badge badge--exito">Confirmada</span> · VIS-2026-006</p>
+                      <p>Lunes 21 dic 2026 · 10:00 a. m. – 12:00 m.</p>
+                      <p>Calle 45 # 23-18, Barrio La Floresta</p>
+                      <p>Técnico asignado: Carlos Méndez</p>
+                    </div>
+                  </div>
+
+                  <div class="visita-mini">
+                    <span class="fecha-tile fecha-tile--gris"><strong>12</strong><span>Dic</span></span>
+                    <div class="visita-mini__cuerpo">
+                      <strong>Asesoría en obra</strong>
+                      <p><span class="badge badge--exito">Realizada</span> · VIS-2026-003</p>
+                      <p>Sábado 12 dic 2026 · 8:00 a. m. – 10:00 a. m.</p>
+                      <p>Asistió: Tatiana Rodríguez · Técnica: Diana Salas</p>
+                    </div>
+                  </div>
+
+                  <div class="visita-mini">
+                    <span class="fecha-tile fecha-tile--gris"><strong>28</strong><span>Nov</span></span>
+                    <div class="visita-mini__cuerpo">
+                      <strong>Asesoría en obra</strong>
+                      <p><span class="badge badge--exito">Realizada</span> · VIS-2026-001</p>
+                      <p>Sábado 28 nov 2026 · 10:00 a. m. – 12:00 m.</p>
+                      <p>Asistió: Tatiana Rodríguez · Técnica: Diana Salas</p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="tarjeta__pie">
+                  <a class="enlace-flecha" href="mensajes.html">¿Necesitas reprogramar? Escríbenos <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                </footer>
+              </section>
+
+              <section class="tarjeta" aria-labelledby="titulo-antes-visita">
+                <header class="tarjeta__cabecera">
+                  <h2 id="titulo-antes-visita">Antes de tu visita</h2>
+                </header>
+                <div class="tarjeta__cuerpo pila">
+                  <ul class="check-lista">
+                    <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Ten a la mano los planos, bocetos o ideas del proyecto.</span></li>
+                    <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Despeja el área que el técnico necesita revisar.</span></li>
+                    <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Confirma la dirección exacta y un teléfono de contacto.</span></li>
+                    <li><svg class="icono icono--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Si necesitas reprogramar, avísanos por mensajería con 24 horas de anticipación.</span></li>
+                  </ul>
+                  <p class="aviso aviso--neutro">
+                    <svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>
+                    <span><strong>Horario de atención:</strong> lunes a sábado, 8:00 a. m. – 6:00 p. m. Las visitas tienen una duración aproximada de 2 horas.</span>
+                  </p>
+                </div>
+              </section>
+            </aside>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

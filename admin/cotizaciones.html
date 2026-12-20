@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de cotizaciones · Portal administrador · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-inventario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-adjunto" viewBox="0 0 24 24"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-tendencia" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ADMIN ============ -->
+    <aside class="sidebar" aria-label="Menú del portal administrador">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal administrador">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal administrador">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">General</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel administrativo</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Gestión</p>
+          <a class="sidebar__enlace" href="usuarios.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Usuarios</a>
+          <a class="sidebar__enlace" href="productos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Productos</a>
+          <a class="sidebar__enlace" href="categorias.html"><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg>Categorías</a>
+          <a class="sidebar__enlace" href="inventario.html"><svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>Inventario</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Operación</p>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Pedidos</a>
+          <a class="sidebar__enlace" href="cotizaciones.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Comunicación</p>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes y documentos <span class="conteo">3</span></a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">AR</span>
+          <div><strong>Andrés Ramírez</strong><span>Administrador</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal administrador</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Cotizaciones</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Andrés Ramírez">
+              <span class="avatar avatar--sm avatar--violeta">AR</span>
+              <span class="usuario-menu__texto"><strong>Andrés Ramírez</strong><span>Administrador</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">3</span></a>
+              <a href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Gestionar visitas</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../cliente/cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Ver solicitudes como cliente</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Gestión de cotizaciones</h1>
+              <p class="pagina__subtitulo">Consulta, revisa y da trámite a las solicitudes de cotización de los clientes. Registra la respuesta, actualiza el estado y notifica al cliente.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--secundario" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Abrir mensajería</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--info">
+            <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+            <span><strong>Trazabilidad de cada solicitud.</strong> Los mensajes y documentos intercambiados con el cliente se conservan asociados a su cotización. Al actualizar el estado, el cliente recibe una notificación y el cambio se refleja en su portal.</span>
+          </p>
+
+          <!-- KPIs -->
+          <section class="rejilla-kpi" aria-label="Resumen de cotizaciones">
+            <article class="kpi">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Solicitudes activas</p><p class="kpi__valor">5</p><p class="kpi__meta">3 nuevas · 1 en revisión · 1 cotizada</p></div>
+            </article>
+            <article class="kpi kpi--rojo">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Sin revisar</p><p class="kpi__valor">3</p><p class="kpi__meta">La más antigua ingresó el 15 dic</p></div>
+            </article>
+            <article class="kpi kpi--azul">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Tiempo promedio de respuesta</p><p class="kpi__valor">1,8 días</p><p class="kpi__meta">Meta: máximo 2 días hábiles</p></div>
+            </article>
+            <article class="kpi kpi--verde">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-tendencia"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Cotizaciones aprobadas</p><p class="kpi__valor">6</p><p class="kpi__meta">En diciembre · valor $ 58,4 M</p></div>
+            </article>
+          </section>
+
+          <!-- ============ LISTADO FILTRABLE ============ -->
+          <section class="filtrable" id="cotizaciones" aria-label="Solicitudes de cotización">
+            <div class="catalogo__barra">
+              <div class="filtros" role="group" aria-label="Filtrar solicitudes por estado">
+                <input class="sr-only" type="radio" name="filtro-cotizaciones" id="cot-todas" checked>
+                <label for="cot-todas">Todas <span class="conteo">7</span></label>
+                <input class="sr-only" type="radio" name="filtro-cotizaciones" id="cot-nueva">
+                <label for="cot-nueva">Nuevas <span class="conteo">3</span></label>
+                <input class="sr-only" type="radio" name="filtro-cotizaciones" id="cot-en-revision">
+                <label for="cot-en-revision">En revisión <span class="conteo">1</span></label>
+                <input class="sr-only" type="radio" name="filtro-cotizaciones" id="cot-cotizada">
+                <label for="cot-cotizada">Cotizadas <span class="conteo">1</span></label>
+                <input class="sr-only" type="radio" name="filtro-cotizaciones" id="cot-aprobada">
+                <label for="cot-aprobada">Aprobadas <span class="conteo">1</span></label>
+                <input class="sr-only" type="radio" name="filtro-cotizaciones" id="cot-rechazada">
+                <label for="cot-rechazada">Rechazadas <span class="conteo">1</span></label>
+              </div>
+            </div>
+
+            <div class="lista-pedidos mt-2">
+
+              <!-- COT-2026-018 -->
+              <article class="pedido-fila" data-estado="revision">
+                <div class="pedido-fila__resumen">
+                  <span class="avatar avatar--verde">TR</span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-018</span><span class="badge badge--violeta">En revisión</span></p>
+                    <p class="pedido-fila__meta"><strong>Remodelación de cocina y baño — Apartamento 302</strong> · Tatiana Rodríguez · tatiana.rodriguez@correo.com · 300 123 4567 · Recibida el 16 dic 2026</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Presupuesto estimado</span><strong>$ 18.500.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Revisar solicitud y responder</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Detalle de la solicitud</h4>
+                      <p class="detalle-texto">Cambio de mobiliario de cocina, enchapes de piso y muro en baño y cocina, punto hidráulico nuevo para lavadora y renovación de la red eléctrica. La obra se realizará en un apartamento habitado.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Calle 45 # 23-18, Barrio La Floresta</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Inicio deseado</span><span class="dato__valor">12 de enero de 2027</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Visita asociada</span><span class="dato__valor">VIS-2026-006 · 21 dic 2026, 10:00 a. m.</span></div>
+                      </div>
+                      <div>
+                        <h4>Materiales requeridos</h4>
+                        <ul class="lista-items">
+                          <li><span>Enchape cerámico 45 x 45 cm <span class="cantidad">· 60 m²</span></span></li>
+                          <li><span>Mortero de pega gris <span class="cantidad">· 40 bultos</span></span></li>
+                          <li><span>Adhesivo para baldosa <span class="cantidad">· 18 bultos</span></span></li>
+                          <li><span>Pintura vinílica blanca <span class="cantidad">· 12 galones</span></span></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4>Documentos adjuntos</h4>
+                        <div class="chips">
+                          <a class="chip" href="#doc-018-plano"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>plano-cocina-302.pdf <small>· 2,4 MB</small></a>
+                          <a class="chip" href="#doc-018-lista"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>lista-materiales.xlsx <small>· 48 KB</small></a>
+                        </div>
+                      </div>
+                      <div class="fila fila--entre">
+                        <span class="texto-pequeno texto-sec">4 mensajes asociados a esta solicitud</span>
+                        <a class="enlace-flecha" href="mensajes.html">Abrir conversación <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                      </div>
+                    </div>
+                    <form class="detalle-panel__form" action="cotizaciones.html#actualizado" method="get">
+                      <h4>Respuesta del administrador</h4>
+                      <div class="form-inline">
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-valor-018">Valor cotizado (COP)</label>
+                          <input class="control" type="number" id="cot-valor-018" name="valor_cotizado" placeholder="Ej.: 17900000" min="0" step="1000" inputmode="numeric">
+                        </div>
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-vigencia-018">Vigencia de la oferta</label>
+                          <input class="control" type="date" id="cot-vigencia-018" name="vigencia" value="2027-01-16" min="2026-12-19">
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-estado-018">Estado de la solicitud <span class="requerido" aria-hidden="true">*</span></label>
+                          <select class="control" id="cot-estado-018" name="estado" required>
+                            <option value="nueva">Nueva</option>
+                            <option value="revision" selected>En revisión</option>
+                            <option value="cotizada">Cotizada</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                          </select>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-obs-018">Observaciones para el cliente</label>
+                          <textarea class="control" id="cot-obs-018" name="observaciones" placeholder="Ej.: La cotización incluye materiales y envío. La mano de obra se cotiza aparte." maxlength="400"></textarea>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-archivo-018">Adjuntar cotización</label>
+                          <input class="control" type="file" id="cot-archivo-018" name="archivo_cotizacion" accept=".pdf,.xlsx,.docx">
+                        </div>
+                        <div class="form-acciones">
+                          <a class="btn btn--secundario btn--sm" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Conversación</a>
+                          <button class="btn btn--primario btn--sm" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-subir"/></svg>Guardar y notificar al cliente</button>
+                        </div>
+                      </div>
+                      <p class="ayuda">Al guardar como «Cotizada», adjunta el documento o registra el valor para que el cliente pueda revisarlo en su portal.</p>
+                    </form>
+                  </div>
+                </details>
+              </article>
+
+              <!-- COT-2026-017 -->
+              <article class="pedido-fila" data-estado="nueva">
+                <div class="pedido-fila__resumen">
+                  <span class="avatar avatar--azul">JH</span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-017</span><span class="badge badge--marca">Nueva</span></p>
+                    <p class="pedido-fila__meta"><strong>Construcción de muro perimetral</strong> · Jorge Herrera · jorge.herrera@correo.com · 320 448 7710 · Recibida hoy, 9:05 a. m.</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Presupuesto estimado</span><strong>$ 6.200.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Revisar solicitud y responder</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Detalle de la solicitud</h4>
+                      <p class="detalle-texto">Construcción de muro perimetral de 42 metros lineales y 2,20 m de altura en bloque de concreto, incluye zarpas y columnetas. El lote no tiene cerramiento actualmente.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Vereda Las Palmas, km 3 vía a Tolú</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Inicio deseado</span><span class="dato__valor">5 de enero de 2027</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Visita asociada</span><span class="dato__valor">VIS-2026-007 · 21 dic 2026, 2:00 p. m.</span></div>
+                      </div>
+                      <div>
+                        <h4>Materiales requeridos</h4>
+                        <ul class="lista-items">
+                          <li><span>Bloque de concreto 15x20x40 cm <span class="cantidad">· 1.100 unidades</span></span></li>
+                          <li><span>Cemento Portland gris 50 kg <span class="cantidad">· 80 bultos</span></span></li>
+                          <li><span>Acero de refuerzo 3/8" <span class="cantidad">· 60 varillas</span></span></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4>Documentos adjuntos</h4>
+                        <div class="chips">
+                          <a class="chip" href="#doc-017-foto1"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>fotos-lote-1.jpg <small>· 1,8 MB</small></a>
+                          <a class="chip" href="#doc-017-foto2"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>fotos-lote-2.jpg <small>· 2,1 MB</small></a>
+                        </div>
+                      </div>
+                      <div class="fila fila--entre">
+                        <span class="texto-pequeno texto-sec">2 mensajes asociados a esta solicitud</span>
+                        <a class="enlace-flecha" href="mensajes.html">Abrir conversación <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                      </div>
+                    </div>
+                    <form class="detalle-panel__form" action="cotizaciones.html#actualizado" method="get">
+                      <h4>Respuesta del administrador</h4>
+                      <div class="form-inline">
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-valor-017">Valor cotizado (COP)</label>
+                          <input class="control" type="number" id="cot-valor-017" name="valor_cotizado" placeholder="Ej.: 6150000" min="0" step="1000" inputmode="numeric">
+                        </div>
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-vigencia-017">Vigencia de la oferta</label>
+                          <input class="control" type="date" id="cot-vigencia-017" name="vigencia" value="2027-01-20" min="2026-12-19">
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-estado-017">Estado de la solicitud <span class="requerido" aria-hidden="true">*</span></label>
+                          <select class="control" id="cot-estado-017" name="estado" required>
+                            <option value="nueva" selected>Nueva</option>
+                            <option value="revision">En revisión</option>
+                            <option value="cotizada">Cotizada</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                          </select>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-obs-017">Observaciones para el cliente</label>
+                          <textarea class="control" id="cot-obs-017" name="observaciones" placeholder="Ej.: El valor incluye materiales y transporte al lote; no incluye mano de obra." maxlength="400"></textarea>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-archivo-017">Adjuntar cotización</label>
+                          <input class="control" type="file" id="cot-archivo-017" name="archivo_cotizacion" accept=".pdf,.xlsx,.docx">
+                        </div>
+                        <div class="form-acciones">
+                          <a class="btn btn--secundario btn--sm" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Conversación</a>
+                          <button class="btn btn--primario btn--sm" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-subir"/></svg>Guardar y notificar al cliente</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </details>
+              </article>
+
+              <!-- COT-2026-016 -->
+              <article class="pedido-fila" data-estado="nueva">
+                <div class="pedido-fila__resumen">
+                  <span class="avatar avatar--rosa">MC</span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-016</span><span class="badge badge--marca">Nueva</span></p>
+                    <p class="pedido-fila__meta"><strong>Adecuación de local comercial</strong> · Mariluz Calderón · mariluz.calderon@correo.com · 310 555 0182 · Recibida ayer, 4:20 p. m.</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Presupuesto estimado</span><strong>$ 24.000.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Revisar solicitud y responder</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Detalle de la solicitud</h4>
+                      <p class="detalle-texto">Adecuación de local comercial de 85 m²: divisiones en drywall, cielo raso, enchapes de piso, pintura general y red eléctrica para vitrinas y aire acondicionado.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Calle 20 # 15-40, Local 2, Centro</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Inicio deseado</span><span class="dato__valor">15 de enero de 2027</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Visita asociada</span><span class="dato__valor">VIS-2026-008 · 22 dic 2026, 8:00 a. m.</span></div>
+                      </div>
+                      <div>
+                        <h4>Materiales requeridos</h4>
+                        <ul class="lista-items">
+                          <li><span>Enchape cerámico 45 x 45 cm <span class="cantidad">· 90 m²</span></span></li>
+                          <li><span>Pintura vinílica blanca <span class="cantidad">· 20 galones</span></span></li>
+                          <li><span>Adhesivo para baldosa <span class="cantidad">· 30 bultos</span></span></li>
+                          <li><span>Perfiles y láminas de drywall <span class="cantidad">· según diseño</span></span></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4>Documentos adjuntos</h4>
+                        <div class="chips">
+                          <a class="chip" href="#doc-016-planos"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>planos-local-comercial.pdf <small>· 4,6 MB</small></a>
+                        </div>
+                      </div>
+                      <div class="fila fila--entre">
+                        <span class="texto-pequeno texto-sec">1 mensaje asociado a esta solicitud</span>
+                        <a class="enlace-flecha" href="mensajes.html">Abrir conversación <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                      </div>
+                    </div>
+                    <form class="detalle-panel__form" action="cotizaciones.html#actualizado" method="get">
+                      <h4>Respuesta del administrador</h4>
+                      <div class="form-inline">
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-valor-016">Valor cotizado (COP)</label>
+                          <input class="control" type="number" id="cot-valor-016" name="valor_cotizado" placeholder="Ej.: 23600000" min="0" step="1000" inputmode="numeric">
+                        </div>
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-vigencia-016">Vigencia de la oferta</label>
+                          <input class="control" type="date" id="cot-vigencia-016" name="vigencia" value="2027-01-22" min="2026-12-19">
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-estado-016">Estado de la solicitud <span class="requerido" aria-hidden="true">*</span></label>
+                          <select class="control" id="cot-estado-016" name="estado" required>
+                            <option value="nueva" selected>Nueva</option>
+                            <option value="revision">En revisión</option>
+                            <option value="cotizada">Cotizada</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                          </select>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-obs-016">Observaciones para el cliente</label>
+                          <textarea class="control" id="cot-obs-016" name="observaciones" placeholder="Ej.: Pendiente visita del 22 de diciembre para confirmar medidas y cielo raso." maxlength="400"></textarea>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-archivo-016">Adjuntar cotización</label>
+                          <input class="control" type="file" id="cot-archivo-016" name="archivo_cotizacion" accept=".pdf,.xlsx,.docx">
+                        </div>
+                        <div class="form-acciones">
+                          <a class="btn btn--secundario btn--sm" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Conversación</a>
+                          <button class="btn btn--primario btn--sm" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-subir"/></svg>Guardar y notificar al cliente</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </details>
+              </article>
+
+              <!-- COT-2026-015 -->
+              <article class="pedido-fila" data-estado="nueva">
+                <div class="pedido-fila__resumen">
+                  <span class="avatar">LG</span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-015</span><span class="badge badge--marca">Nueva</span></p>
+                    <p class="pedido-fila__meta"><strong>Ampliación vivienda segundo piso</strong> · Luis Fernando Gómez · luis.gomez@correo.com · 311 209 6634 · Recibida el 15 dic 2026, 11:10 a. m.</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Presupuesto estimado</span><strong>$ 32.000.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Revisar solicitud y responder</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Detalle de la solicitud</h4>
+                      <p class="detalle-texto">Ampliación de 70 m² en segundo piso para dos habitaciones y baño: placa de entrepiso, muros en ladrillo, cubierta en teja y punto hidráulico. La vivienda está habitada en el primer piso.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Corozal, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Calle 30 # 22-14, Barrio La Unión</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Inicio deseado</span><span class="dato__valor">20 de enero de 2027</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Visita asociada</span><span class="dato__valor">VIS-2026-009 · 22 dic 2026, 10:00 a. m.</span></div>
+                      </div>
+                      <div>
+                        <h4>Materiales requeridos</h4>
+                        <ul class="lista-items">
+                          <li><span>Concreto premezclado f'c 21 MPa <span class="cantidad">· 14 m³</span></span></li>
+                          <li><span>Cemento Portland gris 50 kg <span class="cantidad">· 120 bultos</span></span></li>
+                          <li><span>Ladrillo farol rojo 6 huecos <span class="cantidad">· 2.000 unidades</span></span></li>
+                          <li><span>Malla electrosoldada 6 mm <span class="cantidad">· 28 láminas</span></span></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4>Documentos adjuntos</h4>
+                        <div class="chips">
+                          <a class="chip" href="#doc-015-planos"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>planos-ampliacion.pdf <small>· 3,2 MB</small></a>
+                        </div>
+                      </div>
+                      <p class="texto-pequeno texto-sec">Sin mensajes asociados todavía.</p>
+                    </div>
+                    <form class="detalle-panel__form" action="cotizaciones.html#actualizado" method="get">
+                      <h4>Respuesta del administrador</h4>
+                      <div class="form-inline">
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-valor-015">Valor cotizado (COP)</label>
+                          <input class="control" type="number" id="cot-valor-015" name="valor_cotizado" placeholder="Ej.: 31400000" min="0" step="1000" inputmode="numeric">
+                        </div>
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-vigencia-015">Vigencia de la oferta</label>
+                          <input class="control" type="date" id="cot-vigencia-015" name="vigencia" value="2027-01-25" min="2026-12-19">
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-estado-015">Estado de la solicitud <span class="requerido" aria-hidden="true">*</span></label>
+                          <select class="control" id="cot-estado-015" name="estado" required>
+                            <option value="nueva" selected>Nueva</option>
+                            <option value="revision">En revisión</option>
+                            <option value="cotizada">Cotizada</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                          </select>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-obs-015">Observaciones para el cliente</label>
+                          <textarea class="control" id="cot-obs-015" name="observaciones" placeholder="Ej.: Programar visita para verificar acceso de la mezcladora y estructura existente." maxlength="400"></textarea>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-archivo-015">Adjuntar cotización</label>
+                          <input class="control" type="file" id="cot-archivo-015" name="archivo_cotizacion" accept=".pdf,.xlsx,.docx">
+                        </div>
+                        <div class="form-acciones">
+                          <button class="btn btn--primario btn--sm" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-subir"/></svg>Guardar y notificar al cliente</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </details>
+              </article>
+
+              <!-- COT-2026-014 -->
+              <article class="pedido-fila" data-estado="cotizada">
+                <div class="pedido-fila__resumen">
+                  <span class="avatar avatar--gris">CO</span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-014</span><span class="badge badge--info">Cotizada</span></p>
+                    <p class="pedido-fila__meta"><strong>Placa de contrapiso bodega</strong> · Camila Ospina · camila.ospina@correo.com · 301 774 2290 · Recibida el 10 dic 2026 · Vigencia: 9 ene 2027</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Valor cotizado</span><strong>$ 9.950.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Revisar solicitud y responder</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Detalle de la solicitud</h4>
+                      <p class="detalle-texto">Placa de contrapiso de 180 m² en concreto de 12 cm con malla electrosoldada, incluido suministro de materiales y transporte a bodega. La cotización fue enviada el 12 dic 2026.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Zona Industrial, km 2 vía a Corozal</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Valor cotizado</span><span class="dato__valor">$ 9.950.000 · IVA incluido</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Vigencia</span><span class="dato__valor">Hasta el 9 de enero de 2027</span></div>
+                      </div>
+                      <div>
+                        <h4>Documentos asociados</h4>
+                        <div class="chips">
+                          <a class="chip" href="#doc-014-cotizacion"><svg class="icono" aria-hidden="true"><use href="#i-descargar"/></svg>cotizacion-COT-2026-014.pdf <small>· 298 KB</small></a>
+                        </div>
+                      </div>
+                      <div class="fila fila--entre">
+                        <span class="texto-pequeno texto-sec">2 mensajes asociados · el cliente está revisando la oferta</span>
+                        <a class="enlace-flecha" href="mensajes.html">Abrir conversación <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                      </div>
+                    </div>
+                    <form class="detalle-panel__form" action="cotizaciones.html#actualizado" method="get">
+                      <h4>Respuesta del administrador</h4>
+                      <div class="form-inline">
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-valor-014">Valor cotizado (COP)</label>
+                          <input class="control" type="number" id="cot-valor-014" name="valor_cotizado" value="9950000" min="0" step="1000" inputmode="numeric">
+                        </div>
+                        <div class="campo">
+                          <label class="etiqueta" for="cot-vigencia-014">Vigencia de la oferta</label>
+                          <input class="control" type="date" id="cot-vigencia-014" name="vigencia" value="2027-01-09" min="2026-12-19">
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-estado-014">Estado de la solicitud <span class="requerido" aria-hidden="true">*</span></label>
+                          <select class="control" id="cot-estado-014" name="estado" required>
+                            <option value="nueva">Nueva</option>
+                            <option value="revision">En revisión</option>
+                            <option value="cotizada" selected>Cotizada</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                          </select>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-obs-014">Observaciones para el cliente</label>
+                          <input class="control" type="text" id="cot-obs-014" name="observaciones" placeholder="Ej.: Recordar que la oferta vence el 9 de enero." maxlength="160">
+                        </div>
+                        <div class="form-acciones">
+                          <a class="btn btn--secundario btn--sm" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Conversación</a>
+                          <button class="btn btn--primario btn--sm" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-subir"/></svg>Guardar y notificar al cliente</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </details>
+              </article>
+
+              <!-- COT-2026-013 -->
+              <article class="pedido-fila" data-estado="aprobada">
+                <div class="pedido-fila__resumen">
+                  <span class="avatar avatar--gris">SM</span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-013</span><span class="badge badge--exito">Aprobada</span></p>
+                    <p class="pedido-fila__meta"><strong>Baño completo conjunto</strong> · Sofía Martínez · sofia.martinez@correo.com · 318 330 5519 · Recibida el 5 dic 2026 · Aprobada el 9 dic 2026</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Valor aprobado</span><strong>$ 7.260.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Revisar solicitud y responder</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Detalle de la solicitud</h4>
+                      <p class="detalle-texto">Remodelación de baño de 5,5 m²: enchapes de piso y muro, cambio de aparatos sanitarios, punto hidráulico y eléctrico. El cliente aprobó la cotización y la obra se entregó el 16 de diciembre.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Carrera 18 # 40-12, Barrio Majagual</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Valor aprobado</span><span class="dato__valor">$ 7.260.000 · IVA incluido</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Estado del proceso</span><span class="dato__valor">Cerrado · pedido generado</span></div>
+                      </div>
+                      <div>
+                        <h4>Documentos asociados</h4>
+                        <div class="chips">
+                          <a class="chip" href="#doc-013-cotizacion"><svg class="icono" aria-hidden="true"><use href="#i-descargar"/></svg>cotizacion-COT-2026-013.pdf <small>· 264 KB</small></a>
+                        </div>
+                      </div>
+                    </div>
+                    <form class="detalle-panel__form" action="cotizaciones.html#actualizado" method="get">
+                      <h4>Respuesta del administrador</h4>
+                      <div class="form-inline">
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-estado-013">Estado de la solicitud <span class="requerido" aria-hidden="true">*</span></label>
+                          <select class="control" id="cot-estado-013" name="estado" required>
+                            <option value="nueva">Nueva</option>
+                            <option value="revision">En revisión</option>
+                            <option value="cotizada">Cotizada</option>
+                            <option value="aprobada" selected>Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                          </select>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-obs-013">Observaciones para el cliente</label>
+                          <input class="control" type="text" id="cot-obs-013" name="observaciones" placeholder="Opcional" maxlength="160">
+                        </div>
+                        <div class="form-acciones">
+                          <button class="btn btn--primario btn--sm" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-subir"/></svg>Guardar y notificar al cliente</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </details>
+              </article>
+
+              <!-- COT-2026-012 -->
+              <article class="pedido-fila" data-estado="rechazada">
+                <div class="pedido-fila__resumen">
+                  <span class="avatar avatar--azul">JH</span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-012</span><span class="badge badge--peligro">Rechazada</span></p>
+                    <p class="pedido-fila__meta"><strong>Reparación de cubierta</strong> · Jorge Herrera · jorge.herrera@correo.com · 320 448 7710 · Recibida el 2 dic 2026 · Rechazada el 6 dic 2026</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Valor cotizado</span><strong>$ 4.500.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Revisar solicitud y responder</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Detalle de la solicitud</h4>
+                      <p class="detalle-texto">Reparación de cubierta en teja de zinc de 48 m², cambio de caballetes y pintura anticorrosiva. El cliente decidió aplazar la obra para el primer trimestre de 2027.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Vereda Las Palmas, km 3 vía a Tolú</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Motivo del rechazo</span><span class="dato__valor">Obra aplazada por el cliente</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Documentos</span><span class="dato__valor">cotizacion-COT-2026-012.pdf</span></div>
+                      </div>
+                    </div>
+                    <form class="detalle-panel__form" action="cotizaciones.html#actualizado" method="get">
+                      <h4>Respuesta del administrador</h4>
+                      <div class="form-inline">
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-estado-012">Estado de la solicitud <span class="requerido" aria-hidden="true">*</span></label>
+                          <select class="control" id="cot-estado-012" name="estado" required>
+                            <option value="nueva">Nueva</option>
+                            <option value="revision">En revisión</option>
+                            <option value="cotizada">Cotizada</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada" selected>Rechazada</option>
+                          </select>
+                        </div>
+                        <div class="campo campo--ancho">
+                          <label class="etiqueta" for="cot-obs-012">Observaciones para el cliente</label>
+                          <input class="control" type="text" id="cot-obs-012" name="observaciones" placeholder="Ej.: La cotización puede reactivarse cuando el cliente retome la obra." maxlength="160">
+                        </div>
+                        <div class="form-acciones">
+                          <button class="btn btn--primario btn--sm" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-subir"/></svg>Guardar y notificar al cliente</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notificación (visible con :target) -->
+  <div class="toast" id="actualizado" role="status">
+    <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+    <span>Solicitud actualizada. El cliente fue notificado y el cambio ya se refleja en su portal.</span>
+    <a class="toast__cerrar" href="#cotizaciones" aria-label="Cerrar notificación"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+  </div>
+
+</body>
+</html>

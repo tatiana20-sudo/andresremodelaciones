@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel administrativo · Portal administrador · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-inventario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-tendencia" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ADMIN ============ -->
+    <aside class="sidebar" aria-label="Menú del portal administrador">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal administrador">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal administrador">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">General</p>
+          <a class="sidebar__enlace" href="panel.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel administrativo</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Gestión</p>
+          <a class="sidebar__enlace" href="usuarios.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Usuarios</a>
+          <a class="sidebar__enlace" href="productos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Productos</a>
+          <a class="sidebar__enlace" href="categorias.html"><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg>Categorías</a>
+          <a class="sidebar__enlace" href="inventario.html"><svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>Inventario</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Operación</p>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Pedidos</a>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Comunicación</p>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes y documentos <span class="conteo">3</span></a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">AR</span>
+          <div><strong>Andrés Ramírez</strong><span>Administrador</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal administrador</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Panel administrativo</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Andrés Ramírez">
+              <span class="avatar avatar--sm avatar--violeta">AR</span>
+              <span class="usuario-menu__texto"><strong>Andrés Ramírez</strong><span>Administrador</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">3</span></a>
+              <a href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Gestionar pedidos</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../cliente/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Ir al portal Cliente</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <section class="panel-hero" aria-labelledby="titulo-panel">
+            <div class="panel-hero__texto">
+              <p class="panel-hero__eyebrow">Sábado, 19 de diciembre de 2026 · Administrador</p>
+              <h1 id="titulo-panel">Panel administrativo</h1>
+              <p>Resumen de la operación de Andrés Remodelaciones: ventas, pedidos, solicitudes e inventario en un solo lugar. Gestiona cada módulo según los permisos de tu rol.</p>
+              <div class="panel-hero__acciones">
+                <a class="btn btn--blanco" href="productos.html#modal-producto"><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>Nuevo producto</a>
+                <a class="btn btn--claro" href="inventario.html#registrar-movimiento"><svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>Registrar movimiento</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- KPIs -->
+          <section class="rejilla-kpi" aria-label="Indicadores del mes">
+            <article class="kpi kpi--verde">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-tendencia"/></svg></span>
+              <div class="kpi__cuerpo">
+                <p class="kpi__etiqueta">Ventas del mes</p>
+                <p class="kpi__valor">$ 48.320.000</p>
+                <p class="kpi__meta kpi__meta--positivo">▲ 12,4 % frente a noviembre</p>
+              </div>
+            </article>
+            <a class="kpi kpi--azul" href="pedidos.html">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg></span>
+              <div class="kpi__cuerpo">
+                <p class="kpi__etiqueta">Pedidos del mes</p>
+                <p class="kpi__valor">46</p>
+                <p class="kpi__meta">8 pendientes por confirmar · 5 en preparación</p>
+              </div>
+            </a>
+            <a class="kpi" href="cotizaciones.html">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+              <div class="kpi__cuerpo">
+                <p class="kpi__etiqueta">Cotizaciones por responder</p>
+                <p class="kpi__valor">4</p>
+                <p class="kpi__meta">3 nuevas · 1 en revisión técnica</p>
+              </div>
+            </a>
+            <a class="kpi kpi--violeta" href="visitas.html">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg></span>
+              <div class="kpi__cuerpo">
+                <p class="kpi__etiqueta">Visitas por confirmar</p>
+                <p class="kpi__valor">2</p>
+                <p class="kpi__meta">Programadas para el 21 y 22 de diciembre</p>
+              </div>
+            </a>
+          </section>
+
+          <!-- Pedidos recientes + solicitudes por atender -->
+          <section class="cols-principal" aria-label="Pedidos recientes y solicitudes por atender">
+            <article class="tarjeta">
+              <header class="tarjeta__cabecera">
+                <h2>Pedidos recientes</h2>
+                <a class="enlace-flecha" href="pedidos.html">Gestionar pedidos <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+              </header>
+              <div class="tarjeta__cuerpo tarjeta__cuerpo--plano">
+                <div class="tabla-wrap">
+                  <table class="tabla">
+                    <thead>
+                      <tr>
+                        <th>Pedido</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th class="celda-num">Total</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong class="celda-fuerte">#PED-2026-034</strong></td>
+                        <td>Tatiana Rodríguez</td>
+                        <td>18 dic 2026</td>
+                        <td class="celda-num">$ 1.232.000</td>
+                        <td><span class="badge badge--info">En camino</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong class="celda-fuerte">#PED-2026-033</strong></td>
+                        <td>Jorge Herrera</td>
+                        <td>18 dic 2026</td>
+                        <td class="celda-num">$ 2.845.500</td>
+                        <td><span class="badge badge--alerta">Pendiente</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong class="celda-fuerte">#PED-2026-032</strong></td>
+                        <td>Mariluz Calderón</td>
+                        <td>17 dic 2026</td>
+                        <td class="celda-num">$ 3.364.000</td>
+                        <td><span class="badge badge--violeta">En preparación</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong class="celda-fuerte">#PED-2026-031</strong></td>
+                        <td>Tatiana Rodríguez</td>
+                        <td>11 dic 2026</td>
+                        <td class="celda-num">$ 1.695.200</td>
+                        <td><span class="badge badge--exito">Entregado</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong class="celda-fuerte">#PED-2026-030</strong></td>
+                        <td>Luis F. Gómez</td>
+                        <td>10 dic 2026</td>
+                        <td class="celda-num">$ 689.000</td>
+                        <td><span class="badge badge--exito">Entregado</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <article class="tarjeta">
+              <header class="tarjeta__cabecera">
+                <h2>Solicitudes por atender</h2>
+                <a class="enlace-flecha" href="cotizaciones.html">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+              </header>
+              <div class="tarjeta__cuerpo">
+                <ul class="lista-flujo">
+                  <li class="flujo">
+                    <span class="flujo__icono flujo__icono--naranja"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo"><a href="cotizaciones.html">COT-2026-017 · Muro perimetral</a></p>
+                      <p class="flujo__meta">Jorge Herrera · recibida hace 5 horas</p>
+                    </div>
+                    <span class="badge badge--marca">Nueva</span>
+                  </li>
+                  <li class="flujo">
+                    <span class="flujo__icono flujo__icono--violeta"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo"><a href="cotizaciones.html">COT-2026-018 · Remodelación cocina y baño</a></p>
+                      <p class="flujo__meta">Tatiana Rodríguez · en revisión desde el 16 dic</p>
+                    </div>
+                    <span class="badge badge--violeta">En revisión</span>
+                  </li>
+                  <li class="flujo">
+                    <span class="flujo__icono flujo__icono--naranja"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo"><a href="cotizaciones.html">COT-2026-016 · Adecuación de local comercial</a></p>
+                      <p class="flujo__meta">Mariluz Calderón · recibida ayer, 4:20 p. m.</p>
+                    </div>
+                    <span class="badge badge--marca">Nueva</span>
+                  </li>
+                  <li class="flujo">
+                    <span class="flujo__icono flujo__icono--azul"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg></span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo"><a href="visitas.html">VIS-2026-007 · Asesoría en obra</a></p>
+                      <p class="flujo__meta">Jorge Herrera · lun 21 dic, 2:00 p. m. · sin técnico asignado</p>
+                    </div>
+                    <span class="badge badge--alerta">Pendiente</span>
+                  </li>
+                  <li class="flujo">
+                    <span class="flujo__icono flujo__icono--azul"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg></span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo"><a href="visitas.html">VIS-2026-008 · Revisión técnica</a></p>
+                      <p class="flujo__meta">Mariluz Calderón · mar 22 dic, 8:00 a. m. · sin técnico asignado</p>
+                    </div>
+                    <span class="badge badge--alerta">Pendiente</span>
+                  </li>
+                </ul>
+              </div>
+              <footer class="tarjeta__pie">
+                <a class="enlace-flecha" href="visitas.html">Gestionar visitas técnicas <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+              </footer>
+            </article>
+          </section>
+
+          <!-- Inventario crítico + mensajes sin responder -->
+          <section class="cols-2" aria-label="Inventario crítico y mensajes sin responder">
+            <article class="tarjeta">
+              <header class="tarjeta__cabecera">
+                <h2>Inventario crítico</h2>
+                <span class="badge badge--alerta">4 alertas</span>
+              </header>
+              <div class="tarjeta__cuerpo">
+                <div class="stock-item">
+                  <div class="stock-item__fila"><strong>Triplex 15 mm 1,22 x 2,44 m</strong><span>0 / mín. 10 láminas</span></div>
+                  <div class="progreso progreso--peligro"><span class="progreso__valor" style="--valor: 0%"></span></div>
+                </div>
+                <div class="stock-item">
+                  <div class="stock-item__fila"><strong>Juego de llaves mixtas 12 piezas</strong><span>7 / mín. 12 juegos</span></div>
+                  <div class="progreso progreso--alerta"><span class="progreso__valor" style="--valor: 28%"></span></div>
+                </div>
+                <div class="stock-item">
+                  <div class="stock-item__fila"><strong>Bloque de concreto 15x20x40 cm</strong><span>12 / mín. 40 unidades</span></div>
+                  <div class="progreso progreso--alerta"><span class="progreso__valor" style="--valor: 18%"></span></div>
+                </div>
+                <div class="stock-item">
+                  <div class="stock-item__fila"><strong>Mortero de pega gris 40 kg</strong><span>18 / mín. 30 bultos</span></div>
+                  <div class="progreso progreso--alerta"><span class="progreso__valor" style="--valor: 22%"></span></div>
+                </div>
+              </div>
+              <footer class="tarjeta__pie">
+                <a class="enlace-flecha" href="inventario.html">Revisar inventario <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+              </footer>
+            </article>
+
+            <article class="tarjeta">
+              <header class="tarjeta__cabecera">
+                <h2>Mensajes sin responder</h2>
+                <span class="badge badge--marca">3 sin leer</span>
+              </header>
+              <div class="tarjeta__cuerpo">
+                <ul class="lista-flujo">
+                  <li class="flujo">
+                    <span class="avatar avatar--verde">TR</span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo"><a href="mensajes.html">Tatiana Rodríguez</a></p>
+                      <p class="flujo__meta">COT-2026-018 · «¿La visita técnica serviría para confirmar medidas?»</p>
+                    </div>
+                    <div class="flujo__lado">
+                      <span class="conversacion__no-leido" aria-label="1 mensaje sin leer">1</span>
+                      <small>16 dic</small>
+                    </div>
+                  </li>
+                  <li class="flujo">
+                    <span class="avatar avatar--azul">JH</span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo"><a href="mensajes.html">Jorge Herrera</a></p>
+                      <p class="flujo__meta">COT-2026-017 · «Adjunto las fotos del lote para que tengan referencia.»</p>
+                    </div>
+                    <div class="flujo__lado">
+                      <span class="conversacion__no-leido" aria-label="2 mensajes sin leer">2</span>
+                      <small>Hoy, 9:05 a. m.</small>
+                    </div>
+                  </li>
+                  <li class="flujo">
+                    <span class="avatar avatar--rosa">MC</span>
+                    <div class="flujo__cuerpo">
+                      <p class="flujo__titulo"><a href="mensajes.html">Mariluz Calderón</a></p>
+                      <p class="flujo__meta">COT-2026-016 · «Muchas gracias, quedo atenta a la visita.»</p>
+                    </div>
+                    <div class="flujo__lado">
+                      <span class="badge badge--neutro">Respondido</span>
+                      <small>Ayer</small>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <footer class="tarjeta__pie">
+                <a class="enlace-flecha" href="mensajes.html">Abrir bandeja de mensajes <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+              </footer>
+            </article>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

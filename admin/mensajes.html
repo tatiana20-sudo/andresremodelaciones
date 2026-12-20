@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensajería y documentos · Portal administrador · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-inventario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-adjunto" viewBox="0 0 24 24"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ADMIN ============ -->
+    <aside class="sidebar" aria-label="Menú del portal administrador">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal administrador">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal administrador">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">General</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel administrativo</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Gestión</p>
+          <a class="sidebar__enlace" href="usuarios.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Usuarios</a>
+          <a class="sidebar__enlace" href="productos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Productos</a>
+          <a class="sidebar__enlace" href="categorias.html"><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg>Categorías</a>
+          <a class="sidebar__enlace" href="inventario.html"><svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>Inventario</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Operación</p>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Pedidos</a>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Comunicación</p>
+          <a class="sidebar__enlace" href="mensajes.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes y documentos <span class="conteo">3</span></a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">AR</span>
+          <div><strong>Andrés Ramírez</strong><span>Administrador</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal administrador</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Mensajes y documentos</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Andrés Ramírez">
+              <span class="avatar avatar--sm avatar--violeta">AR</span>
+              <span class="usuario-menu__texto"><strong>Andrés Ramírez</strong><span>Administrador</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Gestionar cotizaciones</a>
+              <a href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Gestionar visitas</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../cliente/mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Ver mensajería como cliente</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Mensajería y documentos</h1>
+              <p class="pagina__subtitulo">Responde consultas y comparte documentos con los clientes. Cada conversación está asociada a una solicitud de cotización o visita técnica para conservar su trazabilidad.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--secundario" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Gestionar cotizaciones</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--info">
+            <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+            <span><strong>Comunicación asociada a solicitudes.</strong> Los mensajes y documentos siempre se relacionan con una cotización o visita registrada. El historial se conserva disponible para consulta posterior del cliente y del administrador.</span>
+          </p>
+
+          <!-- KPIs -->
+          <section class="rejilla-kpi" aria-label="Resumen de mensajería">
+            <article class="kpi kpi--rojo">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Mensajes sin leer</p><p class="kpi__valor">3</p><p class="kpi__meta">Tatiana Rodríguez (1) · Jorge Herrera (2)</p></div>
+            </article>
+            <article class="kpi kpi--azul">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Conversaciones activas</p><p class="kpi__valor">3</p><p class="kpi__meta">Asociadas a 3 solicitudes de cotización</p></div>
+            </article>
+            <article class="kpi kpi--verde">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Tiempo promedio de respuesta</p><p class="kpi__valor">1 h 20 min</p><p class="kpi__meta">Dentro de la meta: menos de 4 horas</p></div>
+            </article>
+          </section>
+
+          <!-- ============ BANDEJA (conversaciones con radios, CSS puro) ============ -->
+          <section class="chat" aria-label="Bandeja de consultas">
+            <input class="sr-only chat__radio" type="radio" name="conversacion" id="conv-1" checked>
+            <input class="sr-only chat__radio" type="radio" name="conversacion" id="conv-2">
+            <input class="sr-only chat__radio" type="radio" name="conversacion" id="conv-3">
+
+            <div class="chat__cuerpo">
+
+              <!-- Lista de conversaciones -->
+              <aside class="chat__lista" aria-label="Conversaciones">
+                <div class="chat__lista-cabecera">
+                  <strong>Bandeja de consultas</strong>
+                  <span>3 conversaciones</span>
+                </div>
+
+                <label class="conversacion" for="conv-1">
+                  <span class="avatar avatar--verde">TR</span>
+                  <span class="conversacion__cuerpo">
+                    <span class="conversacion__nombre"><strong>Tatiana Rodríguez</strong><time datetime="2026-12-16T11:30">16 dic · 11:30 a. m.</time></span>
+                    <span class="conversacion__solicitud">COT-2026-018 · En revisión</span>
+                    <span class="conversacion__ultimo">Perfecto, quedo atenta. ¿La visita técnica serviría para confirmar medidas?</span>
+                  </span>
+                  <span class="conversacion__lado"><span class="conversacion__no-leido" aria-label="1 mensaje sin leer">1</span></span>
+                </label>
+
+                <label class="conversacion" for="conv-2">
+                  <span class="avatar avatar--azul">JH</span>
+                  <span class="conversacion__cuerpo">
+                    <span class="conversacion__nombre"><strong>Jorge Herrera</strong><time datetime="2026-12-19T09:05">Hoy · 9:05 a. m.</time></span>
+                    <span class="conversacion__solicitud">COT-2026-017 · Nueva</span>
+                    <span class="conversacion__ultimo">Adjunto las fotos del lote para que tengan referencia.</span>
+                  </span>
+                  <span class="conversacion__lado"><span class="conversacion__no-leido" aria-label="2 mensajes sin leer">2</span></span>
+                </label>
+
+                <label class="conversacion" for="conv-3">
+                  <span class="avatar avatar--rosa">MC</span>
+                  <span class="conversacion__cuerpo">
+                    <span class="conversacion__nombre"><strong>Mariluz Calderón</strong><time datetime="2026-12-17T16:52">Ayer · 4:52 p. m.</time></span>
+                    <span class="conversacion__solicitud">COT-2026-016 · Nueva</span>
+                    <span class="conversacion__ultimo">Muchas gracias, quedo atenta a la visita.</span>
+                  </span>
+                </label>
+              </aside>
+
+              <!-- Hilos -->
+              <div class="chat__hilos">
+
+                <!-- ===== Conversación 1: Tatiana Rodríguez · COT-2026-018 ===== -->
+                <article class="chat__hilo" data-conv="1" aria-label="Conversación con Tatiana Rodríguez sobre COT-2026-018">
+                  <header class="hilo__cabecera">
+                    <div>
+                      <h2>Remodelación de cocina y baño — Apartamento 302</h2>
+                      <p><span class="badge badge--violeta">En revisión</span> · COT-2026-018 · Tatiana Rodríguez · 2 documentos compartidos</p>
+                    </div>
+                    <a class="btn btn--secundario btn--sm" href="cotizaciones.html">Ver cotización</a>
+                  </header>
+
+                  <div class="hilo__mensajes" tabindex="0" aria-label="Historial de mensajes">
+                    <span class="hilo__fecha">Miércoles 16 de diciembre de 2026</span>
+
+                    <div class="mensaje mensaje--cliente">
+                      <div class="mensaje__burbuja">
+                        <p>Buenos días, adjunto el plano de la cocina y la lista de materiales estimada para la remodelación. La idea es iniciar la segunda semana de enero.</p>
+                        <a class="adjunto" href="#doc-plano"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg><span>plano-cocina-302.pdf<small>PDF · 2,4 MB</small></span></a>
+                      </div>
+                      <p class="mensaje__meta"><strong>Tatiana Rodríguez</strong> · 10:42 a. m.</p>
+                    </div>
+
+                    <div class="mensaje mensaje--admin">
+                      <div class="mensaje__burbuja">
+                        <p>Hola Tatiana, gracias por enviar la información. Estamos revisando los acabados y el mobiliario para darte una cotización ajustada.</p>
+                      </div>
+                      <p class="mensaje__meta"><strong>Tú (Andrés Ramírez)</strong> · 11:15 a. m.</p>
+                    </div>
+
+                    <div class="mensaje mensaje--cliente">
+                      <div class="mensaje__burbuja">
+                        <p>Perfecto, quedo atenta. ¿La visita técnica serviría para confirmar medidas?</p>
+                      </div>
+                      <p class="mensaje__meta"><strong>Tatiana Rodríguez</strong> · 11:30 a. m.</p>
+                    </div>
+
+                    <div class="mensaje mensaje--admin">
+                      <div class="mensaje__burbuja">
+                        <p>Sí, con la visita confirmamos medidas y te enviamos la cotización definitiva. Ya tienes una visita confirmada para el lunes 21 de diciembre, de 10:00 a. m. a 12:00 m.</p>
+                        <a class="adjunto" href="#doc-catalogo"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg><span>catalogo-acabados-2026.pdf<small>PDF · 1,1 MB</small></span></a>
+                      </div>
+                      <p class="mensaje__meta"><strong>Tú (Andrés Ramírez)</strong> · 12:05 p. m.</p>
+                    </div>
+                  </div>
+
+                  <form class="hilo__compositor" action="mensajes.html#enviado" method="get">
+                    <div class="compositor__fila">
+                      <div class="campo">
+                        <label class="etiqueta" for="adm-solicitud-1">Solicitud asociada <span class="requerido" aria-hidden="true">*</span></label>
+                        <select class="control" id="adm-solicitud-1" name="solicitud_asociada" required>
+                          <option value="COT-2026-018" selected>COT-2026-018 · Tatiana Rodríguez</option>
+                          <option value="COT-2026-017">COT-2026-017 · Jorge Herrera</option>
+                          <option value="COT-2026-016">COT-2026-016 · Mariluz Calderón</option>
+                          <option value="VIS-2026-006">VIS-2026-006 · Visita de Tatiana Rodríguez</option>
+                        </select>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="adm-adjunto-1">Adjuntar documento</label>
+                        <input class="control" type="file" id="adm-adjunto-1" name="adjunto" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png">
+                      </div>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="adm-mensaje-1">Respuesta <span class="requerido" aria-hidden="true">*</span></label>
+                      <textarea class="control" id="adm-mensaje-1" name="mensaje" rows="3" maxlength="800" placeholder="Escribe tu respuesta para Tatiana Rodríguez…" required></textarea>
+                    </div>
+                    <div class="compositor__pie">
+                      <small>Máximo 10 MB por archivo · PDF, DOCX, XLSX, JPG o PNG</small>
+                      <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Enviar respuesta</button>
+                    </div>
+                  </form>
+                </article>
+
+                <!-- ===== Conversación 2: Jorge Herrera · COT-2026-017 ===== -->
+                <article class="chat__hilo" data-conv="2" aria-label="Conversación con Jorge Herrera sobre COT-2026-017">
+                  <header class="hilo__cabecera">
+                    <div>
+                      <h2>Construcción de muro perimetral</h2>
+                      <p><span class="badge badge--marca">Nueva</span> · COT-2026-017 · Jorge Herrera · 2 documentos compartidos</p>
+                    </div>
+                    <a class="btn btn--secundario btn--sm" href="cotizaciones.html">Ver cotización</a>
+                  </header>
+
+                  <div class="hilo__mensajes" tabindex="0" aria-label="Historial de mensajes">
+                    <span class="hilo__fecha">Viernes 18 de diciembre de 2026</span>
+
+                    <div class="mensaje mensaje--cliente">
+                      <div class="mensaje__burbuja">
+                        <p>Buenos días, necesito cotizar el muro perimetral de mi lote. Son 42 metros lineales y 2,20 m de alto, en bloque de concreto.</p>
+                      </div>
+                      <p class="mensaje__meta"><strong>Jorge Herrera</strong> · 9:05 a. m.</p>
+                    </div>
+
+                    <div class="mensaje mensaje--cliente">
+                      <div class="mensaje__burbuja">
+                        <p>Adjunto las fotos del lote para que tengan referencia. El acceso es por carretera destapada y hay espacio para descargar materiales.</p>
+                        <a class="adjunto" href="#doc-foto-1"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg><span>fotos-lote-1.jpg<small>JPG · 1,8 MB</small></span></a>
+                        <a class="adjunto" href="#doc-foto-2"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg><span>fotos-lote-2.jpg<small>JPG · 2,1 MB</small></span></a>
+                      </div>
+                      <p class="mensaje__meta"><strong>Jorge Herrera</strong> · 9:06 a. m.</p>
+                    </div>
+
+                    <div class="mensaje mensaje--admin">
+                      <div class="mensaje__burbuja">
+                        <p>Hola Jorge, recibimos las fotos y tu solicitud. Tenemos programada una asesoría en obra para el lunes 21 a las 2:00 p. m.; en cuanto asignemos el técnico te confirmamos por aquí.</p>
+                      </div>
+                      <p class="mensaje__meta"><strong>Tú (Andrés Ramírez)</strong> · 9:40 a. m.</p>
+                    </div>
+                  </div>
+
+                  <form class="hilo__compositor" action="mensajes.html#enviado" method="get">
+                    <div class="compositor__fila">
+                      <div class="campo">
+                        <label class="etiqueta" for="adm-solicitud-2">Solicitud asociada <span class="requerido" aria-hidden="true">*</span></label>
+                        <select class="control" id="adm-solicitud-2" name="solicitud_asociada" required>
+                          <option value="COT-2026-018">COT-2026-018 · Tatiana Rodríguez</option>
+                          <option value="COT-2026-017" selected>COT-2026-017 · Jorge Herrera</option>
+                          <option value="COT-2026-016">COT-2026-016 · Mariluz Calderón</option>
+                          <option value="VIS-2026-007">VIS-2026-007 · Visita de Jorge Herrera</option>
+                        </select>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="adm-adjunto-2">Adjuntar documento</label>
+                        <input class="control" type="file" id="adm-adjunto-2" name="adjunto" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png">
+                      </div>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="adm-mensaje-2">Respuesta <span class="requerido" aria-hidden="true">*</span></label>
+                      <textarea class="control" id="adm-mensaje-2" name="mensaje" rows="3" maxlength="800" placeholder="Escribe tu respuesta para Jorge Herrera…" required></textarea>
+                    </div>
+                    <div class="compositor__pie">
+                      <small>Máximo 10 MB por archivo · PDF, DOCX, XLSX, JPG o PNG</small>
+                      <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Enviar respuesta</button>
+                    </div>
+                  </form>
+                </article>
+
+                <!-- ===== Conversación 3: Mariluz Calderón · COT-2026-016 ===== -->
+                <article class="chat__hilo" data-conv="3" aria-label="Conversación con Mariluz Calderón sobre COT-2026-016">
+                  <header class="hilo__cabecera">
+                    <div>
+                      <h2>Adecuación de local comercial</h2>
+                      <p><span class="badge badge--marca">Nueva</span> · COT-2026-016 · Mariluz Calderón · 1 documento compartido</p>
+                    </div>
+                    <a class="btn btn--secundario btn--sm" href="cotizaciones.html">Ver cotización</a>
+                  </header>
+
+                  <div class="hilo__mensajes" tabindex="0" aria-label="Historial de mensajes">
+                    <span class="hilo__fecha">Jueves 17 de diciembre de 2026</span>
+
+                    <div class="mensaje mensaje--cliente">
+                      <div class="mensaje__burbuja">
+                        <p>Hola, envío los planos del local para la adecuación. Son 85 m² y queremos iniciar en enero.</p>
+                        <a class="adjunto" href="#doc-planos-local"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg><span>planos-local-comercial.pdf<small>PDF · 4,6 MB</small></span></a>
+                      </div>
+                      <p class="mensaje__meta"><strong>Mariluz Calderón</strong> · 4:20 p. m.</p>
+                    </div>
+
+                    <div class="mensaje mensaje--admin">
+                      <div class="mensaje__burbuja">
+                        <p>Hola Mariluz, ya recibimos tu solicitud. Estamos revisando los planos y te confirmamos la visita del martes 22 a las 8:00 a. m.</p>
+                      </div>
+                      <p class="mensaje__meta"><strong>Tú (Andrés Ramírez)</strong> · 4:45 p. m.</p>
+                    </div>
+
+                    <div class="mensaje mensaje--cliente">
+                      <div class="mensaje__burbuja">
+                        <p>Muchas gracias, quedo atenta a la visita.</p>
+                      </div>
+                      <p class="mensaje__meta"><strong>Mariluz Calderón</strong> · 4:52 p. m.</p>
+                    </div>
+                  </div>
+
+                  <form class="hilo__compositor" action="mensajes.html#enviado" method="get">
+                    <div class="compositor__fila">
+                      <div class="campo">
+                        <label class="etiqueta" for="adm-solicitud-3">Solicitud asociada <span class="requerido" aria-hidden="true">*</span></label>
+                        <select class="control" id="adm-solicitud-3" name="solicitud_asociada" required>
+                          <option value="COT-2026-018">COT-2026-018 · Tatiana Rodríguez</option>
+                          <option value="COT-2026-017">COT-2026-017 · Jorge Herrera</option>
+                          <option value="COT-2026-016" selected>COT-2026-016 · Mariluz Calderón</option>
+                          <option value="VIS-2026-008">VIS-2026-008 · Visita de Mariluz Calderón</option>
+                        </select>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="adm-adjunto-3">Adjuntar documento</label>
+                        <input class="control" type="file" id="adm-adjunto-3" name="adjunto" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png">
+                      </div>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="adm-mensaje-3">Respuesta <span class="requerido" aria-hidden="true">*</span></label>
+                      <textarea class="control" id="adm-mensaje-3" name="mensaje" rows="3" maxlength="800" placeholder="Escribe tu respuesta para Mariluz Calderón…" required></textarea>
+                    </div>
+                    <div class="compositor__pie">
+                      <small>Máximo 10 MB por archivo · PDF, DOCX, XLSX, JPG o PNG</small>
+                      <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Enviar respuesta</button>
+                    </div>
+                  </form>
+                </article>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notificación (visible con :target) -->
+  <div class="toast" id="enviado" role="status">
+    <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+    <span>Respuesta enviada. El cliente recibirá la notificación y el mensaje queda en el historial de la solicitud.</span>
+    <a class="toast__cerrar" href="#contenido" aria-label="Cerrar notificación"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+  </div>
+
+</body>
+</html>

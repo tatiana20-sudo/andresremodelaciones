@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi perfil · Portal cliente · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></symbol>
+    <symbol id="i-ubicacion" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR CLIENTE ============ -->
+    <aside class="sidebar" aria-label="Menú del portal cliente">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal cliente">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal cliente">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Mi cuenta</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel principal</a>
+          <a class="sidebar__enlace" href="catalogo.html"><svg class="icono" aria-hidden="true"><use href="#i-catalogo"/></svg>Catálogo</a>
+          <a class="sidebar__enlace" href="carrito.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Nuevo pedido</a>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Mis pedidos</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Solicitudes</p>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">1</span></a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Cuenta</p>
+          <a class="sidebar__enlace" href="perfil.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">TR</span>
+          <div><strong>Tatiana Rodríguez</strong><span>Cliente · Cuenta activa</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal cliente</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Mi perfil</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Tatiana Rodríguez">
+              <span class="avatar avatar--sm">TR</span>
+              <span class="usuario-menu__texto"><strong>Tatiana Rodríguez</strong><span>Cliente</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel principal</a>
+              <a href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../admin/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Ir al portal Administrador</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Mi perfil</h1>
+              <p class="pagina__subtitulo">Administra tu información personal, tus credenciales de acceso y tus preferencias de notificación.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--secundario" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Ir al panel</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--exito solo-objetivo" id="datos-guardados" role="status">
+            <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+            <span><strong>Cambios guardados.</strong> Tu información personal se actualizó correctamente.</span>
+          </p>
+          <p class="aviso aviso--exito solo-objetivo" id="clave-actualizada" role="status">
+            <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+            <span><strong>Contraseña actualizada.</strong> Usa tu nueva contraseña la próxima vez que inicies sesión.</span>
+          </p>
+          <p class="aviso aviso--exito solo-objetivo" id="preferencias-guardadas" role="status">
+            <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+            <span><strong>Preferencias guardadas.</strong> A partir de ahora recibirás tus notificaciones según la selección.</span>
+          </p>
+
+          <div class="layout-lateral">
+
+            <!-- ============ FORMULARIOS ============ -->
+            <div class="pila pila--lg">
+
+              <!-- Información personal -->
+              <section class="tarjeta" aria-labelledby="titulo-datos">
+                <header class="tarjeta__cabecera">
+                  <div>
+                    <h2 id="titulo-datos">Información personal</h2>
+                    <p>Estos datos se usan para tus pedidos, cotizaciones y visitas técnicas.</p>
+                  </div>
+                </header>
+                <div class="tarjeta__cuerpo">
+                  <form class="formulario" action="perfil.html#datos-guardados" method="get">
+                    <div class="form-rejilla">
+                      <div class="campo">
+                        <label class="etiqueta" for="nombres">Nombres <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="text" id="nombres" name="nombres" value="Olga Tatiana" autocomplete="given-name" minlength="2" maxlength="60" required>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="apellidos">Apellidos <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="text" id="apellidos" name="apellidos" value="Rodríguez Yaima" autocomplete="family-name" minlength="2" maxlength="60" required>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="tipo-doc">Tipo de documento <span class="requerido" aria-hidden="true">*</span></label>
+                        <select class="control" id="tipo-doc" name="tipo_documento" required>
+                          <option value="CC" selected>Cédula de ciudadanía</option>
+                          <option value="CE">Cédula de extranjería</option>
+                          <option value="NIT">NIT</option>
+                          <option value="PAS">Pasaporte</option>
+                        </select>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="documento">Número de documento <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="text" id="documento" name="documento" value="1 065 879 432" inputmode="numeric" pattern="[0-9.\s-]{5,20}" required>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="correo">Correo electrónico <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="email" id="correo" name="correo" value="tatiana.rodriguez@correo.com" autocomplete="email" inputmode="email" required>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="telefono">Teléfono celular <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="tel" id="telefono" name="telefono" value="300 123 4567" autocomplete="tel" inputmode="tel" pattern="[0-9+()\s-]{7,18}" required>
+                      </div>
+                      <div class="campo campo--ancho">
+                        <label class="etiqueta" for="direccion">Dirección</label>
+                        <input class="control" type="text" id="direccion" name="direccion" value="Calle 45 # 23-18, Barrio La Floresta" autocomplete="street-address" maxlength="120">
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="ciudad">Municipio o ciudad</label>
+                        <select class="control" id="ciudad" name="ciudad" autocomplete="address-level2">
+                          <option value="Sincelejo" selected>Sincelejo, Sucre</option>
+                          <option value="Corozal">Corozal, Sucre</option>
+                          <option value="Montería">Montería, Córdoba</option>
+                          <option value="Cartagena">Cartagena, Bolívar</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-acciones">
+                      <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Guardar cambios</button>
+                    </div>
+                  </form>
+                </div>
+              </section>
+
+              <!-- Seguridad -->
+              <section class="tarjeta" aria-labelledby="titulo-seguridad">
+                <header class="tarjeta__cabecera">
+                  <div>
+                    <h2 id="titulo-seguridad">Seguridad de la cuenta</h2>
+                    <p>Cambia tu contraseña periódicamente y no la compartas con nadie.</p>
+                  </div>
+                </header>
+                <div class="tarjeta__cuerpo">
+                  <form class="formulario" action="perfil.html#clave-actualizada" method="get">
+                    <div class="form-rejilla--tres form-rejilla">
+                      <div class="campo">
+                        <label class="etiqueta" for="clave-actual">Contraseña actual <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="password" id="clave-actual" name="clave_actual" placeholder="Tu contraseña actual" autocomplete="current-password" minlength="8" required>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="clave-nueva">Nueva contraseña <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="password" id="clave-nueva" name="clave_nueva" placeholder="Mínimo 8 caracteres" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,}" title="Debe tener al menos 8 caracteres, incluir una letra y un número" required>
+                      </div>
+                      <div class="campo">
+                        <label class="etiqueta" for="clave-confirmar">Confirmar nueva contraseña <span class="requerido" aria-hidden="true">*</span></label>
+                        <input class="control" type="password" id="clave-confirmar" name="clave_confirmar" placeholder="Repite la nueva contraseña" autocomplete="new-password" minlength="8" required>
+                      </div>
+                    </div>
+                    <ul class="requisitos-clave">
+                      <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Mínimo 8 caracteres</li>
+                      <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Al menos una letra y un número</li>
+                      <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Diferente a tu contraseña actual</li>
+                    </ul>
+                    <div class="form-acciones">
+                      <button class="btn btn--oscuro" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg>Actualizar contraseña</button>
+                    </div>
+                  </form>
+                </div>
+              </section>
+
+              <!-- Preferencias -->
+              <section class="tarjeta" aria-labelledby="titulo-preferencias">
+                <header class="tarjeta__cabecera">
+                  <div>
+                    <h2 id="titulo-preferencias">Preferencias de notificación</h2>
+                    <p>Elige cómo quieres recibir las actualizaciones de tus solicitudes.</p>
+                  </div>
+                </header>
+                <div class="tarjeta__cuerpo">
+                  <form class="formulario" action="perfil.html#preferencias-guardadas" method="get">
+                    <div class="pila pila--sm">
+                      <label class="opcion"><input type="checkbox" name="notif_pedidos" value="1" checked><span><strong>Actualizaciones de pedidos</strong> · cambios de estado y confirmaciones de entrega por correo electrónico.</span></label>
+                      <label class="opcion"><input type="checkbox" name="notif_mensajes" value="1" checked><span><strong>Mensajes nuevos</strong> · avisos cuando el equipo responda en tu mensajería.</span></label>
+                      <label class="opcion"><input type="checkbox" name="notif_visitas" value="1" checked><span><strong>Recordatorios de visitas técnicas</strong> · aviso 24 horas antes de la visita programada.</span></label>
+                      <label class="opcion"><input type="checkbox" name="notif_promociones" value="1"><span><strong>Novedades y promociones</strong> · productos nuevos y ofertas especiales para tu obra.</span></label>
+                    </div>
+                    <div class="form-acciones">
+                      <button class="btn btn--secundario" type="submit">Guardar preferencias</button>
+                    </div>
+                  </form>
+                </div>
+              </section>
+            </div>
+
+            <!-- ============ TARJETA DE PERFIL ============ -->
+            <aside class="columna-fija" aria-label="Resumen de la cuenta">
+              <section class="tarjeta">
+                <div class="perfil-cabecera">
+                  <span class="avatar avatar--xl">TR</span>
+                  <h2>Olga Tatiana Rodríguez Yaima</h2>
+                  <p>Cliente desde el 14 de marzo de 2026</p>
+                  <div class="fila" style="justify-content:center">
+                    <span class="badge badge--info">Cliente</span>
+                    <span class="badge badge--exito">Cuenta activa</span>
+                  </div>
+                </div>
+                <div class="tarjeta__cuerpo" style="padding-top:0">
+                  <ul class="perfil-datos lista-limpia">
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg>tatiana.rodriguez@correo.com</li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>+57 300 123 4567</li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-ubicacion"/></svg>Sincelejo, Sucre</li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg>C.C. 1.065.879.432</li>
+                  </ul>
+                  <div class="perfil-stats">
+                    <div><strong>5</strong><span>Pedidos</span></div>
+                    <div><strong>3</strong><span>Cotizaciones</span></div>
+                    <div><strong>3</strong><span>Visitas</span></div>
+                  </div>
+                </div>
+                <footer class="tarjeta__pie">
+                  <p class="texto-pequeno texto-sec"><svg class="icono icono--sm" aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><use href="#i-escudo"/></svg> Tu rol de <strong>Cliente</strong> te permite comprar, cotizar, programar visitas y comunicarte con el administrador. No tienes acceso a las funciones administrativas.</p>
+                </footer>
+              </section>
+
+              <section class="tarjeta">
+                <header class="tarjeta__cabecera">
+                  <h2>¿Necesitas ayuda?</h2>
+                </header>
+                <div class="tarjeta__cuerpo pila">
+                  <p class="texto-pequeno texto-sec">Escríbenos por la mensajería interna, asociada a tu cotización o visita activa.</p>
+                  <a class="btn btn--secundario btn--bloque" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Ir a mensajes</a>
+                  <a class="btn btn--fantasma btn--bloque" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+                </div>
+              </section>
+            </aside>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

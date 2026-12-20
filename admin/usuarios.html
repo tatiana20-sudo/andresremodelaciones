@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de usuarios · Portal administrador · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-inventario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-editar" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ADMIN ============ -->
+    <aside class="sidebar" aria-label="Menú del portal administrador">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal administrador">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal administrador">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">General</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel administrativo</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Gestión</p>
+          <a class="sidebar__enlace" href="usuarios.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Usuarios</a>
+          <a class="sidebar__enlace" href="productos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Productos</a>
+          <a class="sidebar__enlace" href="categorias.html"><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg>Categorías</a>
+          <a class="sidebar__enlace" href="inventario.html"><svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>Inventario</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Operación</p>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Pedidos</a>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Comunicación</p>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes y documentos <span class="conteo">3</span></a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">AR</span>
+          <div><strong>Andrés Ramírez</strong><span>Administrador</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal administrador</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <a href="usuarios.html">Gestión</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Usuarios</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Andrés Ramírez">
+              <span class="avatar avatar--sm avatar--violeta">AR</span>
+              <span class="usuario-menu__texto"><strong>Andrés Ramírez</strong><span>Administrador</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">3</span></a>
+              <a href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Gestionar pedidos</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../cliente/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Ir al portal Cliente</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Gestión de usuarios</h1>
+              <p class="pagina__subtitulo">Administra las cuentas y los perfiles de la plataforma. Cada usuario accede únicamente a las funcionalidades de su rol: Cliente o Administrador.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--primario" href="#modal-usuario"><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>Nuevo usuario</a>
+            </div>
+          </header>
+
+          <!-- KPIs -->
+          <section class="rejilla-kpi" aria-label="Resumen de usuarios">
+            <article class="kpi kpi--azul">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg></span>
+              <div class="kpi__cuerpo">
+                <p class="kpi__etiqueta">Usuarios registrados</p>
+                <p class="kpi__valor">132</p>
+                <p class="kpi__meta">126 activos · 6 inactivos</p>
+              </div>
+            </article>
+            <article class="kpi">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg></span>
+              <div class="kpi__cuerpo">
+                <p class="kpi__etiqueta">Clientes</p>
+                <p class="kpi__valor">128</p>
+                <p class="kpi__meta">Compras, cotizaciones y visitas</p>
+              </div>
+            </article>
+            <article class="kpi kpi--violeta">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg></span>
+              <div class="kpi__cuerpo">
+                <p class="kpi__etiqueta">Administradores</p>
+                <p class="kpi__valor">4</p>
+                <p class="kpi__meta">Acceso a todos los módulos de gestión</p>
+              </div>
+            </article>
+            <article class="kpi kpi--gris">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg></span>
+              <div class="kpi__cuerpo">
+                <p class="kpi__etiqueta">Cuentas inactivas</p>
+                <p class="kpi__valor">6</p>
+                <p class="kpi__meta">Sin acceso hasta ser reactivadas</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- ============ LISTADO FILTRABLE ============ -->
+          <section class="filtrable" id="usuarios" aria-label="Listado de usuarios">
+            <div class="tarjeta">
+              <div class="tarjeta__cabecera">
+                <div class="filtros-grupo">
+                  <span class="filtros-grupo__titulo">Rol:</span>
+                  <div class="filtros" role="group" aria-label="Filtrar por rol">
+                    <input class="sr-only" type="radio" name="filtro-rol" id="usu-rol-todos" checked>
+                    <label for="usu-rol-todos">Todos</label>
+                    <input class="sr-only" type="radio" name="filtro-rol" id="usu-rol-cliente">
+                    <label for="usu-rol-cliente">Clientes</label>
+                    <input class="sr-only" type="radio" name="filtro-rol" id="usu-rol-admin">
+                    <label for="usu-rol-admin">Administradores</label>
+                  </div>
+                </div>
+                <div class="filtros-grupo">
+                  <span class="filtros-grupo__titulo">Estado:</span>
+                  <div class="filtros" role="group" aria-label="Filtrar por estado">
+                    <input class="sr-only" type="radio" name="filtro-estado-usuario" id="usu-est-todos" checked>
+                    <label for="usu-est-todos">Todos</label>
+                    <input class="sr-only" type="radio" name="filtro-estado-usuario" id="usu-est-activo">
+                    <label for="usu-est-activo">Activos</label>
+                    <input class="sr-only" type="radio" name="filtro-estado-usuario" id="usu-est-inactivo">
+                    <label for="usu-est-inactivo">Inactivos</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tabla-wrap">
+                <table class="tabla">
+                  <thead>
+                    <tr>
+                      <th>Usuario</th>
+                      <th>Documento</th>
+                      <th>Rol</th>
+                      <th>Teléfono</th>
+                      <th>Estado</th>
+                      <th>Registro</th>
+                      <th class="celda-num">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-rol="cliente" data-estado="activo">
+                      <td>
+                        <div class="celda-usuario">
+                          <span class="avatar avatar--verde avatar--sm">TR</span>
+                          <div><strong>Tatiana Rodríguez</strong><small>tatiana.rodriguez@correo.com</small></div>
+                        </div>
+                      </td>
+                      <td>C.C. 1.065.879.432</td>
+                      <td><span class="badge badge--info">Cliente</span></td>
+                      <td>300 123 4567</td>
+                      <td><span class="badge badge--exito">Activo</span></td>
+                      <td>14 mar 2026</td>
+                      <td>
+                        <div class="tabla__acciones">
+                          <a class="btn btn--secundario btn--sm" href="#modal-editar-usuario" aria-label="Editar a Tatiana Rodríguez"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+                          <a class="btn btn--peligro btn--sm" href="#modal-inactivar" aria-label="Inactivar a Tatiana Rodríguez">Inactivar</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-rol="cliente" data-estado="activo">
+                      <td>
+                        <div class="celda-usuario">
+                          <span class="avatar avatar--rosa avatar--sm">MC</span>
+                          <div><strong>Mariluz Calderón</strong><small>mariluz.calderon@correo.com</small></div>
+                        </div>
+                      </td>
+                      <td>C.C. 1.048.221.905</td>
+                      <td><span class="badge badge--info">Cliente</span></td>
+                      <td>310 555 0182</td>
+                      <td><span class="badge badge--exito">Activo</span></td>
+                      <td>2 abr 2026</td>
+                      <td>
+                        <div class="tabla__acciones">
+                          <a class="btn btn--secundario btn--sm" href="#modal-editar-usuario" aria-label="Editar a Mariluz Calderón"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+                          <a class="btn btn--peligro btn--sm" href="#modal-inactivar" aria-label="Inactivar a Mariluz Calderón">Inactivar</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-rol="cliente" data-estado="activo">
+                      <td>
+                        <div class="celda-usuario">
+                          <span class="avatar avatar--azul avatar--sm">JH</span>
+                          <div><strong>Jorge Herrera</strong><small>jorge.herrera@correo.com</small></div>
+                        </div>
+                      </td>
+                      <td>C.C. 9.127.443</td>
+                      <td><span class="badge badge--info">Cliente</span></td>
+                      <td>320 448 7710</td>
+                      <td><span class="badge badge--exito">Activo</span></td>
+                      <td>19 may 2026</td>
+                      <td>
+                        <div class="tabla__acciones">
+                          <a class="btn btn--secundario btn--sm" href="#modal-editar-usuario" aria-label="Editar a Jorge Herrera"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+                          <a class="btn btn--peligro btn--sm" href="#modal-inactivar" aria-label="Inactivar a Jorge Herrera">Inactivar</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-rol="cliente" data-estado="activo">
+                      <td>
+                        <div class="celda-usuario">
+                          <span class="avatar avatar--sm">LG</span>
+                          <div><strong>Luis Fernando Gómez</strong><small>luis.gomez@correo.com</small></div>
+                        </div>
+                      </td>
+                      <td>C.C. 1.102.334.876</td>
+                      <td><span class="badge badge--info">Cliente</span></td>
+                      <td>311 209 6634</td>
+                      <td><span class="badge badge--exito">Activo</span></td>
+                      <td>27 jun 2026</td>
+                      <td>
+                        <div class="tabla__acciones">
+                          <a class="btn btn--secundario btn--sm" href="#modal-editar-usuario" aria-label="Editar a Luis Fernando Gómez"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+                          <a class="btn btn--peligro btn--sm" href="#modal-inactivar" aria-label="Inactivar a Luis Fernando Gómez">Inactivar</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-rol="cliente" data-estado="inactivo">
+                      <td>
+                        <div class="celda-usuario">
+                          <span class="avatar avatar--gris avatar--sm">CO</span>
+                          <div><strong>Camila Ospina</strong><small>camila.ospina@correo.com</small></div>
+                        </div>
+                      </td>
+                      <td>C.C. 1.088.552.310</td>
+                      <td><span class="badge badge--info">Cliente</span></td>
+                      <td>301 774 2290</td>
+                      <td><span class="badge badge--neutro">Inactivo</span></td>
+                      <td>8 ago 2026</td>
+                      <td>
+                        <div class="tabla__acciones">
+                          <a class="btn btn--secundario btn--sm" href="#modal-editar-usuario" aria-label="Editar a Camila Ospina"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+                          <a class="btn btn--exito btn--sm" href="#modal-editar-usuario" aria-label="Reactivar a Camila Ospina">Reactivar</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-rol="administrador" data-estado="activo">
+                      <td>
+                        <div class="celda-usuario">
+                          <span class="avatar avatar--violeta avatar--sm">AR</span>
+                          <div><strong>Andrés Ramírez</strong><small>andres.ramirez@andresremodelaciones.com</small></div>
+                        </div>
+                      </td>
+                      <td>C.C. 9.044.118</td>
+                      <td><span class="badge badge--violeta">Administrador</span></td>
+                      <td>300 890 1122</td>
+                      <td><span class="badge badge--exito">Activo</span></td>
+                      <td>10 ene 2026</td>
+                      <td>
+                        <div class="tabla__acciones">
+                          <a class="btn btn--secundario btn--sm" href="#modal-editar-usuario" aria-label="Editar a Andrés Ramírez"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+                          <span class="texto-pequeno texto-sec">Cuenta principal</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-rol="administrador" data-estado="activo">
+                      <td>
+                        <div class="celda-usuario">
+                          <span class="avatar avatar--violeta avatar--sm">PR</span>
+                          <div><strong>Paula Restrepo</strong><small>paula.restrepo@andresremodelaciones.com</small></div>
+                        </div>
+                      </td>
+                      <td>C.C. 1.039.774.512</td>
+                      <td><span class="badge badge--violeta">Administrador</span></td>
+                      <td>314 662 0087</td>
+                      <td><span class="badge badge--exito">Activo</span></td>
+                      <td>3 feb 2026</td>
+                      <td>
+                        <div class="tabla__acciones">
+                          <a class="btn btn--secundario btn--sm" href="#modal-editar-usuario" aria-label="Editar a Paula Restrepo"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+                          <a class="btn btn--peligro btn--sm" href="#modal-inactivar" aria-label="Inactivar a Paula Restrepo">Inactivar</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-rol="cliente" data-estado="inactivo">
+                      <td>
+                        <div class="celda-usuario">
+                          <span class="avatar avatar--gris avatar--sm">SM</span>
+                          <div><strong>Sofía Martínez</strong><small>sofia.martinez@correo.com</small></div>
+                        </div>
+                      </td>
+                      <td>C.C. 1.071.229.640</td>
+                      <td><span class="badge badge--info">Cliente</span></td>
+                      <td>318 330 5519</td>
+                      <td><span class="badge badge--neutro">Inactivo</span></td>
+                      <td>12 sep 2026</td>
+                      <td>
+                        <div class="tabla__acciones">
+                          <a class="btn btn--secundario btn--sm" href="#modal-editar-usuario" aria-label="Editar a Sofía Martínez"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+                          <a class="btn btn--exito btn--sm" href="#modal-editar-usuario" aria-label="Reactivar a Sofía Martínez">Reactivar</a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <footer class="tarjeta__pie">
+                <p class="texto-pequeno texto-sec"><svg class="icono icono--sm" aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><use href="#i-info"/></svg> Mostrando 8 de 132 usuarios. Las cuentas se inactivan en lugar de eliminarse para conservar la integridad de pedidos, cotizaciones y mensajes.</p>
+              </footer>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: REGISTRAR USUARIO ============ -->
+  <div class="modal" id="modal-usuario" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-usuario">
+    <a class="modal__fondo" href="#usuarios" aria-label="Cerrar ventana" tabindex="-1"></a>
+    <div class="modal__caja">
+      <header class="modal__cabecera">
+        <div>
+          <h2 id="titulo-modal-usuario">Registrar nuevo usuario</h2>
+          <p>Crea la cuenta y asigna el rol que tendrá dentro de la plataforma.</p>
+        </div>
+        <a class="modal__cerrar" href="#usuarios" aria-label="Cerrar ventana"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+      </header>
+      <form action="usuarios.html#guardado" method="get">
+        <div class="modal__cuerpo">
+          <div class="form-rejilla">
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-nombres">Nombres <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="nuevo-nombres" name="nombres" placeholder="Ej.: Laura Sofía" autocomplete="off" minlength="2" maxlength="60" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-apellidos">Apellidos <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="nuevo-apellidos" name="apellidos" placeholder="Ej.: Pérez Castro" autocomplete="off" minlength="2" maxlength="60" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-tipo-doc">Tipo de documento <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="nuevo-tipo-doc" name="tipo_documento" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="CC">Cédula de ciudadanía</option>
+                <option value="CE">Cédula de extranjería</option>
+                <option value="NIT">NIT</option>
+                <option value="PAS">Pasaporte</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-documento">Número de documento <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="nuevo-documento" name="documento" placeholder="Ej.: 1 098 765 432" inputmode="numeric" pattern="[0-9.\s-]{5,20}" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-correo">Correo electrónico <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="email" id="nuevo-correo" name="correo" placeholder="usuario@correo.com" autocomplete="off" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-telefono">Teléfono <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="tel" id="nuevo-telefono" name="telefono" placeholder="Ej.: 300 123 4567" inputmode="tel" pattern="[0-9+()\s-]{7,18}" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-rol">Rol <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="nuevo-rol" name="rol" required>
+                <option value="cliente" selected>Cliente</option>
+                <option value="administrador">Administrador</option>
+              </select>
+              <p class="ayuda">El rol determina las funcionalidades a las que podrá acceder.</p>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-estado">Estado <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="nuevo-estado" name="estado" required>
+                <option value="activo" selected>Activo</option>
+                <option value="inactivo">Inactivo</option>
+              </select>
+            </div>
+            <div class="campo campo--ancho">
+              <label class="etiqueta" for="nuevo-clave">Contraseña temporal <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="password" id="nuevo-clave" name="clave_temporal" placeholder="Mínimo 8 caracteres, una letra y un número" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,}" required>
+              <p class="ayuda">El usuario deberá cambiarla en su primer inicio de sesión. No se muestra ni se envía por correo en texto plano.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal__pie">
+          <a class="btn btn--secundario" href="#usuarios">Cancelar</a>
+          <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>Registrar usuario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: EDITAR USUARIO ============ -->
+  <div class="modal" id="modal-editar-usuario" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-editar">
+    <a class="modal__fondo" href="#usuarios" aria-label="Cerrar ventana" tabindex="-1"></a>
+    <div class="modal__caja">
+      <header class="modal__cabecera">
+        <div>
+          <h2 id="titulo-modal-editar">Editar usuario</h2>
+          <p>Tatiana Rodríguez · C.C. 1.065.879.432 · Cliente</p>
+        </div>
+        <a class="modal__cerrar" href="#usuarios" aria-label="Cerrar ventana"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+      </header>
+      <form action="usuarios.html#guardado" method="get">
+        <div class="modal__cuerpo">
+          <div class="form-rejilla">
+            <div class="campo">
+              <label class="etiqueta" for="edit-nombres">Nombres <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="edit-nombres" name="nombres" value="Olga Tatiana" autocomplete="off" minlength="2" maxlength="60" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-apellidos">Apellidos <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="edit-apellidos" name="apellidos" value="Rodríguez Yaima" autocomplete="off" minlength="2" maxlength="60" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-tipo-doc">Tipo de documento <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="edit-tipo-doc" name="tipo_documento" required>
+                <option value="CC" selected>Cédula de ciudadanía</option>
+                <option value="CE">Cédula de extranjería</option>
+                <option value="NIT">NIT</option>
+                <option value="PAS">Pasaporte</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-documento">Número de documento <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="edit-documento" name="documento" value="1 065 879 432" inputmode="numeric" pattern="[0-9.\s-]{5,20}" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-correo">Correo electrónico <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="email" id="edit-correo" name="correo" value="tatiana.rodriguez@correo.com" autocomplete="off" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-telefono">Teléfono <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="tel" id="edit-telefono" name="telefono" value="300 123 4567" inputmode="tel" pattern="[0-9+()\s-]{7,18}" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-rol">Rol <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="edit-rol" name="rol" required>
+                <option value="cliente" selected>Cliente</option>
+                <option value="administrador">Administrador</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-estado">Estado <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="edit-estado" name="estado" required>
+                <option value="activo" selected>Activo</option>
+                <option value="inactivo">Inactivo</option>
+              </select>
+            </div>
+          </div>
+          <p class="aviso aviso--neutro mt-2">
+            <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+            <span>Si cambias el rol del usuario, sus permisos se actualizan de inmediato. Por seguridad, la contraseña solo puede restablecerse desde «Recuperar contraseña».</span>
+          </p>
+        </div>
+        <div class="modal__pie">
+          <a class="btn btn--secundario" href="#usuarios">Cancelar</a>
+          <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: CONFIRMAR INACTIVACIÓN ============ -->
+  <div class="modal" id="modal-inactivar" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-inactivar">
+    <a class="modal__fondo" href="#usuarios" aria-label="Cerrar ventana" tabindex="-1"></a>
+    <div class="modal__caja modal__caja--angosta">
+      <div class="modal__cuerpo modal__cuerpo--centro">
+        <span class="modal__icono"><svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg></span>
+        <h2 id="titulo-modal-inactivar">¿Inactivar esta cuenta?</h2>
+        <p>El usuario no podrá iniciar sesión hasta que se reactive. Su historial de pedidos, cotizaciones, visitas y mensajes se conservará intacto.</p>
+      </div>
+      <div class="modal__pie">
+        <a class="btn btn--secundario" href="#usuarios">Cancelar</a>
+        <a class="btn btn--peligro-solido" href="usuarios.html#inactivado">Sí, inactivar cuenta</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificaciones (visibles con :target) -->
+  <div class="toast" id="guardado" role="status">
+    <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+    <span>Usuario guardado correctamente. Los cambios ya están disponibles.</span>
+    <a class="toast__cerrar" href="#usuarios" aria-label="Cerrar notificación"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+  </div>
+  <div class="toast" id="inactivado" role="status">
+    <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+    <span>Cuenta inactivada. El historial del usuario se conservó.</span>
+    <a class="toast__cerrar" href="#usuarios" aria-label="Cerrar notificación"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+  </div>
+
+</body>
+</html>

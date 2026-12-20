@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotizaciones · Portal cliente · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-adjunto" viewBox="0 0 24 24"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR CLIENTE ============ -->
+    <aside class="sidebar" aria-label="Menú del portal cliente">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal cliente">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal cliente">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Mi cuenta</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel principal</a>
+          <a class="sidebar__enlace" href="catalogo.html"><svg class="icono" aria-hidden="true"><use href="#i-catalogo"/></svg>Catálogo</a>
+          <a class="sidebar__enlace" href="carrito.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Nuevo pedido</a>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Mis pedidos</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Solicitudes</p>
+          <a class="sidebar__enlace" href="cotizaciones.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">1</span></a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Cuenta</p>
+          <a class="sidebar__enlace" href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">TR</span>
+          <div><strong>Tatiana Rodríguez</strong><span>Cliente · Cuenta activa</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal cliente</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Cotizaciones</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Tatiana Rodríguez">
+              <span class="avatar avatar--sm">TR</span>
+              <span class="usuario-menu__texto"><strong>Tatiana Rodríguez</strong><span>Cliente</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+              <a href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../admin/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Ir al portal Administrador</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Cotizaciones</h1>
+              <p class="pagina__subtitulo">Solicita cotizaciones especializadas para tu proyecto u obra y consulta el estado de cada solicitud. Todo el historial queda registrado para tu seguimiento.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--primario" href="#nueva-cotizacion"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Nueva solicitud</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--info">
+            <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>
+            <span><strong>Solicitudes para clientes registrados.</strong> Puedes adjuntar planos, listas de materiales y otros documentos. Los mensajes y archivos quedan asociados a cada solicitud para facilitar su seguimiento.</span>
+          </p>
+
+          <!-- ============ MIS SOLICITUDES ============ -->
+          <section aria-labelledby="titulo-mis-cotizaciones">
+            <div class="seccion-cabecera">
+              <div class="seccion-cabecera__texto">
+                <p class="seccion-cabecera__etiqueta">Historial</p>
+                <h2 id="titulo-mis-cotizaciones">Mis solicitudes de cotización</h2>
+              </div>
+            </div>
+
+            <div class="lista-pedidos">
+
+              <!-- COT-2026-018 -->
+              <article class="pedido-fila" data-estado="revision">
+                <div class="pedido-fila__resumen">
+                  <span class="flujo__icono flujo__icono--violeta"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-018</span><span class="badge badge--violeta">En revisión</span></p>
+                    <p class="pedido-fila__meta"><strong>Remodelación de cocina y baño — Apartamento 302</strong> · Enviada el 16 dic 2026 · Tipo: Remodelación</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Presupuesto estimado</span><strong>$ 18.500.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Ver detalle y seguimiento</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Descripción del proyecto</h4>
+                      <p class="detalle-texto">Cambio de mobiliario de cocina, enchapes de piso y muro en baño y cocina, punto hidráulico nuevo para lavadora y renovación de la red eléctrica. La obra se realizará en un apartamento habitado.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Calle 45 # 23-18, Barrio La Floresta</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Inicio deseado</span><span class="dato__valor">12 de enero de 2027</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Visita asociada</span><span class="dato__valor">VIS-2026-006 · 21 dic 2026</span></div>
+                      </div>
+                      <div>
+                        <h4>Materiales requeridos</h4>
+                        <ul class="lista-items">
+                          <li><span>Enchape cerámico 45 x 45 cm <span class="cantidad">· 60 m²</span></span></li>
+                          <li><span>Mortero de pega gris <span class="cantidad">· 40 bultos</span></span></li>
+                          <li><span>Adhesivo para baldosa <span class="cantidad">· 18 bultos</span></span></li>
+                          <li><span>Pintura vinílica blanca <span class="cantidad">· 12 galones</span></span></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4>Documentos adjuntos</h4>
+                        <div class="chips">
+                          <a class="chip" href="#documento-plano"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>plano-cocina-302.pdf <small>· 2,4 MB</small></a>
+                          <a class="chip" href="#documento-lista"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>lista-materiales.xlsx <small>· 48 KB</small></a>
+                        </div>
+                      </div>
+                      <div class="fila fila--entre">
+                        <span class="texto-pequeno texto-sec">4 mensajes asociados a esta solicitud</span>
+                        <a class="enlace-flecha" href="mensajes.html">Abrir conversación <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                      </div>
+                    </div>
+                    <div class="detalle-columna">
+                      <h4>Seguimiento de la solicitud</h4>
+                      <ol class="linea-tiempo">
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Solicitud enviada</p><p class="paso-tiempo__meta">16 dic 2026 · 10:42 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Documentos recibidos</p><p class="paso-tiempo__meta">16 dic 2026 · 10:43 a. m. · 2 archivos</p></li>
+                        <li class="paso-tiempo paso-tiempo--actual"><p class="paso-tiempo__titulo">En revisión técnica</p><p class="paso-tiempo__meta">16 dic 2026 · 11:15 a. m. · Un asesor revisa los planos y las cantidades. La visita técnica del 21 de diciembre permitirá confirmar medidas.</p></li>
+                        <li class="paso-tiempo paso-tiempo--pendiente"><p class="paso-tiempo__titulo">Cotización enviada</p><p class="paso-tiempo__meta">Recibirás la propuesta por mensajería y podrás consultarla aquí.</p></li>
+                        <li class="paso-tiempo paso-tiempo--pendiente"><p class="paso-tiempo__titulo">Respuesta del cliente</p><p class="paso-tiempo__meta">Aceptar, solicitar ajustes o rechazar la cotización.</p></li>
+                      </ol>
+                      <p class="aviso aviso--info"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>Tiempo estimado de respuesta: <strong>1 a 2 días hábiles</strong>. Te notificaremos por mensajería cuando la cotización esté lista.</span></p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <!-- COT-2026-011 -->
+              <article class="pedido-fila" data-estado="cotizada">
+                <div class="pedido-fila__resumen">
+                  <span class="flujo__icono flujo__icono--azul"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg></span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-011</span><span class="badge badge--info">Cotizada</span></p>
+                    <p class="pedido-fila__meta"><strong>Placa para segundo piso</strong> · Enviada el 2 dic 2026 · Tipo: Ampliación · Vigencia de la oferta: 9 ene 2027</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Valor cotizado</span><strong>$ 12.480.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Ver detalle y seguimiento</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Descripción del proyecto</h4>
+                      <p class="detalle-texto">Construcción de placa de entrepiso en concreto de 10 cm para un área de 62 m², incluye suministro de materiales, malla electrosoldada y formaleta. No incluye mano de obra.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Calle 45 # 23-18, Barrio La Floresta</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Área estimada</span><span class="dato__valor">62 m²</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Vigencia de la oferta</span><span class="dato__valor">Hasta el 9 de enero de 2027</span></div>
+                      </div>
+                      <div>
+                        <h4>Materiales incluidos en la cotización</h4>
+                        <ul class="lista-items">
+                          <li><span>Concreto premezclado f'c 21 MPa <span class="cantidad">× 8 m³</span></span><span class="importe">$ 3.080.000</span></li>
+                          <li><span>Cemento Portland gris 50 kg <span class="cantidad">× 60 bultos</span></span><span class="importe">$ 1.974.000</span></li>
+                          <li><span>Malla electrosoldada 6 mm <span class="cantidad">× 24 láminas</span></span><span class="importe">$ 4.176.000</span></li>
+                          <li><span>Tabla inmunizada 2x20 cm <span class="cantidad">× 48 unidades</span></span><span class="importe">$ 1.857.600</span></li>
+                          <li><span>Envío y descargue en obra</span><span class="importe">$ 1.392.400</span></li>
+                        </ul>
+                        <p class="total-linea"><span>Total cotizado <small class="texto-sec">(IVA incluido)</small></span><strong>$ 12.480.000</strong></p>
+                      </div>
+                      <div>
+                        <h4>Documentos</h4>
+                        <div class="chips">
+                          <a class="chip" href="#documento-cotizacion"><svg class="icono" aria-hidden="true"><use href="#i-descargar"/></svg>cotizacion-COT-2026-011.pdf <small>· 312 KB</small></a>
+                        </div>
+                      </div>
+                      <div class="fila fila--entre">
+                        <span class="texto-pequeno texto-sec">3 mensajes asociados</span>
+                        <a class="enlace-flecha" href="mensajes.html">Abrir conversación <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                      </div>
+                    </div>
+                    <div class="detalle-columna">
+                      <h4>Seguimiento de la solicitud</h4>
+                      <ol class="linea-tiempo">
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Solicitud enviada</p><p class="paso-tiempo__meta">2 dic 2026 · 9:05 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">En revisión técnica</p><p class="paso-tiempo__meta">2 dic 2026 · 2:30 p. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Cotización enviada</p><p class="paso-tiempo__meta">4 dic 2026 · 11:20 a. m. · Documento PDF y detalle en mensajería</p></li>
+                        <li class="paso-tiempo paso-tiempo--actual"><p class="paso-tiempo__titulo">A la espera de tu decisión</p><p class="paso-tiempo__meta">Puedes aceptar la cotización o pedir ajustes respondiendo por mensajería a tu asesor.</p></li>
+                      </ol>
+                      <p class="aviso aviso--alerta"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>La oferta tiene vigencia hasta el <strong>9 de enero de 2027</strong>. Después de esa fecha los precios pueden actualizarse.</span></p>
+                      <a class="btn btn--secundario btn--bloque" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Responder por mensajería</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <!-- COT-2026-007 -->
+              <article class="pedido-fila" data-estado="aprobada">
+                <div class="pedido-fila__resumen">
+                  <span class="flujo__icono flujo__icono--verde"><svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg></span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">COT-2026-007</span><span class="badge badge--exito">Aprobada</span></p>
+                    <p class="pedido-fila__meta"><strong>Adecuación de local comercial</strong> · Enviada el 21 nov 2026 · Tipo: Adecuación de local comercial · Aprobada el 25 nov 2026</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Valor aprobado</span><strong>$ 8.960.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Ver detalle y seguimiento</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Descripción del proyecto</h4>
+                      <p class="detalle-texto">Adecuación de local comercial de 48 m²: divisiones en drywall, cielo raso, pintura general y punto eléctrico para vitrinas. Suministro de materiales según diseño aprobado.</p>
+                      <div class="datos-grid">
+                        <div class="dato"><span class="dato__etiqueta">Ciudad</span><span class="dato__valor">Sincelejo, Sucre</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Dirección de la obra</span><span class="dato__valor">Calle 20 # 15-40, Centro</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Fecha de aprobación</span><span class="dato__valor">25 de noviembre de 2026</span></div>
+                        <div class="dato"><span class="dato__etiqueta">Estado del proceso</span><span class="dato__valor">Cerrado · materiales entregados</span></div>
+                      </div>
+                      <div>
+                        <h4>Documentos</h4>
+                        <div class="chips">
+                          <a class="chip" href="#documento-cotizacion-007"><svg class="icono" aria-hidden="true"><use href="#i-descargar"/></svg>cotizacion-COT-2026-007.pdf <small>· 286 KB</small></a>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="detalle-columna">
+                      <h4>Seguimiento de la solicitud</h4>
+                      <ol class="linea-tiempo">
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Solicitud enviada</p><p class="paso-tiempo__meta">21 nov 2026 · 10:15 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Cotización enviada</p><p class="paso-tiempo__meta">24 nov 2026 · 4:05 p. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Cotización aprobada</p><p class="paso-tiempo__meta">25 nov 2026 · 9:40 a. m. · Aprobada por Tatiana Rodríguez</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Pedido de materiales generado</p><p class="paso-tiempo__meta">25 nov 2026 · 10:05 a. m.</p></li>
+                      </ol>
+                      <a class="btn btn--secundario btn--bloque" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Ver pedidos asociados</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ NUEVA SOLICITUD ============ -->
+          <section class="tarjeta" id="nueva-cotizacion" aria-labelledby="titulo-nueva-cotizacion">
+            <header class="tarjeta__cabecera">
+              <div>
+                <h2 id="titulo-nueva-cotizacion">Solicitar nueva cotización</h2>
+                <p>Cuéntanos sobre tu proyecto u obra. Un asesor revisará la información y te enviará una propuesta detallada.</p>
+              </div>
+            </header>
+            <div class="tarjeta__cuerpo">
+              <form class="formulario" action="../confirmacion-cotizacion.html" method="get">
+                <fieldset class="formulario">
+                  <legend class="subtitulo-grupo"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Datos del proyecto u obra</legend>
+                  <div class="form-rejilla">
+                    <div class="campo">
+                      <label class="etiqueta" for="tipo-proyecto">Tipo de proyecto u obra <span class="requerido" aria-hidden="true">*</span></label>
+                      <select class="control" id="tipo-proyecto" name="tipo_proyecto" required>
+                        <option value="" selected disabled>Selecciona una opción</option>
+                        <option value="Remodelación">Remodelación</option>
+                        <option value="Construcción nueva">Construcción nueva</option>
+                        <option value="Ampliación">Ampliación</option>
+                        <option value="Adecuación de local comercial">Adecuación de local comercial</option>
+                        <option value="Obra civil">Obra civil</option>
+                      </select>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="titulo-solicitud">Título de la solicitud <span class="requerido" aria-hidden="true">*</span></label>
+                      <input class="control" type="text" id="titulo-solicitud" name="titulo_solicitud" placeholder="Ej.: Remodelación de cocina y baño" maxlength="90" required>
+                    </div>
+                    <div class="campo campo--ancho">
+                      <label class="etiqueta" for="descripcion-proyecto">Descripción del proyecto u obra <span class="requerido" aria-hidden="true">*</span></label>
+                      <textarea class="control" id="descripcion-proyecto" name="descripcion_proyecto" placeholder="Describe el alcance de la obra, el área aproximada, las actividades a realizar y cualquier condición especial del lugar." minlength="20" maxlength="800" required></textarea>
+                      <p class="ayuda">Mínimo 20 caracteres. Cuanto más detalle nos compartas, más precisa será tu cotización.</p>
+                    </div>
+                    <div class="campo campo--ancho">
+                      <label class="etiqueta" for="materiales-requeridos">Materiales requeridos <span class="texto-sec">(opcional)</span></label>
+                      <textarea class="control" id="materiales-requeridos" name="materiales_requeridos" placeholder="Ej.: 60 m² de enchape, 40 bultos de mortero, 12 galones de pintura…" maxlength="600"></textarea>
+                      <p class="ayuda">Si aún no tienes la lista completa, nuestro equipo te ayuda a calcularla durante la revisión.</p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <hr class="divisor">
+
+                <fieldset class="formulario">
+                  <legend class="subtitulo-grupo"><svg class="icono" aria-hidden="true"><use href="#i-adjunto"/></svg>Ubicación, tiempos y documentos</legend>
+                  <div class="form-rejilla">
+                    <div class="campo">
+                      <label class="etiqueta" for="ciudad-obra">Municipio o ciudad <span class="requerido" aria-hidden="true">*</span></label>
+                      <select class="control" id="ciudad-obra" name="ciudad_obra" autocomplete="address-level2" required>
+                        <option value="" selected disabled>Selecciona una opción</option>
+                        <option value="Sincelejo">Sincelejo, Sucre</option>
+                        <option value="Corozal">Corozal, Sucre</option>
+                        <option value="Montería">Montería, Córdoba</option>
+                        <option value="Cartagena">Cartagena, Bolívar</option>
+                        <option value="Otra">Otra ciudad</option>
+                      </select>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="direccion-obra">Dirección de la obra <span class="requerido" aria-hidden="true">*</span></label>
+                      <input class="control" type="text" id="direccion-obra" name="direccion_obra" placeholder="Ej.: Calle 45 # 23-18, Barrio La Floresta" autocomplete="street-address" maxlength="120" required>
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="fecha-inicio">Fecha deseada de inicio</label>
+                      <input class="control" type="date" id="fecha-inicio" name="fecha_inicio" min="2026-12-21" max="2027-12-31">
+                    </div>
+                    <div class="campo">
+                      <label class="etiqueta" for="presupuesto">Presupuesto estimado (COP) <span class="texto-sec">(opcional)</span></label>
+                      <input class="control" type="number" id="presupuesto" name="presupuesto_estimado" placeholder="Ej.: 18500000" min="0" step="100000" inputmode="numeric">
+                      <p class="ayuda">Valor aproximado en pesos colombianos, sin puntos ni símbolos.</p>
+                    </div>
+                    <div class="campo campo--ancho">
+                      <label class="etiqueta" for="documentos-cotizacion">Adjuntar documentos <span class="texto-sec">(opcional)</span></label>
+                      <input class="control" type="file" id="documentos-cotizacion" name="documentos" accept=".pdf,.xlsx,.xls,.docx,.dwg,.jpg,.jpeg,.png" multiple>
+                      <p class="ayuda">Planos, listas de materiales, fotografías o cotizaciones previas. Formatos: PDF, XLSX, DOCX, DWG, JPG o PNG. Máximo 10 MB por archivo.</p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <label class="opcion">
+                  <input type="checkbox" name="autoriza_cotizacion" value="1" required>
+                  <span>Autorizo el tratamiento de mis datos y el uso de la información suministrada para elaborar la cotización solicitada. <span class="requerido" aria-hidden="true">*</span></span>
+                </label>
+
+                <p class="aviso aviso--neutro">
+                  <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+                  <span><strong>Recibirás confirmación del envío.</strong> La solicitud quedará disponible para el administrador y podrás seguir su estado en esta sección y en tu mensajería. Si cancelas antes de enviar, no se registra.</span>
+                </p>
+
+                <div class="form-acciones form-acciones--separadas">
+                  <a class="btn btn--secundario" href="panel.html">Cancelar</a>
+                  <button class="btn btn--primario btn--lg" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-subir"/></svg>Enviar solicitud de cotización</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

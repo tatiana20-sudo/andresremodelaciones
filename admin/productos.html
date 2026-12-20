@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de productos · Portal administrador · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-inventario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-editar" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-eliminar" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="ilu-cemento" viewBox="0 0 120 120"><rect x="27" y="32" width="66" height="70" rx="9" fill="#fff" opacity=".82"/><rect x="27" y="32" width="66" height="70" rx="9" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M35 32c2-9 13-13 25-13s23 4 25 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="39" y="52" width="42" height="10" rx="3" fill="currentColor"/><rect x="39" y="70" width="29" height="6" rx="3" fill="currentColor" opacity=".5"/><rect x="39" y="82" width="38" height="6" rx="3" fill="currentColor" opacity=".32"/></symbol>
+    <symbol id="ilu-ladrillos" viewBox="0 0 120 120"><g fill="currentColor"><rect x="16" y="28" width="41" height="20" rx="4.5"/><rect x="63" y="28" width="41" height="20" rx="4.5" opacity=".88"/><rect x="21" y="54" width="41" height="20" rx="4.5" opacity=".92"/><rect x="68" y="54" width="36" height="20" rx="4.5" opacity=".8"/><rect x="16" y="80" width="41" height="20" rx="4.5" opacity=".86"/><rect x="63" y="80" width="41" height="20" rx="4.5"/></g></symbol>
+    <symbol id="ilu-maderas" viewBox="0 0 120 120"><g fill="currentColor"><rect x="16" y="27" width="88" height="17" rx="4.5"/><rect x="16" y="51.5" width="88" height="17" rx="4.5" opacity=".82"/><rect x="16" y="76" width="88" height="17" rx="4.5" opacity=".64"/></g><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M28 35.5h38M44 60h34M30 84.5h46"/></g></symbol>
+    <symbol id="ilu-acabados" viewBox="0 0 120 120"><path d="M31 45h58l-6.5 44.5a6.5 6.5 0 0 1-6.4 5.5H44a6.5 6.5 0 0 1-6.4-5.5z" fill="#fff" opacity=".85"/><path d="M31 45h58l-6.5 44.5a6.5 6.5 0 0 1-6.4 5.5H44a6.5 6.5 0 0 1-6.4-5.5z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><path d="M31 45c0-13 13-21 29-21s29 8 29 21" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M39 68c8 5 15 5 21 1s15-4 21 1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><rect x="24" y="42" width="72" height="10" rx="5" fill="currentColor"/></symbol>
+    <symbol id="ilu-herramientas" viewBox="0 0 120 120"><rect x="17" y="47" width="86" height="47" rx="9" fill="#fff" opacity=".85"/><rect x="17" y="47" width="86" height="47" rx="9" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M42 47V37a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v10" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="64" width="86" height="6" fill="currentColor" opacity=".7"/><rect x="51" y="58" width="18" height="18" rx="4" fill="currentColor"/><circle cx="60" cy="67" r="3" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="ilu-plomeria" viewBox="0 0 120 120"><path d="M38 26v38a20 20 0 0 0 20 20h28" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" opacity=".22"/><path d="M38 26v38a20 20 0 0 0 20 20h28" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><rect x="23" y="17" width="30" height="13" rx="4.5" fill="currentColor"/><rect x="77" y="71" width="13" height="30" rx="4.5" fill="currentColor"/><path d="M38 36v31a11 11 0 0 0 11 11h25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ADMIN ============ -->
+    <aside class="sidebar" aria-label="Menú del portal administrador">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal administrador">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal administrador">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">General</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel administrativo</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Gestión</p>
+          <a class="sidebar__enlace" href="usuarios.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Usuarios</a>
+          <a class="sidebar__enlace" href="productos.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Productos</a>
+          <a class="sidebar__enlace" href="categorias.html"><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg>Categorías</a>
+          <a class="sidebar__enlace" href="inventario.html"><svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>Inventario</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Operación</p>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Pedidos</a>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Comunicación</p>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes y documentos <span class="conteo">3</span></a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">AR</span>
+          <div><strong>Andrés Ramírez</strong><span>Administrador</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal administrador</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Productos</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Andrés Ramírez">
+              <span class="avatar avatar--sm avatar--violeta">AR</span>
+              <span class="usuario-menu__texto"><strong>Andrés Ramírez</strong><span>Administrador</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">3</span></a>
+              <a href="inventario.html"><svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>Control de inventario</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../cliente/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Ir al portal Cliente</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Gestión de productos</h1>
+              <p class="pagina__subtitulo">Crea, consulta, actualiza y elimina los productos del catálogo. Los productos publicados corresponden a las referencias registradas en el inventario.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--secundario" href="categorias.html"><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg>Categorías</a>
+              <a class="btn btn--primario" href="#modal-producto"><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>Nuevo producto</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--info">
+            <svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+            <span><strong>Administración exclusiva del Administrador.</strong> Solo este rol puede crear, modificar o eliminar productos del catálogo. Cada cambio se refleja de inmediato en el catálogo que consultan los clientes.</span>
+          </p>
+
+          <!-- KPIs -->
+          <section class="rejilla-kpi" aria-label="Resumen del catálogo">
+            <article class="kpi kpi--azul">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Referencias activas</p><p class="kpi__valor">12</p><p class="kpi__meta">En 6 categorías del catálogo</p></div>
+            </article>
+            <article class="kpi kpi--verde">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Productos disponibles</p><p class="kpi__valor">8</p><p class="kpi__meta">Con existencias para la venta</p></div>
+            </article>
+            <article class="kpi">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Productos con stock bajo</p><p class="kpi__valor">3</p><p class="kpi__meta">Requieren reposición próxima</p></div>
+            </article>
+            <article class="kpi kpi--rojo">
+              <span class="kpi__icono"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></span>
+              <div class="kpi__cuerpo"><p class="kpi__etiqueta">Productos agotados</p><p class="kpi__valor">1</p><p class="kpi__meta">Triplex 15 mm · ingreso 26 dic</p></div>
+            </article>
+          </section>
+
+          <!-- ============ LISTADO FILTRABLE ============ -->
+          <section class="filtrable" id="productos" aria-label="Listado de productos">
+            <div class="tarjeta">
+              <div class="tarjeta__cabecera">
+                <div class="filtros-grupo">
+                  <span class="filtros-grupo__titulo">Categoría:</span>
+                  <div class="filtros" role="group" aria-label="Filtrar por categoría">
+                    <input class="sr-only" type="radio" name="filtro-categoria-producto" id="prod-cat-todos" checked>
+                    <label for="prod-cat-todos">Todas</label>
+                    <input class="sr-only" type="radio" name="filtro-categoria-producto" id="prod-cat-cemento">
+                    <label for="prod-cat-cemento">Cemento</label>
+                    <input class="sr-only" type="radio" name="filtro-categoria-producto" id="prod-cat-ladrillos">
+                    <label for="prod-cat-ladrillos">Ladrillos</label>
+                    <input class="sr-only" type="radio" name="filtro-categoria-producto" id="prod-cat-maderas">
+                    <label for="prod-cat-maderas">Maderas</label>
+                    <input class="sr-only" type="radio" name="filtro-categoria-producto" id="prod-cat-acabados">
+                    <label for="prod-cat-acabados">Acabados</label>
+                    <input class="sr-only" type="radio" name="filtro-categoria-producto" id="prod-cat-herramientas">
+                    <label for="prod-cat-herramientas">Herramientas</label>
+                    <input class="sr-only" type="radio" name="filtro-categoria-producto" id="prod-cat-plomeria">
+                    <label for="prod-cat-plomeria">Plomería</label>
+                  </div>
+                </div>
+                <div class="filtros-grupo">
+                  <span class="filtros-grupo__titulo">Estado:</span>
+                  <div class="filtros" role="group" aria-label="Filtrar por estado de stock">
+                    <input class="sr-only" type="radio" name="filtro-estado-producto" id="prod-est-todos" checked>
+                    <label for="prod-est-todos">Todos</label>
+                    <input class="sr-only" type="radio" name="filtro-estado-producto" id="prod-est-disponible">
+                    <label for="prod-est-disponible">Disponibles</label>
+                    <input class="sr-only" type="radio" name="filtro-estado-producto" id="prod-est-bajo">
+                    <label for="prod-est-bajo">Stock bajo</label>
+                    <input class="sr-only" type="radio" name="filtro-estado-producto" id="prod-est-agotado">
+                    <label for="prod-est-agotado">Agotados</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tabla-wrap">
+                <table class="tabla">
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Categoría</th>
+                      <th class="celda-num">Precio unitario</th>
+                      <th class="celda-num">Stock</th>
+                      <th>Estado</th>
+                      <th class="celda-num">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-categoria="cemento" data-estado="disponible">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-cemento"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg></span><div><strong>Cemento Portland gris 50 kg</strong><small>CEM-001 · Bulto</small></div></div></td>
+                      <td>Cemento y morteros</td>
+                      <td class="celda-num">$ 32.900</td>
+                      <td class="celda-num"><strong class="celda-fuerte">240</strong><span class="celda-sec">bultos</span></td>
+                      <td><span class="badge badge--exito">Disponible</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="cemento" data-estado="bajo">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-cemento"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg></span><div><strong>Mortero de pega gris 40 kg</strong><small>CEM-002 · Bulto</small></div></div></td>
+                      <td>Cemento y morteros</td>
+                      <td class="celda-num">$ 24.500</td>
+                      <td class="celda-num"><strong class="celda-fuerte">18</strong><span class="celda-sec">bultos</span></td>
+                      <td><span class="badge badge--alerta">Stock bajo</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="cemento" data-estado="disponible">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-cemento"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg></span><div><strong>Concreto premezclado f'c 21 MPa</strong><small>CEM-003 · Metro cúbico</small></div></div></td>
+                      <td>Cemento y morteros</td>
+                      <td class="celda-num">$ 385.000</td>
+                      <td class="celda-num"><strong class="celda-fuerte">35</strong><span class="celda-sec">m³</span></td>
+                      <td><span class="badge badge--exito">Disponible</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="ladrillos" data-estado="disponible">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-ladrillos"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-ladrillos"/></svg></span><div><strong>Ladrillo farol rojo 6 huecos</strong><small>LAD-001 · Unidad</small></div></div></td>
+                      <td>Ladrillos y bloques</td>
+                      <td class="celda-num">$ 1.450</td>
+                      <td class="celda-num"><strong class="celda-fuerte">4.800</strong><span class="celda-sec">unidades</span></td>
+                      <td><span class="badge badge--exito">Disponible</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="ladrillos" data-estado="bajo">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-ladrillos"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-ladrillos"/></svg></span><div><strong>Bloque de concreto 15x20x40 cm</strong><small>LAD-002 · Unidad</small></div></div></td>
+                      <td>Ladrillos y bloques</td>
+                      <td class="celda-num">$ 2.300</td>
+                      <td class="celda-num"><strong class="celda-fuerte">12</strong><span class="celda-sec">unidades</span></td>
+                      <td><span class="badge badge--alerta">Stock bajo</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="maderas" data-estado="disponible">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-maderas"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-maderas"/></svg></span><div><strong>Tabla de madera inmunizada 2x20 cm</strong><small>MAD-001 · Unidad</small></div></div></td>
+                      <td>Maderas</td>
+                      <td class="celda-num">$ 38.700</td>
+                      <td class="celda-num"><strong class="celda-fuerte">86</strong><span class="celda-sec">unidades</span></td>
+                      <td><span class="badge badge--exito">Disponible</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="maderas" data-estado="agotado">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-maderas"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-maderas"/></svg></span><div><strong>Triplex 15 mm 1,22 x 2,44 m</strong><small>MAD-002 · Lámina</small></div></div></td>
+                      <td>Maderas</td>
+                      <td class="celda-num">$ 142.000</td>
+                      <td class="celda-num"><strong class="celda-fuerte">0</strong><span class="celda-sec">láminas</span></td>
+                      <td><span class="badge badge--peligro">Agotado</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="acabados" data-estado="disponible">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-acabados"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-acabados"/></svg></span><div><strong>Pintura vinílica blanca 1 galón</strong><small>ACA-001 · Galón</small></div></div></td>
+                      <td>Acabados</td>
+                      <td class="celda-num">$ 68.900</td>
+                      <td class="celda-num"><strong class="celda-fuerte">54</strong><span class="celda-sec">galones</span></td>
+                      <td><span class="badge badge--exito">Disponible</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="acabados" data-estado="disponible">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-acabados"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-acabados"/></svg></span><div><strong>Adhesivo para baldosa 25 kg</strong><small>ACA-002 · Bulto</small></div></div></td>
+                      <td>Acabados</td>
+                      <td class="celda-num">$ 41.200</td>
+                      <td class="celda-num"><strong class="celda-fuerte">32</strong><span class="celda-sec">bultos</span></td>
+                      <td><span class="badge badge--exito">Disponible</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="herramientas" data-estado="disponible">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-herramientas"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-herramientas"/></svg></span><div><strong>Taladro percutor 650 W</strong><small>HER-001 · Unidad</small></div></div></td>
+                      <td>Herramientas</td>
+                      <td class="celda-num">$ 289.900</td>
+                      <td class="celda-num"><strong class="celda-fuerte">15</strong><span class="celda-sec">unidades</span></td>
+                      <td><span class="badge badge--exito">Disponible</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="herramientas" data-estado="bajo">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-herramientas"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-herramientas"/></svg></span><div><strong>Juego de llaves mixtas 12 piezas</strong><small>HER-002 · Juego</small></div></div></td>
+                      <td>Herramientas</td>
+                      <td class="celda-num">$ 124.500</td>
+                      <td class="celda-num"><strong class="celda-fuerte">7</strong><span class="celda-sec">juegos</span></td>
+                      <td><span class="badge badge--alerta">Stock bajo</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                    <tr data-categoria="plomeria" data-estado="disponible">
+                      <td><div class="celda-usuario"><span class="mini-figura mini-figura--sm figura-plomeria"><svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-plomeria"/></svg></span><div><strong>Tubo PVC sanitario 4" x 6 m</strong><small>PLM-001 · Unidad</small></div></div></td>
+                      <td>Tuberías y plomería</td>
+                      <td class="celda-num">$ 56.800</td>
+                      <td class="celda-num"><strong class="celda-fuerte">60</strong><span class="celda-sec">unidades</span></td>
+                      <td><span class="badge badge--exito">Disponible</span></td>
+                      <td><div class="tabla__acciones"><a class="btn btn--secundario btn--sm" href="#modal-editar-producto"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a><a class="btn btn--peligro btn--sm" href="#modal-eliminar-producto"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg>Eliminar</a></div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <footer class="tarjeta__pie">
+                <p class="texto-pequeno texto-sec"><svg class="icono icono--sm" aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><use href="#i-info"/></svg> 12 productos registrados. Si un producto tiene pedidos asociados, se recomienda inactivarlo en lugar de eliminarlo para conservar la trazabilidad.</p>
+              </footer>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: NUEVO PRODUCTO ============ -->
+  <div class="modal" id="modal-producto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-producto">
+    <a class="modal__fondo" href="#productos" aria-label="Cerrar ventana" tabindex="-1"></a>
+    <div class="modal__caja">
+      <header class="modal__cabecera">
+        <div>
+          <h2 id="titulo-modal-producto">Registrar nuevo producto</h2>
+          <p>Completa la información del producto. Al guardarlo quedará disponible en el catálogo y en el inventario.</p>
+        </div>
+        <a class="modal__cerrar" href="#productos" aria-label="Cerrar ventana"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+      </header>
+      <form action="productos.html#guardado" method="get">
+        <div class="modal__cuerpo">
+          <div class="form-rejilla">
+            <div class="campo campo--ancho">
+              <label class="etiqueta" for="nuevo-producto-nombre">Nombre del producto <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="nuevo-producto-nombre" name="nombre" placeholder="Ej.: Cemento blanco 25 kg" maxlength="90" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-producto-sku">Código o referencia (SKU) <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="nuevo-producto-sku" name="sku" placeholder="Ej.: CEM-004" pattern="[A-Za-z]{3}-[0-9]{3}" title="Tres letras, guion y tres dígitos. Ej.: CEM-004" required>
+              <p class="ayuda">Formato: tres letras, guion y tres dígitos (Ej.: CEM-004).</p>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-producto-categoria">Categoría <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="nuevo-producto-categoria" name="categoria" required>
+                <option value="" selected disabled>Selecciona una categoría</option>
+                <option value="cemento">Cemento y morteros</option>
+                <option value="ladrillos">Ladrillos y bloques</option>
+                <option value="maderas">Maderas</option>
+                <option value="acabados">Acabados</option>
+                <option value="herramientas">Herramientas</option>
+                <option value="plomeria">Tuberías y plomería</option>
+              </select>
+            </div>
+            <div class="campo campo--ancho">
+              <label class="etiqueta" for="nuevo-producto-descripcion">Descripción <span class="requerido" aria-hidden="true">*</span></label>
+              <textarea class="control" id="nuevo-producto-descripcion" name="descripcion" placeholder="Describe el uso, la presentación y las características principales del producto." maxlength="280" required></textarea>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-producto-precio">Precio unitario (COP) <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="number" id="nuevo-producto-precio" name="precio" placeholder="Ej.: 28900" min="100" step="50" inputmode="numeric" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-producto-unidad">Unidad de venta <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="nuevo-producto-unidad" name="unidad" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="Bulto">Bulto</option>
+                <option value="Unidad">Unidad</option>
+                <option value="Lámina">Lámina</option>
+                <option value="Galón">Galón</option>
+                <option value="Juego">Juego</option>
+                <option value="Metro cúbico">Metro cúbico</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-producto-stock">Stock inicial <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="number" id="nuevo-producto-stock" name="stock_inicial" placeholder="Ej.: 100" min="0" step="1" inputmode="numeric" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-producto-minimo">Stock mínimo <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="number" id="nuevo-producto-minimo" name="stock_minimo" placeholder="Ej.: 20" min="0" step="1" inputmode="numeric" required>
+              <p class="ayuda">Cuando el stock llegue a este valor se generará una alerta.</p>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nuevo-producto-estado">Estado <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="nuevo-producto-estado" name="estado" required>
+                <option value="activo" selected>Activo (visible en el catálogo)</option>
+                <option value="inactivo">Inactivo (oculto para clientes)</option>
+              </select>
+            </div>
+            <div class="campo campo--ancho">
+              <label class="etiqueta" for="nuevo-producto-imagen">Imagen del producto <span class="texto-sec">(opcional)</span></label>
+              <input class="control" type="file" id="nuevo-producto-imagen" name="imagen" accept="image/png,image/jpeg,image/webp">
+              <p class="ayuda">JPG, PNG o WEBP. Máximo 2 MB. Si no adjuntas imagen se usará la ilustración de la categoría.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal__pie">
+          <a class="btn btn--secundario" href="#productos">Cancelar</a>
+          <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>Guardar producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: EDITAR PRODUCTO ============ -->
+  <div class="modal" id="modal-editar-producto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-editar-producto">
+    <a class="modal__fondo" href="#productos" aria-label="Cerrar ventana" tabindex="-1"></a>
+    <div class="modal__caja">
+      <header class="modal__cabecera">
+        <div>
+          <h2 id="titulo-modal-editar-producto">Editar producto</h2>
+          <p>Cemento Portland gris 50 kg · CEM-001 · Disponible</p>
+        </div>
+        <a class="modal__cerrar" href="#productos" aria-label="Cerrar ventana"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+      </header>
+      <form action="productos.html#guardado" method="get">
+        <div class="modal__cuerpo">
+          <div class="form-rejilla">
+            <div class="campo campo--ancho">
+              <label class="etiqueta" for="edit-producto-nombre">Nombre del producto <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="edit-producto-nombre" name="nombre" value="Cemento Portland gris 50 kg" maxlength="90" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-producto-sku">Código o referencia (SKU) <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="text" id="edit-producto-sku" name="sku" value="CEM-001" pattern="[A-Za-z]{3}-[0-9]{3}" title="Tres letras, guion y tres dígitos. Ej.: CEM-004" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-producto-categoria">Categoría <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="edit-producto-categoria" name="categoria" required>
+                <option value="cemento" selected>Cemento y morteros</option>
+                <option value="ladrillos">Ladrillos y bloques</option>
+                <option value="maderas">Maderas</option>
+                <option value="acabados">Acabados</option>
+                <option value="herramientas">Herramientas</option>
+                <option value="plomeria">Tuberías y plomería</option>
+              </select>
+            </div>
+            <div class="campo campo--ancho">
+              <label class="etiqueta" for="edit-producto-descripcion">Descripción <span class="requerido" aria-hidden="true">*</span></label>
+              <textarea class="control" id="edit-producto-descripcion" name="descripcion" maxlength="280" required>Cemento gris de uso general para placas, columnas, vigas y muros. Rinde 0,033 m³ por bulto.</textarea>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-producto-precio">Precio unitario (COP) <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="number" id="edit-producto-precio" name="precio" value="32900" min="100" step="50" inputmode="numeric" required>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-producto-unidad">Unidad de venta <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="edit-producto-unidad" name="unidad" required>
+                <option value="Bulto" selected>Bulto</option>
+                <option value="Unidad">Unidad</option>
+                <option value="Lámina">Lámina</option>
+                <option value="Galón">Galón</option>
+                <option value="Juego">Juego</option>
+                <option value="Metro cúbico">Metro cúbico</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-producto-minimo">Stock mínimo <span class="requerido" aria-hidden="true">*</span></label>
+              <input class="control" type="number" id="edit-producto-minimo" name="stock_minimo" value="50" min="0" step="1" inputmode="numeric" required>
+              <p class="ayuda">Stock actual: 240 bultos. Los cambios de existencias se registran en Inventario.</p>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edit-producto-estado">Estado <span class="requerido" aria-hidden="true">*</span></label>
+              <select class="control" id="edit-producto-estado" name="estado" required>
+                <option value="activo" selected>Activo (visible en el catálogo)</option>
+                <option value="inactivo">Inactivo (oculto para clientes)</option>
+              </select>
+            </div>
+          </div>
+          <p class="aviso aviso--neutro mt-2">
+            <svg class="icono" aria-hidden="true"><use href="#i-inventario"/></svg>
+            <span>Las existencias no se modifican desde este formulario: usa el módulo de <a href="inventario.html">Inventario</a> para registrar entradas, salidas o ajustes.</span>
+          </p>
+        </div>
+        <div class="modal__pie">
+          <a class="btn btn--secundario" href="#productos">Cancelar</a>
+          <button class="btn btn--primario" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: ELIMINAR PRODUCTO ============ -->
+  <div class="modal" id="modal-eliminar-producto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-eliminar-producto">
+    <a class="modal__fondo" href="#productos" aria-label="Cerrar ventana" tabindex="-1"></a>
+    <div class="modal__caja modal__caja--angosta">
+      <div class="modal__cuerpo modal__cuerpo--centro">
+        <span class="modal__icono"><svg class="icono" aria-hidden="true"><use href="#i-eliminar"/></svg></span>
+        <h2 id="titulo-modal-eliminar-producto">¿Eliminar este producto?</h2>
+        <p>Se eliminará <strong>«Triplex 15 mm 1,22 x 2,44 m»</strong> del catálogo. Si tiene pedidos o cotizaciones asociadas, se recomienda inactivarlo para conservar la trazabilidad.</p>
+      </div>
+      <div class="modal__pie">
+        <a class="btn btn--secundario" href="#productos">Cancelar</a>
+        <a class="btn btn--peligro-solido" href="productos.html#eliminado">Sí, eliminar producto</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificaciones (visibles con :target) -->
+  <div class="toast" id="guardado" role="status">
+    <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+    <span>Producto guardado correctamente. El catálogo y el inventario ya están actualizados.</span>
+    <a class="toast__cerrar" href="#productos" aria-label="Cerrar notificación"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+  </div>
+  <div class="toast" id="eliminado" role="status">
+    <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+    <span>Producto eliminado del catálogo. Los pedidos históricos conservan su registro.</span>
+    <a class="toast__cerrar" href="#productos" aria-label="Cerrar notificación"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+  </div>
+
+</body>
+</html>

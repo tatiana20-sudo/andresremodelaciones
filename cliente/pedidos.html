@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis pedidos · Portal cliente · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-camion" viewBox="0 0 24 24"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-4l-3-4h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.2"/><circle cx="17.5" cy="17.5" r="2.2"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR CLIENTE ============ -->
+    <aside class="sidebar" aria-label="Menú del portal cliente">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal cliente">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal cliente">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Mi cuenta</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel principal</a>
+          <a class="sidebar__enlace" href="catalogo.html"><svg class="icono" aria-hidden="true"><use href="#i-catalogo"/></svg>Catálogo</a>
+          <a class="sidebar__enlace" href="carrito.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Nuevo pedido</a>
+          <a class="sidebar__enlace" href="pedidos.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Mis pedidos</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Solicitudes</p>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">1</span></a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Cuenta</p>
+          <a class="sidebar__enlace" href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">TR</span>
+          <div><strong>Tatiana Rodríguez</strong><span>Cliente · Cuenta activa</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal cliente</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Mis pedidos</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Tatiana Rodríguez">
+              <span class="avatar avatar--sm">TR</span>
+              <span class="usuario-menu__texto"><strong>Tatiana Rodríguez</strong><span>Cliente</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+              <a href="carrito.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Nuevo pedido</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../admin/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Ir al portal Administrador</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Mis pedidos</h1>
+              <p class="pagina__subtitulo">Consulta el estado de tus pedidos, los materiales de cada uno y su seguimiento. Cada pedido queda registrado para tu control.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--primario" href="catalogo.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Hacer un nuevo pedido</a>
+            </div>
+          </header>
+
+          <!-- Filtros por estado (CSS puro) -->
+          <section class="filtrable" aria-label="Listado de pedidos">
+            <div class="filtros" role="group" aria-label="Filtrar pedidos por estado">
+              <input class="sr-only" type="radio" name="filtro-mis-pedidos" id="misped-todos" checked>
+              <label for="misped-todos">Todos <span class="conteo">5</span></label>
+              <input class="sr-only" type="radio" name="filtro-mis-pedidos" id="misped-pendiente">
+              <label for="misped-pendiente">Pendientes <span class="conteo">1</span></label>
+              <input class="sr-only" type="radio" name="filtro-mis-pedidos" id="misped-en-camino">
+              <label for="misped-en-camino">En camino <span class="conteo">1</span></label>
+              <input class="sr-only" type="radio" name="filtro-mis-pedidos" id="misped-entregado">
+              <label for="misped-entregado">Entregados <span class="conteo">2</span></label>
+              <input class="sr-only" type="radio" name="filtro-mis-pedidos" id="misped-cancelado">
+              <label for="misped-cancelado">Cancelados <span class="conteo">1</span></label>
+            </div>
+
+            <div class="lista-pedidos mt-2">
+
+              <!-- PED-2026-034 -->
+              <article class="pedido-fila" data-estado="en-camino">
+                <div class="pedido-fila__resumen">
+                  <span class="flujo__icono flujo__icono--azul"><svg class="icono" aria-hidden="true"><use href="#i-camion"/></svg></span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">#PED-2026-034</span><span class="badge badge--info">En camino</span></p>
+                    <p class="pedido-fila__meta">18 dic 2026 · 2 productos · <strong>Entrega estimada:</strong> 20 dic 2026, en la mañana</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Total</span><strong>$ 1.232.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Ver detalle y seguimiento</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Productos del pedido</h4>
+                      <ul class="lista-items">
+                        <li><span>Cemento Portland gris 50 kg <span class="cantidad">× 30 bultos</span></span><span class="importe">$ 987.000</span></li>
+                        <li><span>Mortero de pega gris 40 kg <span class="cantidad">× 10 bultos</span></span><span class="importe">$ 245.000</span></li>
+                      </ul>
+                      <p class="total-linea"><span>Total del pedido</span><strong>$ 1.232.000</strong></p>
+                      <div class="caja-dato">
+                        <span class="caja-dato__titulo">Entrega</span>
+                        <span><strong>Calle 45 # 23-18, Barrio La Floresta</strong> · Sincelejo, Sucre</span>
+                        <span>Recibe: Tatiana Rodríguez · Franja de mañana · Pago contra entrega</span>
+                      </div>
+                    </div>
+                    <div class="detalle-columna">
+                      <h4>Seguimiento</h4>
+                      <ol class="linea-tiempo">
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Pedido registrado</p><p class="paso-tiempo__meta">18 dic 2026 · 9:14 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Pago confirmado</p><p class="paso-tiempo__meta">18 dic 2026 · 9:20 a. m. · Pago contra entrega</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">En preparación en bodega</p><p class="paso-tiempo__meta">18 dic 2026 · 3:40 p. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--actual"><p class="paso-tiempo__titulo">En camino a tu obra</p><p class="paso-tiempo__meta">19 dic 2026 · 7:05 a. m. · Guía de despacho: DES-4821</p></li>
+                        <li class="paso-tiempo paso-tiempo--pendiente"><p class="paso-tiempo__titulo">Entrega estimada</p><p class="paso-tiempo__meta">20 dic 2026 · franja de 8:00 a. m. a 12:00 m.</p></li>
+                      </ol>
+                      <p class="aviso aviso--info"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg><span>El transportador te contactará al número registrado antes de llegar. Ten disponible el espacio para descargar los materiales.</span></p>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <!-- PED-2026-031 -->
+              <article class="pedido-fila" data-estado="entregado">
+                <div class="pedido-fila__resumen">
+                  <span class="flujo__icono flujo__icono--verde"><svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg></span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">#PED-2026-031</span><span class="badge badge--exito">Entregado</span></p>
+                    <p class="pedido-fila__meta">11 dic 2026 · 3 productos · <strong>Entregado:</strong> 13 dic 2026, 10:42 a. m.</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Total</span><strong>$ 1.695.200</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Ver detalle y seguimiento</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Productos del pedido</h4>
+                      <ul class="lista-items">
+                        <li><span>Cemento Portland gris 50 kg <span class="cantidad">× 20 bultos</span></span><span class="importe">$ 658.000</span></li>
+                        <li><span>Ladrillo farol rojo 6 huecos <span class="cantidad">× 500 unidades</span></span><span class="importe">$ 725.000</span></li>
+                        <li><span>Tubo PVC sanitario 4" x 6 m <span class="cantidad">× 4 unidades</span></span><span class="importe">$ 227.200</span></li>
+                        <li><span>Envío zona urbana</span><span class="importe">$ 85.000</span></li>
+                      </ul>
+                      <p class="total-linea"><span>Total del pedido</span><strong>$ 1.695.200</strong></p>
+                      <div class="caja-dato">
+                        <span class="caja-dato__titulo">Entrega</span>
+                        <span><strong>Calle 45 # 23-18, Barrio La Floresta</strong> · Sincelejo, Sucre</span>
+                        <span>Recibió: Tatiana Rodríguez · Pago contra entrega</span>
+                      </div>
+                    </div>
+                    <div class="detalle-columna">
+                      <h4>Seguimiento</h4>
+                      <ol class="linea-tiempo">
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Pedido registrado</p><p class="paso-tiempo__meta">11 dic 2026 · 8:30 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">En preparación en bodega</p><p class="paso-tiempo__meta">12 dic 2026 · 9:15 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">En camino a tu obra</p><p class="paso-tiempo__meta">13 dic 2026 · 7:30 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Entregado</p><p class="paso-tiempo__meta">13 dic 2026 · 10:42 a. m. · Recibido por Tatiana Rodríguez</p></li>
+                      </ol>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <!-- PED-2026-029 -->
+              <article class="pedido-fila" data-estado="pendiente">
+                <div class="pedido-fila__resumen">
+                  <span class="flujo__icono flujo__icono--naranja"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg></span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">#PED-2026-029</span><span class="badge badge--alerta">Pendiente</span></p>
+                    <p class="pedido-fila__meta">5 dic 2026 · 1 producto · <strong>Estado:</strong> confirmando disponibilidad en inventario</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Total</span><strong>$ 1.420.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Ver detalle y seguimiento</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Productos del pedido</h4>
+                      <ul class="lista-items">
+                        <li><span>Triplex 15 mm 1,22 x 2,44 m <span class="cantidad">× 10 láminas</span></span><span class="importe">$ 1.420.000</span></li>
+                      </ul>
+                      <p class="total-linea"><span>Total del pedido</span><strong>$ 1.420.000</strong></p>
+                      <div class="caja-dato">
+                        <span class="caja-dato__titulo">Entrega</span>
+                        <span><strong>Calle 45 # 23-18, Barrio La Floresta</strong> · Sincelejo, Sucre</span>
+                        <span>Pago: Transferencia bancaria · Pendiente de confirmación de stock</span>
+                      </div>
+                    </div>
+                    <div class="detalle-columna">
+                      <h4>Seguimiento</h4>
+                      <ol class="linea-tiempo">
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Pedido registrado</p><p class="paso-tiempo__meta">5 dic 2026 · 10:22 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--actual"><p class="paso-tiempo__titulo">Confirmación de disponibilidad</p><p class="paso-tiempo__meta">Estamos validando las existencias de Triplex 15 mm. Te notificaremos por mensajería el resultado.</p></li>
+                        <li class="paso-tiempo paso-tiempo--pendiente"><p class="paso-tiempo__titulo">Preparación y despacho</p><p class="paso-tiempo__meta">Se activa cuando se confirme el inventario.</p></li>
+                      </ol>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <!-- PED-2026-024 -->
+              <article class="pedido-fila" data-estado="entregado">
+                <div class="pedido-fila__resumen">
+                  <span class="flujo__icono flujo__icono--verde"><svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg></span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">#PED-2026-024</span><span class="badge badge--exito">Entregado</span></p>
+                    <p class="pedido-fila__meta">28 nov 2026 · 1 producto · <strong>Entregado:</strong> 29 nov 2026, 2:15 p. m.</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Total</span><strong>$ 413.400</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Ver detalle y seguimiento</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Productos del pedido</h4>
+                      <ul class="lista-items">
+                        <li><span>Pintura vinílica blanca 1 galón <span class="cantidad">× 6 galones</span></span><span class="importe">$ 413.400</span></li>
+                      </ul>
+                      <p class="total-linea"><span>Total del pedido</span><strong>$ 413.400</strong></p>
+                      <div class="caja-dato">
+                        <span class="caja-dato__titulo">Entrega</span>
+                        <span><strong>Recogida en tienda</strong> · Cra. 12 # 34-56, Sincelejo, Sucre</span>
+                        <span>Pago con tarjeta débito · Recibió: Tatiana Rodríguez</span>
+                      </div>
+                    </div>
+                    <div class="detalle-columna">
+                      <h4>Seguimiento</h4>
+                      <ol class="linea-tiempo">
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Pedido registrado</p><p class="paso-tiempo__meta">28 nov 2026 · 4:10 p. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Pago confirmado</p><p class="paso-tiempo__meta">28 nov 2026 · 4:12 p. m. · Tarjeta débito</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Listo para recoger en tienda</p><p class="paso-tiempo__meta">29 nov 2026 · 9:00 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Entregado</p><p class="paso-tiempo__meta">29 nov 2026 · 2:15 p. m.</p></li>
+                      </ol>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <!-- PED-2026-019 -->
+              <article class="pedido-fila" data-estado="cancelado">
+                <div class="pedido-fila__resumen">
+                  <span class="flujo__icono flujo__icono--rojo"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></span>
+                  <div class="pedido-fila__principal">
+                    <p class="pedido-fila__titulo"><span class="radicado">#PED-2026-019</span><span class="badge badge--peligro">Cancelado</span></p>
+                    <p class="pedido-fila__meta">20 nov 2026 · 1 producto · <strong>Motivo:</strong> existencias insuficientes en inventario</p>
+                  </div>
+                  <p class="pedido-fila__total"><span>Total</span><strong>$ 460.000</strong></p>
+                </div>
+                <details class="desplegable">
+                  <summary>Ver detalle y seguimiento</summary>
+                  <div class="desplegable__cuerpo pedido-detalle">
+                    <div class="detalle-columna">
+                      <h4>Productos del pedido</h4>
+                      <ul class="lista-items">
+                        <li><span>Bloque de concreto 15x20x40 cm <span class="cantidad">× 200 unidades</span></span><span class="importe">$ 460.000</span></li>
+                      </ul>
+                      <p class="total-linea"><span>Total del pedido</span><strong>$ 460.000</strong></p>
+                      <p class="aviso aviso--peligro"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Pedido cancelado sin cobro.</strong> Al validar el inventario no había existencias suficientes (se solicitaron 200 unidades y había 12 disponibles). No se realizó ningún cargo.</span></p>
+                    </div>
+                    <div class="detalle-columna">
+                      <h4>Seguimiento</h4>
+                      <ol class="linea-tiempo">
+                        <li class="paso-tiempo paso-tiempo--hecho"><p class="paso-tiempo__titulo">Pedido registrado</p><p class="paso-tiempo__meta">20 nov 2026 · 11:02 a. m.</p></li>
+                        <li class="paso-tiempo paso-tiempo--cancelado"><p class="paso-tiempo__titulo">Pedido cancelado</p><p class="paso-tiempo__meta">20 nov 2026 · 11:04 a. m. · Existencias insuficientes de Bloque de concreto 15x20x40 cm</p></li>
+                      </ol>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

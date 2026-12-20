@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inicia sesión en la plataforma de Andrés Remodelaciones para consultar tu catálogo, pedidos, cotizaciones y visitas técnicas.">
+  <title>Iniciar sesión · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/publico.css">
+</head>
+<body class="pagina-auth">
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <main class="auth" id="contenido">
+
+    <!-- ============ FORMULARIO ============ -->
+    <section class="auth__form-lado" aria-labelledby="titulo-login">
+      <a class="auth__volver" href="index.html"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>Volver al inicio</a>
+
+      <div class="auth-caja" id="iniciar-sesion">
+        <header class="auth-caja__encabezado">
+          <p class="seccion-cabecera__etiqueta">Portal de clientes y administradores</p>
+          <h1 id="titulo-login">Inicia sesión</h1>
+          <p>Ingresa con tus credenciales para consultar tus pedidos, cotizaciones, visitas técnicas y mensajes.</p>
+        </header>
+
+        <p class="aviso aviso--exito solo-objetivo" id="registro-ok" role="status">
+          <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+          <span><strong>¡Cuenta creada correctamente!</strong> Ya puedes iniciar sesión con el correo y la contraseña que registraste.</span>
+        </p>
+
+        <p class="aviso aviso--exito solo-objetivo" id="recuperacion-enviada" role="status">
+          <svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+          <span><strong>Instrucciones enviadas.</strong> Revisa tu correo electrónico para restablecer tu contraseña.</span>
+        </p>
+
+        <p class="aviso aviso--alerta solo-objetivo" id="sesion-requerida" role="alert">
+          <svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg>
+          <span><strong>Inicia sesión para continuar.</strong> Recuerda que solo los usuarios registrados y autenticados pueden registrar pedidos, solicitar cotizaciones o programar visitas.</span>
+        </p>
+
+        <form class="formulario" action="cliente/panel.html" method="get">
+          <div class="campo">
+            <label class="etiqueta" for="correo">Correo electrónico <span class="requerido" aria-hidden="true">*</span></label>
+            <input class="control" type="email" id="correo" name="correo" placeholder="tunombre@correo.com" autocomplete="email" inputmode="email" required>
+          </div>
+
+          <div class="campo">
+            <div class="fila fila--entre">
+              <label class="etiqueta" for="clave">Contraseña <span class="requerido" aria-hidden="true">*</span></label>
+              <a class="enlace-sutil" href="recuperar.html">¿Olvidaste tu contraseña?</a>
+            </div>
+            <input class="control" type="password" id="clave" name="clave" placeholder="Ingresa tu contraseña" autocomplete="current-password" minlength="8" required>
+          </div>
+
+          <label class="opcion">
+            <input type="checkbox" name="recordar" value="1">
+            <span>Mantener mi sesión activa en este dispositivo</span>
+          </label>
+
+          <button class="btn btn--primario btn--lg btn--bloque" type="submit">Iniciar sesión <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </form>
+
+        <p class="auth-caja__pie">¿Aún no tienes cuenta? <a href="registro.html">Regístrate como cliente</a></p>
+
+        <aside class="demo-accesos" aria-label="Accesos de demostración">
+          <p class="demo-accesos__titulo"><svg class="icono icono--sm" aria-hidden="true"><use href="#i-escudo"/></svg>Accesos de demostración</p>
+          <div class="demo-accesos__botones">
+            <a class="btn btn--secundario btn--sm" href="cliente/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Portal cliente</a>
+            <a class="btn btn--secundario btn--sm" href="admin/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Portal administrador</a>
+          </div>
+          <small>Este es un prototipo estático: los botones anteriores abren cada portal sin validar credenciales. En producción, el rol se verifica en el servidor (RF04 · RNF02).</small>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ PANEL DE MARCA ============ -->
+    <aside class="auth__panel" aria-label="Información de la plataforma">
+      <a class="marca auth__panel-marca" href="index.html" aria-label="Andrés Remodelaciones, inicio">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+
+      <div class="auth__panel-cuerpo">
+        <p class="seccion-cabecera__etiqueta">Plataforma de gestión</p>
+        <h2>Tu obra avanza mejor cuando todo está bajo control.</h2>
+        <p>Compra materiales, pide cotizaciones y agenda visitas técnicas desde un solo lugar. Nosotros te acompañamos en cada etapa del proyecto.</p>
+        <ul class="auth-beneficios">
+          <li><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg><span>Catálogo con precios y disponibilidad actualizados en tiempo real.</span></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg><span>Cotizaciones especializadas con mensajes y documentos asociados.</span></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg><span>Visitas técnicas programadas en fechas y franjas disponibles.</span></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg><span>Seguimiento completo de cada solicitud, con acceso según tu rol.</span></li>
+        </ul>
+      </div>
+
+      <figure class="auth-prueba">
+        <p>«Pedí los materiales de mi cocina un martes y el jueves ya estaban en obra. El seguimiento desde la plataforma me dio mucha tranquilidad.»</p>
+        <figcaption class="auth-prueba__autor">
+          <span class="avatar avatar--oscuro avatar--sm">TR</span>
+          <span><strong>Tatiana Rodríguez</strong> · Remodelación de cocina y baño</span>
+        </figcaption>
+      </figure>
+    </aside>
+  </main>
+
+</body>
+</html>

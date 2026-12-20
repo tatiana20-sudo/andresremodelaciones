@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de materiales · Portal cliente · Andrés Remodelaciones</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="12.8" y="13.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/><rect x="8.9" y="17.2" width="6.2" height="3.2" rx=".7" fill="currentColor"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.3 8.7 12 13.5l8.7-4.8"/><path d="M12 13.5V21"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-visita" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.6"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="ilu-cemento" viewBox="0 0 120 120"><rect x="27" y="32" width="66" height="70" rx="9" fill="#fff" opacity=".82"/><rect x="27" y="32" width="66" height="70" rx="9" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M35 32c2-9 13-13 25-13s23 4 25 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="39" y="52" width="42" height="10" rx="3" fill="currentColor"/><rect x="39" y="70" width="29" height="6" rx="3" fill="currentColor" opacity=".5"/><rect x="39" y="82" width="38" height="6" rx="3" fill="currentColor" opacity=".32"/></symbol>
+    <symbol id="ilu-ladrillos" viewBox="0 0 120 120"><g fill="currentColor"><rect x="16" y="28" width="41" height="20" rx="4.5"/><rect x="63" y="28" width="41" height="20" rx="4.5" opacity=".88"/><rect x="21" y="54" width="41" height="20" rx="4.5" opacity=".92"/><rect x="68" y="54" width="36" height="20" rx="4.5" opacity=".8"/><rect x="16" y="80" width="41" height="20" rx="4.5" opacity=".86"/><rect x="63" y="80" width="41" height="20" rx="4.5"/></g></symbol>
+    <symbol id="ilu-maderas" viewBox="0 0 120 120"><g fill="currentColor"><rect x="16" y="27" width="88" height="17" rx="4.5"/><rect x="16" y="51.5" width="88" height="17" rx="4.5" opacity=".82"/><rect x="16" y="76" width="88" height="17" rx="4.5" opacity=".64"/></g><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M28 35.5h38M44 60h34M30 84.5h46"/></g></symbol>
+    <symbol id="ilu-acabados" viewBox="0 0 120 120"><path d="M31 45h58l-6.5 44.5a6.5 6.5 0 0 1-6.4 5.5H44a6.5 6.5 0 0 1-6.4-5.5z" fill="#fff" opacity=".85"/><path d="M31 45h58l-6.5 44.5a6.5 6.5 0 0 1-6.4 5.5H44a6.5 6.5 0 0 1-6.4-5.5z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><path d="M31 45c0-13 13-21 29-21s29 8 29 21" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M39 68c8 5 15 5 21 1s15-4 21 1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><rect x="24" y="42" width="72" height="10" rx="5" fill="currentColor"/></symbol>
+    <symbol id="ilu-herramientas" viewBox="0 0 120 120"><rect x="17" y="47" width="86" height="47" rx="9" fill="#fff" opacity=".85"/><rect x="17" y="47" width="86" height="47" rx="9" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M42 47V37a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v10" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="64" width="86" height="6" fill="currentColor" opacity=".7"/><rect x="51" y="58" width="18" height="18" rx="4" fill="currentColor"/><circle cx="60" cy="67" r="3" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="ilu-plomeria" viewBox="0 0 120 120"><path d="M38 26v38a20 20 0 0 0 20 20h28" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" opacity=".22"/><path d="M38 26v38a20 20 0 0 0 20 20h28" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><rect x="23" y="17" width="30" height="13" rx="4.5" fill="currentColor"/><rect x="77" y="71" width="13" height="30" rx="4.5" fill="currentColor"/><path d="M38 36v31a11 11 0 0 0 11 11h25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR CLIENTE ============ -->
+    <aside class="sidebar" aria-label="Menú del portal cliente">
+      <a class="marca" href="panel.html" aria-label="Andrés Remodelaciones, portal cliente">
+        <span class="marca__simbolo"><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
+        <span class="marca__texto"><strong>Andrés</strong><span>Remodelaciones</span></span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Navegación del portal cliente">
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Mi cuenta</p>
+          <a class="sidebar__enlace" href="panel.html"><svg class="icono" aria-hidden="true"><use href="#i-panel"/></svg>Panel principal</a>
+          <a class="sidebar__enlace" href="catalogo.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-catalogo"/></svg>Catálogo</a>
+          <a class="sidebar__enlace" href="carrito.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Nuevo pedido</a>
+          <a class="sidebar__enlace" href="pedidos.html"><svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg>Mis pedidos</a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Solicitudes</p>
+          <a class="sidebar__enlace" href="cotizaciones.html"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Cotizaciones</a>
+          <a class="sidebar__enlace" href="visitas.html"><svg class="icono" aria-hidden="true"><use href="#i-visita"/></svg>Visitas técnicas</a>
+          <a class="sidebar__enlace" href="mensajes.html"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Mensajes <span class="conteo">1</span></a>
+        </div>
+        <div class="sidebar__grupo">
+          <p class="sidebar__titulo">Cuenta</p>
+          <a class="sidebar__enlace" href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+        </div>
+      </nav>
+      <div class="sidebar__pie">
+        <div class="sidebar__usuario">
+          <span class="avatar avatar--oscuro">TR</span>
+          <div><strong>Tatiana Rodríguez</strong><span>Cliente · Cuenta activa</span></div>
+        </div>
+        <a class="sidebar__salir" href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="app__cuerpo">
+      <!-- ============ TOPBAR ============ -->
+      <header class="topbar">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="panel.html">Portal cliente</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Catálogo</span>
+        </nav>
+        <div class="topbar__acciones">
+          <details class="usuario-menu">
+            <summary aria-label="Menú de usuario de Tatiana Rodríguez">
+              <span class="avatar avatar--sm">TR</span>
+              <span class="usuario-menu__texto"><strong>Tatiana Rodríguez</strong><span>Cliente</span></span>
+              <span class="usuario-menu__flecha" aria-hidden="true"></span>
+            </summary>
+            <div class="usuario-menu__panel">
+              <a href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg>Mi perfil</a>
+              <a href="carrito.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Mi pedido actual</a>
+              <div class="separador" role="separator"></div>
+              <p class="etiqueta-demo">Vista de demostración</p>
+              <a class="enlace-demo" href="../admin/panel.html"><svg class="icono" aria-hidden="true"><use href="#i-usuarios"/></svg>Ir al portal Administrador</a>
+              <div class="separador" role="separator"></div>
+              <a href="../login.html"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <!-- ============ CONTENIDO ============ -->
+      <main class="contenido" id="contenido">
+        <div class="pagina">
+
+          <header class="pagina__cabecera">
+            <div>
+              <h1 class="pagina__titulo">Catálogo de materiales</h1>
+              <p class="pagina__subtitulo">Consulta productos, precios y disponibilidad. Agrega materiales a tu pedido y confírmalo cuando estés listo.</p>
+            </div>
+            <div class="pagina__acciones">
+              <a class="btn btn--secundario" href="cotizaciones.html#nueva-cotizacion"><svg class="icono" aria-hidden="true"><use href="#i-documento"/></svg>Solicitar cotización</a>
+              <a class="btn btn--primario" href="carrito.html"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Ver mi pedido</a>
+            </div>
+          </header>
+
+          <p class="aviso aviso--info">
+            <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>
+            <span><strong>Catálogo conectado al inventario.</strong> Los productos publicados corresponden a las referencias registradas y las existencias se validan nuevamente al confirmar tu pedido.</span>
+          </p>
+
+          <!-- ============ CATÁLOGO FILTRABLE (CSS puro) ============ -->
+          <section class="catalogo" aria-label="Productos disponibles">
+
+            <div class="catalogo__barra">
+              <div class="filtros" role="group" aria-label="Filtrar por categoría">
+                <input class="sr-only" type="radio" name="categoria" id="cat-todos" checked>
+                <label for="cat-todos">Todos <span class="conteo">12</span></label>
+                <input class="sr-only" type="radio" name="categoria" id="cat-cemento">
+                <label for="cat-cemento">Cemento y morteros <span class="conteo">3</span></label>
+                <input class="sr-only" type="radio" name="categoria" id="cat-ladrillos">
+                <label for="cat-ladrillos">Ladrillos y bloques <span class="conteo">2</span></label>
+                <input class="sr-only" type="radio" name="categoria" id="cat-maderas">
+                <label for="cat-maderas">Maderas <span class="conteo">2</span></label>
+                <input class="sr-only" type="radio" name="categoria" id="cat-acabados">
+                <label for="cat-acabados">Acabados <span class="conteo">2</span></label>
+                <input class="sr-only" type="radio" name="categoria" id="cat-herramientas">
+                <label for="cat-herramientas">Herramientas <span class="conteo">2</span></label>
+                <input class="sr-only" type="radio" name="categoria" id="cat-plomeria">
+                <label for="cat-plomeria">Tuberías y plomería <span class="conteo">1</span></label>
+              </div>
+              <label class="interruptor" for="cat-disponibles">
+                <input class="sr-only" type="checkbox" id="cat-disponibles">
+                <span class="interruptor__pista" aria-hidden="true"></span>
+                Solo productos disponibles
+              </label>
+            </div>
+
+            <div class="rejilla-productos">
+
+              <!-- CEM-001 -->
+              <article class="producto" data-categoria="cemento" data-estado="disponible">
+                <div class="prod-figura figura-cemento">
+                  <span class="badge badge--exito producto__stock">Disponible</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Cemento y morteros</span>
+                  <h3 class="producto__nombre"><a href="producto.html">Cemento Portland gris 50 kg</a></h3>
+                  <p class="producto__desc">Cemento gris de uso general para placas, columnas, vigas y muros.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 32.900</strong><span>por bulto · 240 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Cemento Portland gris 50 kg al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- CEM-002 -->
+              <article class="producto" data-categoria="cemento" data-estado="bajo">
+                <div class="prod-figura figura-cemento">
+                  <span class="badge badge--alerta producto__stock">¡Últimas unidades!</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Cemento y morteros</span>
+                  <h3 class="producto__nombre">Mortero de pega gris 40 kg</h3>
+                  <p class="producto__desc">Mezcla lista para pega de ladrillo y bloque, de alto rendimiento.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 24.500</strong><span>por bulto · 18 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Mortero de pega gris 40 kg al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- CEM-003 -->
+              <article class="producto" data-categoria="cemento" data-estado="disponible">
+                <div class="prod-figura figura-cemento">
+                  <span class="badge badge--exito producto__stock">Disponible</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-cemento"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Cemento y morteros</span>
+                  <h3 class="producto__nombre">Concreto premezclado f'c 21 MPa</h3>
+                  <p class="producto__desc">Concreto fresco dosificado para placas, zapatas y columnas.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 385.000</strong><span>por m³ · 35 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Concreto premezclado f'c 21 MPa al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- LAD-001 -->
+              <article class="producto" data-categoria="ladrillos" data-estado="disponible">
+                <div class="prod-figura figura-ladrillos">
+                  <span class="badge badge--exito producto__stock">Disponible</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-ladrillos"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Ladrillos y bloques</span>
+                  <h3 class="producto__nombre">Ladrillo farol rojo 6 huecos</h3>
+                  <p class="producto__desc">Ladrillo de arcilla cocida para muros de carga y divisorios.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 1.450</strong><span>por unidad · 4.800 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Ladrillo farol rojo 6 huecos al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- LAD-002 -->
+              <article class="producto" data-categoria="ladrillos" data-estado="bajo">
+                <div class="prod-figura figura-ladrillos">
+                  <span class="badge badge--alerta producto__stock">¡Últimas unidades!</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-ladrillos"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Ladrillos y bloques</span>
+                  <h3 class="producto__nombre">Bloque de concreto 15x20x40 cm</h3>
+                  <p class="producto__desc">Bloque vibrocomprimido para muros estructurales y divisorios.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 2.300</strong><span>por unidad · 12 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Bloque de concreto 15x20x40 cm al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- MAD-001 -->
+              <article class="producto" data-categoria="maderas" data-estado="disponible">
+                <div class="prod-figura figura-maderas">
+                  <span class="badge badge--exito producto__stock">Disponible</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-maderas"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Maderas</span>
+                  <h3 class="producto__nombre">Tabla de madera inmunizada 2x20 cm</h3>
+                  <p class="producto__desc">Tabla en pino inmunizado para cubiertas, formaletas y cielos.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 38.700</strong><span>por unidad · 86 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Tabla de madera inmunizada 2x20 cm al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- MAD-002 -->
+              <article class="producto" data-categoria="maderas" data-estado="agotado">
+                <div class="prod-figura figura-maderas">
+                  <span class="badge badge--peligro producto__stock">Agotado</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-maderas"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Maderas</span>
+                  <h3 class="producto__nombre">Triplex 15 mm 1,22 x 2,44 m</h3>
+                  <p class="producto__desc">Lámina contrachapada de pino para muebles, divisiones y acabados.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 142.000</strong><span>por lámina · sin existencias</span></p>
+                    <span class="btn btn--secundario btn--sm btn--deshabilitado" aria-disabled="true">Agotado</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ACA-001 -->
+              <article class="producto" data-categoria="acabados" data-estado="disponible">
+                <div class="prod-figura figura-acabados">
+                  <span class="badge badge--exito producto__stock">Disponible</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-acabados"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Acabados</span>
+                  <h3 class="producto__nombre">Pintura vinílica blanca 1 galón</h3>
+                  <p class="producto__desc">Pintura de alta cobertura para muros y cielos interiores. Acabado mate lavable.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 68.900</strong><span>por galón · 54 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Pintura vinílica blanca 1 galón al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ACA-002 -->
+              <article class="producto" data-categoria="acabados" data-estado="disponible">
+                <div class="prod-figura figura-acabados">
+                  <span class="badge badge--exito producto__stock">Disponible</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-acabados"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Acabados</span>
+                  <h3 class="producto__nombre">Adhesivo para baldosa 25 kg</h3>
+                  <p class="producto__desc">Pegante en polvo para cerámica y porcelanato en pisos y muros interiores.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 41.200</strong><span>por bulto · 32 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Adhesivo para baldosa 25 kg al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- HER-001 -->
+              <article class="producto" data-categoria="herramientas" data-estado="disponible">
+                <div class="prod-figura figura-herramientas">
+                  <span class="badge badge--exito producto__stock">Disponible</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-herramientas"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Herramientas</span>
+                  <h3 class="producto__nombre">Taladro percutor 650 W</h3>
+                  <p class="producto__desc">Taladro percutor de velocidad variable para concreto y mampostería.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 289.900</strong><span>por unidad · 15 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Taladro percutor 650 W al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- HER-002 -->
+              <article class="producto" data-categoria="herramientas" data-estado="bajo">
+                <div class="prod-figura figura-herramientas">
+                  <span class="badge badge--alerta producto__stock">¡Últimas unidades!</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-herramientas"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Herramientas</span>
+                  <h3 class="producto__nombre">Juego de llaves mixtas 12 piezas</h3>
+                  <p class="producto__desc">Juego de llaves mixtas en acero cromo-vanadio, medidas de 8 a 19 mm.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 124.500</strong><span>por juego · 7 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Juego de llaves mixtas 12 piezas al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PLM-001 -->
+              <article class="producto" data-categoria="plomeria" data-estado="disponible">
+                <div class="prod-figura figura-plomeria">
+                  <span class="badge badge--exito producto__stock">Disponible</span>
+                  <svg class="prod-ilustracion" aria-hidden="true"><use href="#ilu-plomeria"/></svg>
+                </div>
+                <div class="producto__cuerpo">
+                  <span class="producto__cat">Tuberías y plomería</span>
+                  <h3 class="producto__nombre">Tubo PVC sanitario 4" x 6 m</h3>
+                  <p class="producto__desc">Tubo de PVC para redes sanitarias y aguas residuales.</p>
+                  <div class="producto__pie">
+                    <p class="producto__precio"><strong>$ 56.800</strong><span>por unidad · 60 en stock</span></p>
+                    <a class="btn btn--primario btn--sm" href="carrito.html" aria-label="Agregar Tubo PVC sanitario 4 pulgadas x 6 m al pedido"><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg>Agregar</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="catalogo__nota">
+              <span><svg class="icono icono--sm" aria-hidden="true" style="display:inline-block;vertical-align:-.15em"><use href="#i-info"/></svg> ¿No encuentras un material? Puedes solicitarlo en una cotización para tu obra.</span>
+              <a class="enlace-flecha" href="cotizaciones.html#nueva-cotizacion">Solicitar cotización <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
